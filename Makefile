@@ -13,4 +13,6 @@ test:
 
 # Every check that exists, in one command.
 gate:
+	$(PYTHON) tools/build.py --check
+	$(PYTHON) tools/validate.py
 	$(PYTHON) -m pytest -q

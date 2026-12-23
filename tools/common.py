@@ -158,3 +158,11 @@ def argument_parser(doc: str | None) -> argparse.ArgumentParser:
         "--root", type=Path, default=DEFAULT_ROOT, help="repository root (default: this one)"
     )
     return parser
+
+
+def calendar_files(root: Path) -> list[str]:
+    """The files in calendars/, in name order. An empty folder is fine; a missing one is not."""
+    directory = root / "calendars"
+    if not directory.is_dir():
+        raise CannotRun("calendars: $: the folder is missing")
+    return sorted(f"calendars/{path.name}" for path in directory.glob("*.json"))
