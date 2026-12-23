@@ -16,6 +16,7 @@ import json
 import os
 import re
 import sys
+from collections.abc import Callable, Iterator
 from datetime import date
 from pathlib import Path
 from typing import Any, NoReturn
@@ -166,3 +167,44 @@ def calendar_files(root: Path) -> list[str]:
     if not directory.is_dir():
         raise CannotRun("calendars: $: the folder is missing")
     return sorted(f"calendars/{path.name}" for path in directory.glob("*.json"))
+
+
+def calendar_values(
+    root: Path, get: Callable[[Any], list[tuple[str, Any]]], report: Report
+) -> Iterator[tuple[str, str, Any]]:
+    """(file, json path, value) for the values one check reads from every calendar.
+
+    get returns the (json path, value) pairs of one calendar. Null values are left out.
+    """
+    for file in calendar_files(root):
+        try:
+            found = get(load_json(root, file))
+        except CannotRun as error:
+            report.failed(error)
+            continue
+        except (KeyError, TypeError, AttributeError) as error:
+            report.blocked(f"{file}: $: does not follow schema.json ({type(error).__name__})")
+            continue
+        for where, value in found:
+            if value is not None:
+                yield file, where, value
+
+
+def snapshot_codes(root: Path, name: str) -> list[Any]:
+    """The code list of one vendored file. An empty list would check nothing, so it cannot run."""
+    data = load_json(root, name)
+    codes = data.get("codes") if isinstance(data, dict) else None
+    if not isinstance(codes, list) or not codes:
+        raise CannotRun(f"{name}: $.codes: is not a list with entries")
+    return codes
+
+
+def snapshot_statuses(root: Path, name: str, key: str) -> dict[str, set[str]]:
+    """Every status of each code: a code that was assigned again has more than one."""
+    statuses: dict[str, set[str]] = {}
+    try:
+        for entry in snapshot_codes(root, name):
+            statuses.setdefault(entry[key], set()).add(entry["status"])
+    except (KeyError, TypeError) as error:
+        raise CannotRun(f"{name}: $.codes: an entry has no {key} or status") from error
+    return statuses

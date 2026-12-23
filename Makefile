@@ -15,4 +15,9 @@ test:
 gate:
 	$(PYTHON) tools/build.py --check
 	$(PYTHON) tools/validate.py
+	$(PYTHON) tools/vendor_snapshots.py --check
+	$(PYTHON) tools/check_snapshot_freshness.py
+	$(PYTHON) tools/check_currency_codes.py
+	$(PYTHON) tools/check_country_codes.py
+	$(PYTHON) tools/check_mic_codes.py
 	$(PYTHON) -m pytest -q

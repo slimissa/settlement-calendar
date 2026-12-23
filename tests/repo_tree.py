@@ -22,6 +22,11 @@ def write(path: Path, data: Any) -> None:
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def snapshot(root: Path, name: str, key: str, statuses: dict[str, str]) -> None:
+    codes = [{key: code, "status": status} for code, status in statuses.items()]
+    write(root / f"tools/{name}_snapshot.json", {"codes": codes})
+
+
 def build(root: Path) -> Path:
     """Two invented calendars, and the files the tools read beside them."""
     (root / "calendars").mkdir(parents=True)
@@ -31,4 +36,9 @@ def build(root: Path) -> Path:
     shutil.copy(FIXTURES / "complete.json", root / COMPLETE)
     shutil.copy(FIXTURES / "minimal.json", root / MINIMAL)
     shutil.copy(FIXTURES / "registry.json", root / "settlement_calendar.json")
+    snapshot(root, "iso4217", "code", {"QAA": "active", "QBB": "active", "QCC": "withdrawn"})
+    countries = {"EU": "exceptionally-reserved", "ZW": "withdrawn", "ZZ": "officially-assigned"}
+    snapshot(root, "iso3166", "alpha_2", countries)
+    mics = {"QQAA": "ACTIVE", "QQBB": "UPDATED", "QQCC": "EXPIRED"}
+    snapshot(root, "iso10383", "mic", mics)
     return root
