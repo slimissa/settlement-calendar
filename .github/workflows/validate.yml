@@ -58,5 +58,26 @@ jobs:
       - name: Check that every calendar has a current source
         run: python3 tools/check_expiring_sources.py
 
+      - name: Check that docs/facts.json is current
+        run: python3 tools/update_facts.py --check
+
+      - name: Check the numbers in the documents
+        run: python3 tools/check_doc_facts.py
+
+      - name: Check the encoding of the text files
+        run: python3 tools/check_mojibake.py
+
+      - name: Check the links between documents
+        run: python3 tools/check_doc_links.py
+
+      - name: Check the order of the changelog
+        run: python3 tools/check_changelog_order.py
+
+      - name: Check the claims of the newest version
+        run: python3 tools/check_release_claims.py
+
+      - name: Check the rules cited in the documents
+        run: python3 tools/check_rules_refs.py
+
       - name: Run the tests
         run: python3 -m pytest -q

@@ -1,0 +1,23 @@
+{
+  "calendars": 0,
+  "entries": {
+    "ad_hoc_closures": 0,
+    "closures": 0,
+    "cutoffs": 0,
+    "early_closes": 0,
+    "operating_hours": 0,
+    "rules": 0,
+    "special_openings": 0,
+    "weekend": 0
+  },
+  "evidence": {
+    "predicted": 0,
+    "published": 0,
+    "rule_derived": 0,
+    "tentative": 0,
+    "unconfirmed": 0
+  },
+  "fpml_codes": 212,
+  "registry_snapshots": 3,
+  "validation_rules": 17
+}

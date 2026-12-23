@@ -15,8 +15,10 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
 from collections.abc import Callable, Iterator
+from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 from typing import Any, NoReturn
@@ -232,3 +234,72 @@ def dated_check_parser(doc: str | None) -> argparse.ArgumentParser:
 
 def days_until(day: str, today: str) -> int:
     return (date.fromisoformat(day) - date.fromisoformat(today)).days
+
+
+def read_text(root: Path, name: str) -> str:
+    try:
+        return read_bytes(root / name, name).decode("utf-8")
+    except UnicodeDecodeError as error:
+        raise CannotRun(f"{name}: $: is not UTF-8") from error
+
+
+def repository_files(root: Path) -> list[str]:
+    """Every file git tracks, and every new file it does not ignore, in name order."""
+    command = ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"]
+    try:
+        done = subprocess.run(command, cwd=root, capture_output=True, check=True)
+    except (OSError, subprocess.CalledProcessError) as error:
+        raise CannotRun(f"{root.name}: $: git cannot list the files ({error})") from error
+    names = sorted({name for name in done.stdout.decode("utf-8").split("\0") if name})
+    return [name for name in names if (root / name).is_file()]
+
+
+CHANGELOG = "CHANGELOG.md"
+UNRELEASED = "unreleased"
+
+
+@dataclass(frozen=True)
+class Section:
+    """One release in the changelog. state is its date, or "unreleased"."""
+
+    line: int
+    version: str
+    state: str
+    body: str
+
+    @property
+    def key(self) -> tuple[int, ...]:
+        return tuple(int(part) for part in self.version.split("."))
+
+
+def changelog_sections(root: Path) -> list[Section]:
+    """The "## [X.Y.Z] - <state>" sections, top first. A heading of another shape is refused."""
+    lines = read_text(root, CHANGELOG).split("\n")
+    starts = [index for index, line in enumerate(lines) if line.startswith("## ")]
+    if not starts:
+        raise CannotRun(f"{CHANGELOG}: $: has no version heading")
+    sections = []
+    for start, end in zip(starts, [*starts[1:], len(lines)], strict=True):
+        match = re.fullmatch(r"## \[(\d+\.\d+\.\d+)\] - (\S+)", lines[start])
+        if match is None:
+            raise ForbiddenValue(
+                f"{CHANGELOG}: line {start + 1}: is not '## [X.Y.Z] - YYYY-MM-DD' or "
+                f"'## [X.Y.Z] - {UNRELEASED}'"
+            )
+        body = "\n".join(lines[start + 1 : end]).strip("\n")
+        sections.append(Section(start + 1, match[1], match[2], body))
+    return sections
+
+
+def markdown_prose(text: str) -> str:
+    """The text with code blocks and inline code blanked out, on the same lines."""
+    out, fenced = [], False
+    for line in text.split("\n"):
+        if line.lstrip().startswith(("```", "~~~")):
+            fenced = not fenced
+            out.append("")
+        elif fenced:
+            out.append("")
+        else:
+            out.append(re.sub(r"`[^`]*`", lambda code: " " * len(code[0]), line))
+    return "\n".join(out)

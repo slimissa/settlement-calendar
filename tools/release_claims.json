@@ -1,0 +1,5 @@
+{
+  "0.1.0": [
+    {"file": "schema.json", "contains": "Schema 1.0.0, with two entry points"}
+  ]
+}

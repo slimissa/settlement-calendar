@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
+import subprocess
 from pathlib import Path
 from typing import Any
 
@@ -42,4 +44,21 @@ def build(root: Path) -> Path:
     mics = {"QQAA": "ACTIVE", "QQBB": "UPDATED", "QQCC": "EXPIRED"}
     snapshot(root, "iso10383", "mic", mics)
     write(root / "tools/fpml/business_center.json", {"codes": ["ZZAA", "ZZBB"]})
+    return root
+
+
+def git(root: Path, *args: str) -> str:
+    """Run git in a folder, away from the configuration of the machine."""
+    environment = {"PATH": os.environ["PATH"], "HOME": str(root), "GIT_CONFIG_NOSYSTEM": "1"}
+    command = ["git", "-C", str(root), *args]
+    done = subprocess.run(command, capture_output=True, text=True, env=environment, check=True)
+    return done.stdout
+
+
+def write_texts(root: Path, texts: dict[str, str]) -> Path:
+    """A git repository that holds these files, none of them committed."""
+    for name, text in texts.items():
+        (root / name).parent.mkdir(parents=True, exist_ok=True)
+        (root / name).write_text(text, encoding="utf-8")
+    git(root, "init", "--quiet", "--initial-branch=main")
     return root

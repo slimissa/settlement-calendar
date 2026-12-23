@@ -1,0 +1,362 @@
+"""The checks on documents: facts, numbers, encoding, links, changelog, claims and rules."""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from pathlib import Path
+
+import check_changelog_order
+import check_doc_facts
+import check_doc_links
+import check_mojibake
+import check_release_claims
+import check_rules_refs
+import pytest
+import repo_tree
+import update_facts
+from common import changelog_sections
+from repo_tree import COMPLETE, MINIMAL, read, write, write_texts
+
+ROOT = Path(__file__).resolve().parent.parent
+Main = Callable[[list[str]], int]
+Capture = pytest.CaptureFixture[str]
+
+
+def run(main: Main, root: Path, *args: str) -> int:
+    return main(["--root", str(root), *args])
+
+
+def errors(capsys: Capture) -> list[str]:
+    return capsys.readouterr().err.splitlines()
+
+
+# --- update_facts.py and check_doc_facts.py -------------------------------------------------
+
+
+@pytest.fixture
+def facts_tree(tmp_path: Path) -> Path:
+    root = repo_tree.build(tmp_path / "repo")
+    assert run(update_facts.main, root) == 0
+    document(root, "As of v1.2.3 there are 2 calendars.")
+    (root / "VERSION").write_text("1.2.3\n", encoding="utf-8")
+    (root / "CONTRIBUTING.md").write_text("# Contributing\n", encoding="utf-8")
+    return root
+
+
+def document(root: Path, text: str) -> None:
+    (root / "README.md").write_text(text + "\n", encoding="utf-8")
+
+
+def test_facts_are_counted(facts_tree: Path) -> None:
+    facts = read(facts_tree / "docs/facts.json")
+    complete = read(facts_tree / COMPLETE)
+    assert facts["calendars"] == 2
+    assert facts["registry_snapshots"] == 3
+    assert facts["fpml_codes"] == 2
+    assert facts["validation_rules"] == 17
+    assert facts["entries"]["weekend"] == len(complete["weekend"]) + 1
+    assert facts["entries"]["special_openings"] == 2
+    assert facts["evidence"]["tentative"] == 1
+    dated = ("closures", "ad_hoc_closures", "special_openings", "early_closes")
+    assert sum(facts["evidence"].values()) == sum(facts["entries"][name] for name in dated)
+
+
+def test_stale_facts_exit_1(facts_tree: Path) -> None:
+    assert run(update_facts.main, facts_tree, "--check") == 0
+    before = (facts_tree / "docs/facts.json").read_bytes()
+    (facts_tree / MINIMAL).unlink()
+    assert run(update_facts.main, facts_tree, "--check") == 1
+    assert (facts_tree / "docs/facts.json").read_bytes() == before
+
+
+def test_facts_cannot_run(facts_tree: Path) -> None:
+    (facts_tree / "docs/facts.json").unlink()
+    assert run(update_facts.main, facts_tree, "--check") == 2
+    write(facts_tree / MINIMAL, {})
+    assert run(update_facts.main, facts_tree) == 2
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "As of v1.2.3, schema 1.0.0 and rules V1 to V17.",
+        "2 calendars, 2 FpML business-centre codes and 3 registry snapshots.",
+        "2 special openings and 3 weekend entries.",
+        "2 calendars since 2026-12-23, for ISO 4217 and ISO 3166-1, under Apache 2.0, in Python 3.12.",
+        "2 calendars. Exit code `7`, session S1a, [a link](docs/9.md), https://example.org/8\n"
+        "```\n5 calendars\n```",
+    ],
+)
+def test_true_claims_pass(facts_tree: Path, capsys: Capture, text: str) -> None:
+    document(facts_tree, text)
+    assert run(check_doc_facts.main, facts_tree) == 0, errors(capsys)
+
+
+@pytest.mark.parametrize(
+    ("text", "message"),
+    [
+        ("There are 3 calendars.", "says '3 calendars', not 2"),
+        ("Current as of v1.2.2.", "says 'as of v1.2.2', not 1.2.3"),
+        ("Rules V1 to V14.", "says 'V1 to V14', not 17"),
+        ("It has schema 1.1.0.", "says 'schema 1.1.0', not 1.0.0"),
+        ("2 calendars in 5 countries.", "5 is not a claim this check knows"),
+    ],
+)
+def test_wrong_and_unknown_numbers_exit_1(
+    facts_tree: Path, capsys: Capture, text: str, message: str
+) -> None:
+    document(facts_tree, text)
+    assert run(check_doc_facts.main, facts_tree) == 1
+    assert errors(capsys) == [f"README.md: line 1: {message}"]
+
+
+def test_no_claim_at_all_cannot_run(facts_tree: Path) -> None:
+    document(facts_tree, "Nothing to count here.")
+    assert run(check_doc_facts.main, facts_tree) == 2
+
+
+@pytest.mark.parametrize("name", ["CONTRIBUTING.md", "docs/facts.json", "VERSION"])
+def test_doc_facts_missing_file_cannot_run(facts_tree: Path, name: str) -> None:
+    (facts_tree / name).unlink()
+    assert run(check_doc_facts.main, facts_tree) == 2
+
+
+# --- check_mojibake.py ----------------------------------------------------------------------
+
+GOOD = "Sao Paulo is written S\u00e3o Paulo, and a dash is \u2014. The euro sign is \u20ac.\n"
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        "S\u00e3o".encode().decode("latin-1"),
+        "\u2014".encode().decode("latin-1"),
+        "\u2014".encode().decode("cp1252"),
+        "\u221e".encode().decode("latin-1"),
+        "\u20ac".encode().decode("cp1252"),
+        "\ufffd",
+    ],
+    ids=["accent", "dash latin-1", "dash cp1252", "infinity", "euro", "replacement"],
+)
+def test_mojibake_exits_1(tmp_path: Path, capsys: Capture, bad: str) -> None:
+    write_texts(tmp_path, {"good.md": GOOD, "docs/bad.md": f"one\n{bad}\n"})
+    assert run(check_mojibake.main, tmp_path) == 1
+    assert all(line.startswith("docs/bad.md: line 2: holds") for line in errors(capsys))
+
+
+def test_clean_text_passes(tmp_path: Path) -> None:
+    assert run(check_mojibake.main, write_texts(tmp_path, {"good.md": GOOD})) == 0
+
+
+def test_open_code_block_and_other_encoding_exit_1(tmp_path: Path, capsys: Capture) -> None:
+    write_texts(tmp_path, {"a.md": "```\ncode\n"})
+    (tmp_path / "b.txt").write_bytes(b"S\xe3o\n")
+    assert run(check_mojibake.main, tmp_path) == 1
+    assert errors(capsys) == [
+        "a.md: $: has 1 code fences: one is never closed",
+        "b.txt: byte 1: is not UTF-8",
+    ]
+
+
+@pytest.mark.parametrize("main", [check_mojibake.main, check_doc_links.main])
+def test_outside_git_or_without_files_cannot_run(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, main: Main
+) -> None:
+    monkeypatch.setenv("GIT_CEILING_DIRECTORIES", str(tmp_path.parent))
+    assert run(main, tmp_path) == 2
+    write_texts(tmp_path, {})
+    assert run(main, tmp_path) == 2
+
+
+# --- check_doc_links.py ---------------------------------------------------------------------
+
+TARGET = "# The title\n\n## Rule `E1`: a check, run!\n\n## Twice\n\n## Twice\n\n```\n# code\n```\n"
+
+
+@pytest.mark.parametrize(
+    "link",
+    [
+        "[a](docs/b.md)",
+        "[a](docs/b.md#the-title)",
+        "[a](docs/b.md#rule-e1-a-check-run)",
+        "[a](docs/b.md#twice-1)",
+        "[a](docs)",
+        "[a](#here)",
+        "[a](https://example.org/none#x) and `[a](none.md)`",
+        "[ref]: docs/b.md",
+    ],
+)
+def test_good_links_pass(tmp_path: Path, capsys: Capture, link: str) -> None:
+    write_texts(tmp_path, {"a.md": f"# Here\n\n{link}\n", "docs/b.md": TARGET})
+    assert run(check_doc_links.main, tmp_path) == 0, errors(capsys)
+
+
+@pytest.mark.parametrize(
+    ("link", "message"),
+    [
+        ("[a](docs/c.md)", "docs/c.md does not exist"),
+        ("[a](docs/b.md#code)", "docs/b.md has no heading for #code"),
+        ("[a](docs/b.md#twice-2)", "docs/b.md has no heading for #twice-2"),
+        ("[a](#there)", "a.md has no heading for #there"),
+        ("[a](../outside.md)", "../outside.md leaves the repository"),
+        ("[ref]: none.md", "none.md does not exist"),
+    ],
+)
+def test_broken_links_exit_1(tmp_path: Path, capsys: Capture, link: str, message: str) -> None:
+    write_texts(tmp_path, {"a.md": f"# Here\n\n{link}\n", "docs/b.md": TARGET})
+    assert run(check_doc_links.main, tmp_path) == 1
+    assert errors(capsys) == [f"a.md: line 3: {message}"]
+
+
+# --- check_changelog_order.py ---------------------------------------------------------------
+
+
+def changelog(root: Path, *headings: str) -> Path:
+    text = "# Changelog\n" + "".join(f"\n## {heading}\n\n- Text.\n" for heading in headings)
+    (root / "CHANGELOG.md").write_text(text, encoding="utf-8")
+    return root
+
+
+@pytest.mark.parametrize(
+    "headings",
+    [
+        ["[0.1.0] - unreleased"],
+        ["[0.10.0] - unreleased", "[0.9.0] - 2050-01-02", "[0.2.0] - 2050-01-02"],
+        ["[1.0.0] - 2050-01-02"],
+    ],
+)
+def test_changelog_in_order_passes(tmp_path: Path, headings: list[str]) -> None:
+    assert run(check_changelog_order.main, changelog(tmp_path, *headings)) == 0
+
+
+@pytest.mark.parametrize(
+    ("headings", "message"),
+    [
+        (["[0.1.0] - 2050-01-02", "[0.2.0] - unreleased"], "only the first version may be"),
+        (["[0.1.0] - 2050-01-02", "[0.2.0] - 2050-01-01"], "0.2.0 is not lower than 0.1.0"),
+        (["[0.1.0] - 2050-01-02", "[0.1.0] - 2050-01-01"], "0.1.0 is not lower than 0.1.0"),
+        (["[0.2.0] - 2050-01-02", "[0.1.0] - 2050-01-03"], "2050-01-03 is later than"),
+        (["[0.1.0] - 2050-13-01"], "2050-13-01 is not a YYYY-MM-DD date"),
+        (["[Unreleased]"], "is not '## [X.Y.Z] - YYYY-MM-DD'"),
+    ],
+)
+def test_changelog_out_of_order_exits_1(
+    tmp_path: Path, capsys: Capture, headings: list[str], message: str
+) -> None:
+    assert run(check_changelog_order.main, changelog(tmp_path, *headings)) == 1
+    assert message in capsys.readouterr().err
+
+
+def test_changelog_without_version_cannot_run(tmp_path: Path) -> None:
+    assert run(check_changelog_order.main, tmp_path) == 2
+    assert run(check_changelog_order.main, changelog(tmp_path)) == 2
+
+
+# --- check_release_claims.py ----------------------------------------------------------------
+
+
+def claims(root: Path, *items: object) -> Path:
+    changelog(root, "[0.2.0] - unreleased", "[0.1.0] - 2050-01-02")
+    (root / "a.txt").write_text("some text\n", encoding="utf-8")
+    write(root / "tools/release_claims.json", {"0.2.0": list(items), "0.1.0": [{"file": "gone"}]})
+    return root
+
+
+def test_true_release_claims_pass(tmp_path: Path) -> None:
+    claims(tmp_path, {"file": "a.txt"}, {"file": "a.txt", "contains": "some"},
+           {"file": "a.txt", "absent": "none"})
+    assert run(check_release_claims.main, tmp_path) == 0
+    assert run(check_release_claims.main, tmp_path, "0.2.0") == 0
+    assert run(check_release_claims.main, tmp_path, "0.1.0") == 1
+
+
+@pytest.mark.parametrize(
+    ("claim", "message"),
+    [
+        ({"file": "b.txt"}, "b.txt does not exist"),
+        ({"file": "b.txt", "absent": "x"}, "b.txt does not exist"),
+        ({"file": "a.txt", "contains": "none"}, "a.txt does not contain 'none'"),
+        ({"file": "a.txt", "absent": "some"}, "a.txt contains 'some'"),
+        ({"file": "a.txt", "contain": "some"}, "is not {file}, {file, contains} or"),
+        ({"file": "a.txt", "contains": ""}, "holds a value that is not a non-empty string"),
+        ("a.txt", "is not {file}, {file, contains} or"),
+    ],
+)
+def test_false_release_claims_exit_1(
+    tmp_path: Path, capsys: Capture, claim: object, message: str
+) -> None:
+    assert run(check_release_claims.main, claims(tmp_path, claim)) == 1
+    assert f"$['0.2.0'][0]: {message}" in capsys.readouterr().err
+
+
+def test_version_without_claims_exits_1(tmp_path: Path) -> None:
+    assert run(check_release_claims.main, claims(tmp_path)) == 1
+    assert run(check_release_claims.main, tmp_path, "9.9.9") == 1
+
+
+def test_release_claims_cannot_run(tmp_path: Path) -> None:
+    claims(tmp_path)
+    (tmp_path / "tools/release_claims.json").write_text("[]", encoding="utf-8")
+    assert run(check_release_claims.main, tmp_path) == 2
+    (tmp_path / "CHANGELOG.md").unlink()
+    assert run(check_release_claims.main, tmp_path) == 2
+
+
+# --- check_rules_refs.py --------------------------------------------------------------------
+
+INDEX = "| Rule | Meaning |\n| --- | --- |\n| [E1](a.md#x) | One |\n| H6b | Two |\n"
+
+
+@pytest.mark.parametrize(
+    "text", ["E1, H6b and sc/E1", "4217/H7, fc/H99 and ec/H7", "HE1, E1x and SHA-E9 are not rules"]
+)
+def test_resolved_citations_pass(tmp_path: Path, capsys: Capture, text: str) -> None:
+    write_texts(tmp_path, {"docs/rules.md": INDEX, "docs/a.md": text, "README.md": "E9"})
+    assert run(check_rules_refs.main, tmp_path) == 0, errors(capsys)
+
+
+@pytest.mark.parametrize(
+    ("name", "text", "message"),
+    [
+        ("docs/a.md", "see E2", "E2 is not in docs/rules.md"),
+        ("CONTRIBUTING.md", "see sc/H7", "sc/H7 is not in docs/rules.md"),
+        ("scripts/a.sh", "# H6c", "H6c is not in docs/rules.md"),
+        ("docs/a.md", "see zz/E1", "zz/E1: unknown repository"),
+    ],
+)
+def test_unresolved_citations_exit_1(
+    tmp_path: Path, capsys: Capture, name: str, text: str, message: str
+) -> None:
+    write_texts(tmp_path, {"docs/rules.md": INDEX, name: f"{text}\n"})
+    assert run(check_rules_refs.main, tmp_path) == 1
+    assert errors(capsys) == [f"{name}: line 1: {message}"]
+
+
+def test_a_rule_with_two_rows_exits_1(tmp_path: Path) -> None:
+    write_texts(tmp_path, {"docs/rules.md": INDEX + "| E1 | Again |\n"})
+    assert run(check_rules_refs.main, tmp_path) == 1
+
+
+def test_rules_index_missing_or_empty_cannot_run(tmp_path: Path) -> None:
+    write_texts(tmp_path, {"docs/a.md": "E1"})
+    assert run(check_rules_refs.main, tmp_path) == 2
+    (tmp_path / "docs/rules.md").write_text("# Rules\n", encoding="utf-8")
+    assert run(check_rules_refs.main, tmp_path) == 2
+
+
+# --- this repository ------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "main",
+    [check_doc_facts.main, check_mojibake.main, check_doc_links.main,
+     check_changelog_order.main, check_release_claims.main, check_rules_refs.main],
+)
+def test_repository_passes(main: Main) -> None:
+    assert main([]) == 0
+    assert update_facts.main(["--check"]) == 0
+
+
+def test_every_changelog_version_has_claims() -> None:
+    manifest = read(ROOT / "tools/release_claims.json")
+    assert set(manifest) == {section.version for section in changelog_sections(ROOT)}
