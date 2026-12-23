@@ -41,4 +41,5 @@ def build(root: Path) -> Path:
     snapshot(root, "iso3166", "alpha_2", countries)
     mics = {"QQAA": "ACTIVE", "QQBB": "UPDATED", "QQCC": "EXPIRED"}
     snapshot(root, "iso10383", "mic", mics)
+    write(root / "tools/fpml/business_center.json", {"codes": ["ZZAA", "ZZBB"]})
     return root

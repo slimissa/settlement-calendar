@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+import check_business_centers
 import check_country_codes
 import check_currency_codes
 import check_mic_codes
@@ -39,6 +40,12 @@ CHECKS = {
         check_country_codes.SNAPSHOT,
         lambda calendar, code: calendar.update(country_code=code),
         "$.country_code",
+    ),
+    "business_center": Check(
+        check_business_centers.main,
+        check_business_centers.SNAPSHOT,
+        lambda calendar, code: calendar.update(fpml_business_center=code),
+        "$.fpml_business_center",
     ),
     "mic": Check(check_mic_codes.main, check_mic_codes.SNAPSHOT, set_mic, "$.authority.mic"),
 }
@@ -74,6 +81,7 @@ def test_repository_passes(check: Check) -> None:
         ("country", "ZW", "ZW is withdrawn, not officially-assigned"),
         ("country", "ZY", "ZY is not in tools/iso3166_snapshot.json"),
         ("country", "EU", "EU is exceptionally-reserved, not officially-assigned"),
+        ("business_center", "ZZCC", "ZZCC is not in tools/fpml/business_center.json"),
         ("mic", "QQCC", "QQCC is EXPIRED, not live"),
         ("mic", "QQZZ", "QQZZ is not in tools/iso10383_snapshot.json"),
     ],
@@ -90,8 +98,9 @@ def test_bad_code_exits_1(
 
 
 @pytest.mark.parametrize(("name", "code"), [("currency", None), ("country", None), ("mic", None),
-                                            ("mic", "QQBB")])
-def test_null_and_updated_are_accepted(tree: Path, name: str, code: str | None) -> None:
+                                            ("mic", "QQBB"), ("business_center", None),
+                                            ("business_center", "ZZBB")])
+def test_null_updated_and_known_codes_are_accepted(tree: Path, name: str, code: str | None) -> None:
     calendar = read(tree / COMPLETE)
     CHECKS[name].set_code(calendar, code)
     write(tree / COMPLETE, calendar)
@@ -119,7 +128,12 @@ def test_reserved_scope_is_checked_without_any_calendar(
     assert expected in capsys.readouterr().err
 
 
-@pytest.mark.parametrize("content", [None, "{", "{}", '{"codes": []}', '{"codes": [{}]}'])
+def test_codes_that_adr_0001_gives_to_calendars_are_in_the_scheme() -> None:
+    codes = read(repo_tree.ROOT / check_business_centers.SNAPSHOT)["codes"]
+    assert {"EUTA", "NYFD", "USGS", "GBLO", "JPTO"} <= set(codes)
+
+
+@pytest.mark.parametrize("content", [None, "{", "{}", '{"codes": []}'])
 def test_unusable_snapshot_exits_2(tree: Path, check: Check, content: str | None) -> None:
     path = tree / check.snapshot
     if content is None:
@@ -127,6 +141,12 @@ def test_unusable_snapshot_exits_2(tree: Path, check: Check, content: str | None
     else:
         path.write_text(content, encoding="utf-8")
     assert run(check, tree) == 2
+
+
+@pytest.mark.parametrize("name", ["currency", "country", "mic"])
+def test_snapshot_entry_without_a_code_exits_2(tree: Path, name: str) -> None:
+    write(tree / CHECKS[name].snapshot, {"codes": [{}]})
+    assert run(CHECKS[name], tree) == 2
 
 
 @pytest.mark.parametrize("content", ["{", "[]", "{}"])

@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "archive_sha256": "deed896957431b6b6bcb43877a395c5ebac70eb37791cb59b56c8072c3a5488b",
+    "canonical_uri": "http://www.fpml.org/coding-scheme/business-center",
+    "licence": "FpML Public License 3.0",
+    "licensor": "International Swaps and Derivatives Association, Inc.",
+    "publication_date": "2025-04-25",
+    "refresh_cadence": "quarterly",
+    "review_by": "2027-03-01",
+    "snapshot_sha256": "d021e9d4f89487926371fe7c58820ba7c343a562afa32c2fb285bf7427c19c92",
+    "source": "FpML",
+    "source_file": "codelist/business-center-9-4.xml",
+    "source_sha256": "43289dbefcbb6725b4eef035be8c07710195ef0179d7c47c5cd3182bbadfd97e",
+    "source_url": "https://www.fpml.org/spec/coding-scheme/codelist.zip",
+    "source_version": "9.4.0",
+    "source_version_label": "9-4",
+    "vendored_at": "2026-12-23"
+  }
+}
