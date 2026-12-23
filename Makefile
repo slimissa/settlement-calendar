@@ -1,0 +1,16 @@
+PYTHON ?= python3
+
+.PHONY: build validate test gate
+
+build:
+	$(PYTHON) tools/build.py
+
+validate:
+	$(PYTHON) tools/validate.py
+
+test:
+	$(PYTHON) -m pytest -q
+
+# Every check that exists, in one command.
+gate:
+	$(PYTHON) -m pytest -q
