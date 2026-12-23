@@ -1,0 +1,68 @@
+{
+  "calendar_id": "ZZAA",
+  "name": "Invented city",
+  "fpml_business_center": "ZZAA",
+  "kind": "banking_day",
+  "authority": {
+    "name": "Invented Authority",
+    "mic": null,
+    "lei": null
+  },
+  "currencies": [],
+  "country_code": null,
+  "timezone": "Etc/UTC",
+  "generation_range": [
+    "2050-01-01",
+    "2050-12-31"
+  ],
+  "weekend": [
+    {
+      "effective_from": "2050-01-01",
+      "weekend_days": [
+        5,
+        6
+      ],
+      "source_title": "Invented document weekend",
+      "source_url": "https://example.org/weekend",
+      "checked_on": "2050-01-02"
+    }
+  ],
+  "rules": [],
+  "closures": [],
+  "ad_hoc_closures": [],
+  "early_closes": [],
+  "operating_hours": [],
+  "cutoffs": [],
+  "fetcher_status": "none",
+  "verification": {
+    "class": "single_source",
+    "basis": "curated",
+    "last_checked": "2050-01-02",
+    "reference_note": "Invented note.",
+    "coverage": {
+      "from": "2050-01-01",
+      "to": "2050-12-31",
+      "sources": [
+        {
+          "from": "2050-01-01",
+          "to": "2050-12-31",
+          "source": "invented published span",
+          "evidence": "published",
+          "documents": [
+            {
+              "source_title": "Invented document list",
+              "source_url": "https://example.org/list",
+              "checked_on": "2050-01-02",
+              "covers_to": "2050-12-31"
+            }
+          ],
+          "unconfirmed": [],
+          "contradicted_by": [],
+          "recheck_date": null
+        }
+      ]
+    },
+    "hours": []
+  },
+  "note": null
+}

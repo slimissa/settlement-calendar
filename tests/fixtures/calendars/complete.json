@@ -1,0 +1,429 @@
+{
+  "calendar_id": "ZZ-INVENTED-SYSTEM",
+  "name": "Invented settlement system",
+  "fpml_business_center": null,
+  "kind": "payment_system",
+  "authority": {
+    "name": "Invented Authority",
+    "mic": "QQAA",
+    "lei": "QQQQQQQQQQQQQQQQQQ00"
+  },
+  "currencies": [
+    "QAA",
+    "QBB"
+  ],
+  "country_code": "ZZ",
+  "timezone": "Etc/UTC",
+  "generation_range": [
+    "2050-01-01",
+    "2050-12-31"
+  ],
+  "weekend": [
+    {
+      "effective_from": "2050-01-01",
+      "weekend_days": [
+        5,
+        6
+      ],
+      "source_title": "Invented document weekend",
+      "source_url": "https://example.org/weekend",
+      "checked_on": "2050-01-02"
+    },
+    {
+      "effective_from": "2050-07-01",
+      "weekend_days": [],
+      "source_title": "Invented document weekend",
+      "source_url": "https://example.org/weekend",
+      "checked_on": "2050-01-02"
+    }
+  ],
+  "rules": [
+    {
+      "rule": "fixed_date",
+      "name": "Invented fixed_date",
+      "status": "closed",
+      "effective_from": "2050-01-01",
+      "effective_to": null,
+      "source_title": "Invented document rules",
+      "source_url": "https://example.org/rules",
+      "checked_on": "2050-01-02",
+      "month": 1,
+      "day": 11
+    },
+    {
+      "rule": "fixed_with_weekend_adjustment",
+      "name": "Invented fixed_with_weekend_adjustment",
+      "status": "closed",
+      "effective_from": "2050-01-01",
+      "effective_to": "2050-06-30",
+      "source_title": "Invented document rules",
+      "source_url": "https://example.org/rules",
+      "checked_on": "2050-01-02",
+      "month": 2,
+      "day": 12
+    },
+    {
+      "rule": "fixed_with_sunday_observance",
+      "name": "Invented fixed_with_sunday_observance",
+      "status": "closed",
+      "effective_from": "2050-01-01",
+      "effective_to": null,
+      "source_title": "Invented document rules",
+      "source_url": "https://example.org/rules",
+      "checked_on": "2050-01-02",
+      "month": 3,
+      "day": 13
+    },
+    {
+      "rule": "fixed_with_thursday_observance",
+      "name": "Invented fixed_with_thursday_observance",
+      "status": "closed",
+      "effective_from": "2050-01-01",
+      "effective_to": null,
+      "source_title": "Invented document rules",
+      "source_url": "https://example.org/rules",
+      "checked_on": "2050-01-02",
+      "month": 4,
+      "day": 14
+    },
+    {
+      "rule": "nth_weekday",
+      "name": "Invented nth_weekday",
+      "status": "early_close",
+      "effective_from": "2050-01-01",
+      "effective_to": null,
+      "source_title": "Invented document rules",
+      "source_url": "https://example.org/rules",
+      "checked_on": "2050-01-02",
+      "month": 5,
+      "weekday": "monday",
+      "n": 2,
+      "early_close_time": "13:00",
+      "scope": "trading"
+    },
+    {
+      "rule": "last_weekday",
+      "name": "Invented last_weekday",
+      "status": "early_close",
+      "effective_from": "2050-01-01",
+      "effective_to": null,
+      "source_title": "Invented document rules",
+      "source_url": "https://example.org/rules",
+      "checked_on": "2050-01-02",
+      "month": 6,
+      "weekday": "friday",
+      "early_close_time": "12:00",
+      "scope": "settlement"
+    },
+    {
+      "rule": "easter_offset",
+      "name": "Invented easter_offset",
+      "status": "closed",
+      "effective_from": "2050-01-01",
+      "effective_to": null,
+      "source_title": "Invented document rules",
+      "source_url": "https://example.org/rules",
+      "checked_on": "2050-01-02",
+      "offset_days": -3
+    }
+  ],
+  "closures": [
+    {
+      "date": "2050-01-11",
+      "name": "Invented day A",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Invented document list",
+      "source_url": "https://example.org/list",
+      "checked_on": "2050-01-02"
+    },
+    {
+      "date": "2050-02-12",
+      "name": "Invented day B",
+      "status": "closed",
+      "predicted": true,
+      "evidence": "rule_derived",
+      "source_title": "Invented document list",
+      "source_url": "https://example.org/list",
+      "checked_on": "2050-01-02",
+      "recheck_date": "2050-02-01"
+    },
+    {
+      "date": "2050-03-14",
+      "name": "Invented day C",
+      "status": "closed",
+      "predicted": true,
+      "evidence": "predicted",
+      "source_title": "Invented document list",
+      "source_url": "https://example.org/list",
+      "checked_on": "2050-01-02",
+      "predicted_reason": "Invented reason.",
+      "predicted_as_of": "2050-01-02",
+      "prediction_confidence": "high",
+      "recheck_date": "2050-02-01"
+    },
+    {
+      "date": "2050-04-21",
+      "name": "Invented day D",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "tentative",
+      "source_title": "Invented document list",
+      "source_url": "https://example.org/list",
+      "checked_on": "2050-01-02",
+      "recheck_date": "2050-02-01"
+    },
+    {
+      "date": "2050-05-17",
+      "name": "Invented day E",
+      "status": "closed",
+      "predicted": true,
+      "evidence": "unconfirmed",
+      "source_title": "Invented document list",
+      "source_url": "https://example.org/list",
+      "checked_on": "2050-01-02",
+      "recheck_date": "2050-02-01"
+    }
+  ],
+  "ad_hoc_closures": [
+    {
+      "date": "2050-06-08",
+      "name": "Invented event A",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Invented document list",
+      "source_url": "https://example.org/list",
+      "checked_on": "2050-01-02"
+    },
+    {
+      "date": "2050-06-09",
+      "name": "Invented event B",
+      "status": "delayed_open",
+      "predicted": true,
+      "evidence": "predicted",
+      "source_title": "Invented document list",
+      "source_url": "https://example.org/list",
+      "checked_on": "2050-01-02",
+      "delayed_open_time": "11:30",
+      "predicted_reason": "Invented reason.",
+      "predicted_as_of": "2050-01-02",
+      "prediction_confidence": "medium",
+      "recheck_date": "2050-02-01"
+    },
+    {
+      "date": "2050-06-10",
+      "name": "Invented event C",
+      "status": "early_close",
+      "predicted": false,
+      "evidence": "unconfirmed",
+      "source_title": "Invented document list",
+      "source_url": "https://example.org/list",
+      "checked_on": "2050-01-02",
+      "early_close_time": "15:00",
+      "recheck_date": "2050-02-01"
+    }
+  ],
+  "early_closes": [
+    {
+      "date": "2050-08-03",
+      "name": "Invented half day",
+      "status": "early_close",
+      "early_close_time": "14:00",
+      "scope": "settlement",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Invented document list",
+      "source_url": "https://example.org/list",
+      "checked_on": "2050-01-02"
+    },
+    {
+      "date": "2050-08-03",
+      "name": "Invented half day",
+      "status": "early_close",
+      "early_close_time": "13:00",
+      "scope": "trading",
+      "predicted": true,
+      "evidence": "predicted",
+      "source_title": "Invented document list",
+      "source_url": "https://example.org/list",
+      "checked_on": "2050-01-02",
+      "predicted_reason": "Invented reason.",
+      "predicted_as_of": "2050-01-02",
+      "prediction_confidence": "low",
+      "recheck_date": "2050-02-01"
+    }
+  ],
+  "operating_hours": [
+    {
+      "effective_from": "2050-01-01",
+      "open": "21:00",
+      "open_day_offset": -1,
+      "close": "19:00",
+      "close_day_offset": 0,
+      "source_title": "Invented document hours",
+      "source_url": "https://example.org/hours",
+      "checked_on": "2050-01-02"
+    },
+    {
+      "effective_from": "2050-07-01",
+      "open": "00:00",
+      "open_day_offset": 0,
+      "close": "02:00",
+      "close_day_offset": 1,
+      "source_title": "Invented document hours",
+      "source_url": "https://example.org/hours",
+      "checked_on": "2050-01-02"
+    }
+  ],
+  "cutoffs": [
+    {
+      "effective_from": "2050-01-01",
+      "kind": "customer",
+      "day_type": "regular",
+      "time": "17:00",
+      "day_offset": 0,
+      "source_title": "Invented document hours",
+      "source_url": "https://example.org/hours",
+      "checked_on": "2050-01-02"
+    },
+    {
+      "effective_from": "2050-01-01",
+      "kind": "interbank",
+      "day_type": "regular",
+      "time": "18:00",
+      "day_offset": 0,
+      "source_title": "Invented document hours",
+      "source_url": "https://example.org/hours",
+      "checked_on": "2050-01-02"
+    },
+    {
+      "effective_from": "2050-01-01",
+      "kind": "securities",
+      "day_type": "regular",
+      "time": "23:30",
+      "day_offset": -1,
+      "source_title": "Invented document hours",
+      "source_url": "https://example.org/hours",
+      "checked_on": "2050-01-02"
+    },
+    {
+      "effective_from": "2050-01-01",
+      "kind": "customer",
+      "day_type": "early_close",
+      "time": "01:00",
+      "day_offset": 1,
+      "source_title": "Invented document hours",
+      "source_url": "https://example.org/hours",
+      "checked_on": "2050-01-02"
+    }
+  ],
+  "fetcher_status": "none",
+  "verification": {
+    "class": "single_source",
+    "basis": "curated",
+    "last_checked": "2050-01-02",
+    "reference_note": "Invented note.",
+    "coverage": {
+      "from": "2050-01-01",
+      "to": "2050-12-31",
+      "sources": [
+        {
+          "from": "2050-01-01",
+          "to": "2050-03-31",
+          "source": "invented published span",
+          "evidence": "published",
+          "documents": [
+            {
+              "source_title": "Invented document list",
+              "source_url": "https://example.org/list",
+              "checked_on": "2050-01-02",
+              "covers_to": "2050-06-30"
+            }
+          ],
+          "unconfirmed": [
+            "2050-02-12"
+          ],
+          "contradicted_by": [
+            "2050-03-14"
+          ],
+          "recheck_date": "2050-02-01"
+        },
+        {
+          "from": "2050-04-01",
+          "to": "2050-06-30",
+          "source": "invented rule_derived span",
+          "evidence": "rule_derived",
+          "documents": [
+            {
+              "source_title": "Invented document rules",
+              "source_url": "https://example.org/rules",
+              "checked_on": "2050-01-02",
+              "covers_to": "2050-12-31"
+            },
+            {
+              "source_title": "Invented document list",
+              "source_url": "https://example.org/list",
+              "checked_on": "2050-01-02",
+              "covers_to": "2050-06-30"
+            }
+          ],
+          "unconfirmed": [],
+          "contradicted_by": [],
+          "recheck_date": null
+        },
+        {
+          "from": "2050-07-01",
+          "to": "2050-09-30",
+          "source": "invented predicted span",
+          "evidence": "predicted",
+          "documents": [
+            {
+              "source_title": "Invented document rules",
+              "source_url": "https://example.org/rules",
+              "checked_on": "2050-01-02",
+              "covers_to": "2050-12-31"
+            }
+          ],
+          "unconfirmed": [],
+          "contradicted_by": [],
+          "recheck_date": "2050-02-01"
+        },
+        {
+          "from": "2050-10-01",
+          "to": "2050-12-31",
+          "source": "invented unpublished span",
+          "evidence": "unpublished",
+          "documents": [],
+          "unconfirmed": [],
+          "contradicted_by": [],
+          "recheck_date": "2050-02-01"
+        }
+      ]
+    },
+    "hours": [
+      {
+        "applies_to": "operating_hours",
+        "effective_from": "2050-01-01",
+        "status": "verified",
+        "note": null,
+        "source_title": "Invented document hours",
+        "source_url": "https://example.org/hours",
+        "checked_on": "2050-01-02",
+        "verified_from": "2050-01-01"
+      },
+      {
+        "applies_to": "cutoffs",
+        "effective_from": "2050-01-01",
+        "status": "unconfirmed",
+        "note": "Invented note.",
+        "source_title": "Invented document hours",
+        "source_url": "https://example.org/hours",
+        "checked_on": "2050-01-02",
+        "recheck_date": "2050-02-01"
+      }
+    ]
+  },
+  "note": "Invented calendar that uses every field."
+}

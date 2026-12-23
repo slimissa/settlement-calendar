@@ -1,0 +1,1568 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/slimissa/settlement-calendar/schema/1.0.0",
+  "title": "settlement-calendar data schema",
+  "description": "Schema 1.0.0, with two entry points: definitions/calendar for one file in calendars/, and definitions/registry for the built settlement_calendar.json. validate.py checks each file against its own definition, so that an error names the exact field; the oneOf at the root serves editors and other tools. The rules a schema cannot express are V1 to V14 in tools/validate.py.",
+  "oneOf": [
+    {
+      "$ref": "#/definitions/calendar"
+    },
+    {
+      "$ref": "#/definitions/registry"
+    }
+  ],
+  "definitions": {
+    "text": {
+      "description": "A string with at least one visible character.",
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "semver": {
+      "description": "MAJOR.MINOR.PATCH.",
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "date": {
+      "description": "A calendar date, YYYY-MM-DD.",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "format": "date"
+    },
+    "time": {
+      "description": "A time of day, HH:MM from 00:00 to 23:59, local to the calendar's timezone.",
+      "type": "string",
+      "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+    },
+    "url": {
+      "description": "An https URL.",
+      "type": "string",
+      "pattern": "^https://[^\\s/]+(/\\S*)?$"
+    },
+    "scope": {
+      "description": "What an early close changes: trading (a recommendation to stop trading, which never changes a settlement answer) or settlement (the settlement day itself ends early).",
+      "type": "string",
+      "enum": [
+        "trading",
+        "settlement"
+      ]
+    },
+    "evidence": {
+      "description": "How a date is known. published: the authority's own list names the date. rule_derived: the authority's own standing rule, applied to a year it has not listed. predicted: computed or taken from a precedent, with no such rule. tentative: the authority published it and calls it provisional. unconfirmed: the authority's document has not been read, or does not settle the point. predicted (the flag) must be false for published and tentative, true for rule_derived and predicted, and may be either for unconfirmed. This field has no exchange-calendar equivalent.",
+      "type": "string",
+      "enum": [
+        "published",
+        "rule_derived",
+        "predicted",
+        "tentative",
+        "unconfirmed"
+      ]
+    },
+    "evidence_rules": {
+      "description": "The conditions shared by every dated entry: the predicted flag agrees with evidence, prediction fields appear only on predictions, and every doubtful date has a recheck_date.",
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "evidence"
+            ],
+            "properties": {
+              "evidence": {
+                "enum": [
+                  "published",
+                  "tentative"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "predicted": {
+                "const": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "evidence"
+            ],
+            "properties": {
+              "evidence": {
+                "enum": [
+                  "rule_derived",
+                  "predicted"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "predicted": {
+                "const": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "evidence"
+            ],
+            "properties": {
+              "evidence": {
+                "const": "predicted"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "predicted_reason",
+              "predicted_as_of",
+              "prediction_confidence"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "evidence"
+            ],
+            "properties": {
+              "evidence": {
+                "enum": [
+                  "published",
+                  "rule_derived",
+                  "tentative",
+                  "unconfirmed"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "predicted_reason": {
+                "not": {}
+              },
+              "predicted_as_of": {
+                "not": {}
+              },
+              "prediction_confidence": {
+                "not": {}
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "evidence"
+            ],
+            "properties": {
+              "evidence": {
+                "enum": [
+                  "predicted",
+                  "tentative",
+                  "unconfirmed"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "recheck_date"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "evidence"
+            ],
+            "properties": {
+              "evidence": {
+                "const": "published"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "recheck_date": {
+                "not": {}
+              }
+            }
+          }
+        }
+      ]
+    },
+    "meta": {
+      "description": "Identity of the built registry file.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "schema_version",
+        "updated",
+        "description",
+        "project",
+        "license"
+      ],
+      "properties": {
+        "version": {
+          "description": "The registry version, equal to VERSION.",
+          "$ref": "#/definitions/semver"
+        },
+        "schema_version": {
+          "description": "The version of this schema.",
+          "const": "1.0.0"
+        },
+        "updated": {
+          "description": "The day the data last changed. Authored in tools/registry_meta.json, never read from the clock.",
+          "$ref": "#/definitions/date"
+        },
+        "description": {
+          "description": "What the registry holds.",
+          "$ref": "#/definitions/text"
+        },
+        "project": {
+          "description": "The project the registry belongs to.",
+          "$ref": "#/definitions/text"
+        },
+        "license": {
+          "description": "The SPDX identifier of the data licence.",
+          "const": "Apache-2.0"
+        }
+      }
+    },
+    "authority": {
+      "description": "The body that decides this calendar.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "mic",
+        "lei"
+      ],
+      "properties": {
+        "name": {
+          "description": "The authority's own name.",
+          "$ref": "#/definitions/text"
+        },
+        "mic": {
+          "description": "Its ISO 10383 MIC, or null. Checked against the vendored iso10383 snapshot.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Z0-9]{4}$"
+        },
+        "lei": {
+          "description": "Its ISO 17442 LEI, or null.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+        }
+      }
+    },
+    "weekend_entry": {
+      "description": "The weekly non-operating days from one date on.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "effective_from",
+        "weekend_days",
+        "source_title",
+        "source_url",
+        "checked_on"
+      ],
+      "properties": {
+        "effective_from": {
+          "description": "First day this weekend applies.",
+          "$ref": "#/definitions/date"
+        },
+        "weekend_days": {
+          "description": "Weekday numbers, 0=Monday to 6=Sunday. Empty for a system that operates seven days a week.",
+          "type": "array",
+          "maxItems": 7,
+          "uniqueItems": true,
+          "items": {
+            "description": "A weekday number.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 6
+          }
+        },
+        "source_title": {
+          "description": "Title of the authority's document that gives this value.",
+          "$ref": "#/definitions/text"
+        },
+        "source_url": {
+          "description": "Where that document was read.",
+          "$ref": "#/definitions/url"
+        },
+        "checked_on": {
+          "description": "The day the document was last read.",
+          "$ref": "#/definitions/date"
+        }
+      }
+    },
+    "rule": {
+      "description": "A standing rule of the authority. The build generates dates from it; consumers read dates and never run rules.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rule",
+        "name",
+        "status",
+        "effective_from",
+        "effective_to",
+        "source_title",
+        "source_url",
+        "checked_on"
+      ],
+      "properties": {
+        "rule": {
+          "description": "The recurrence, with exchange-calendar's seven values. The four fixed_* rules take month and day; they differ in how a date on a weekend day is observed.",
+          "type": "string",
+          "enum": [
+            "fixed_date",
+            "fixed_with_weekend_adjustment",
+            "fixed_with_sunday_observance",
+            "fixed_with_thursday_observance",
+            "nth_weekday",
+            "last_weekday",
+            "easter_offset"
+          ]
+        },
+        "name": {
+          "description": "The occasion, as the authority names it.",
+          "$ref": "#/definitions/text"
+        },
+        "status": {
+          "description": "What the rule produces.",
+          "type": "string",
+          "enum": [
+            "closed",
+            "early_close"
+          ]
+        },
+        "effective_from": {
+          "description": "First date on which the rule can produce an entry, inclusive.",
+          "$ref": "#/definitions/date"
+        },
+        "effective_to": {
+          "description": "Last date on which the rule can produce an entry, inclusive, or null while it is in force.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "format": "date"
+        },
+        "source_title": {
+          "description": "Title of the authority's document that gives this value.",
+          "$ref": "#/definitions/text"
+        },
+        "source_url": {
+          "description": "Where that document was read.",
+          "$ref": "#/definitions/url"
+        },
+        "checked_on": {
+          "description": "The day the document was last read.",
+          "$ref": "#/definitions/date"
+        },
+        "month": {
+          "description": "Month number.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "day": {
+          "description": "Day of the month.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 31
+        },
+        "weekday": {
+          "description": "The weekday counted.",
+          "type": "string",
+          "enum": [
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
+            "saturday",
+            "sunday"
+          ]
+        },
+        "n": {
+          "description": "For nth_weekday: 1 is the first occurrence and 5 the fifth. A month without a fifth occurrence gives no date; use last_weekday for the last one.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "offset_days": {
+          "description": "For easter_offset: days from Western Easter Sunday, negative before it.",
+          "type": "integer"
+        },
+        "early_close_time": {
+          "description": "Only for status early_close.",
+          "$ref": "#/definitions/time"
+        },
+        "scope": {
+          "description": "Only for status early_close.",
+          "$ref": "#/definitions/scope"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "rule"
+            ],
+            "properties": {
+              "rule": {
+                "enum": [
+                  "fixed_date",
+                  "fixed_with_weekend_adjustment",
+                  "fixed_with_sunday_observance",
+                  "fixed_with_thursday_observance"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "month",
+              "day"
+            ],
+            "properties": {
+              "weekday": {
+                "not": {}
+              },
+              "n": {
+                "not": {}
+              },
+              "offset_days": {
+                "not": {}
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "rule"
+            ],
+            "properties": {
+              "rule": {
+                "const": "nth_weekday"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "month",
+              "weekday",
+              "n"
+            ],
+            "properties": {
+              "day": {
+                "not": {}
+              },
+              "offset_days": {
+                "not": {}
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "rule"
+            ],
+            "properties": {
+              "rule": {
+                "const": "last_weekday"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "month",
+              "weekday"
+            ],
+            "properties": {
+              "day": {
+                "not": {}
+              },
+              "n": {
+                "not": {}
+              },
+              "offset_days": {
+                "not": {}
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "rule"
+            ],
+            "properties": {
+              "rule": {
+                "const": "easter_offset"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "offset_days"
+            ],
+            "properties": {
+              "month": {
+                "not": {}
+              },
+              "day": {
+                "not": {}
+              },
+              "weekday": {
+                "not": {}
+              },
+              "n": {
+                "not": {}
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "const": "early_close"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "early_close_time",
+              "scope"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "const": "closed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "early_close_time": {
+                "not": {}
+              },
+              "scope": {
+                "not": {}
+              }
+            }
+          }
+        }
+      ]
+    },
+    "closure": {
+      "description": "A full closure. It may fall on a weekend day, because authorities list such dates.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "date",
+        "name",
+        "status",
+        "predicted",
+        "evidence",
+        "source_title",
+        "source_url",
+        "checked_on"
+      ],
+      "properties": {
+        "date": {
+          "description": "The day, in the calendar's own time zone.",
+          "$ref": "#/definitions/date"
+        },
+        "name": {
+          "description": "The occasion, as the authority names it. Never carries a \"(predicted)\" suffix.",
+          "$ref": "#/definitions/text"
+        },
+        "status": {
+          "description": "exchange-calendar's field. A closure is always closed.",
+          "const": "closed"
+        },
+        "predicted": {
+          "description": "exchange-calendar's field and meaning: true when the date was derived from a rule or a precedent and no notice for that year has been read. Tied to evidence.",
+          "type": "boolean"
+        },
+        "evidence": {
+          "description": "How the date is known. Says what the predicted flag cannot.",
+          "$ref": "#/definitions/evidence"
+        },
+        "source_title": {
+          "description": "Title of the authority's document that gives this value.",
+          "$ref": "#/definitions/text"
+        },
+        "source_url": {
+          "description": "Where that document was read.",
+          "$ref": "#/definitions/url"
+        },
+        "checked_on": {
+          "description": "The day the document was last read.",
+          "$ref": "#/definitions/date"
+        },
+        "predicted_reason": {
+          "description": "What the prediction rests on. Only for evidence predicted.",
+          "$ref": "#/definitions/text"
+        },
+        "predicted_as_of": {
+          "description": "The day the prediction was made. Only for evidence predicted.",
+          "$ref": "#/definitions/date"
+        },
+        "prediction_confidence": {
+          "description": "How sure the prediction is. Only for evidence predicted.",
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "recheck_date": {
+          "description": "The day by which the authority's document must be read again. Required for predicted, tentative and unconfirmed; refused for published; optional for rule_derived.",
+          "$ref": "#/definitions/date"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/definitions/evidence_rules"
+        }
+      ]
+    },
+    "ad_hoc_closure": {
+      "description": "A one-off event no rule produces, such as a day of mourning or an outage.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "date",
+        "name",
+        "status",
+        "predicted",
+        "evidence",
+        "source_title",
+        "source_url",
+        "checked_on"
+      ],
+      "properties": {
+        "date": {
+          "description": "The day, in the calendar's own time zone.",
+          "$ref": "#/definitions/date"
+        },
+        "name": {
+          "description": "The occasion, as the authority names it. Never carries a \"(predicted)\" suffix.",
+          "$ref": "#/definitions/text"
+        },
+        "status": {
+          "description": "exchange-calendar's field: what happens on the day.",
+          "type": "string",
+          "enum": [
+            "closed",
+            "delayed_open",
+            "early_close"
+          ]
+        },
+        "predicted": {
+          "description": "exchange-calendar's field and meaning: true when the date was derived from a rule or a precedent and no notice for that year has been read. Tied to evidence.",
+          "type": "boolean"
+        },
+        "evidence": {
+          "description": "How the date is known. Says what the predicted flag cannot.",
+          "$ref": "#/definitions/evidence"
+        },
+        "source_title": {
+          "description": "Title of the authority's document that gives this value.",
+          "$ref": "#/definitions/text"
+        },
+        "source_url": {
+          "description": "Where that document was read.",
+          "$ref": "#/definitions/url"
+        },
+        "checked_on": {
+          "description": "The day the document was last read.",
+          "$ref": "#/definitions/date"
+        },
+        "delayed_open_time": {
+          "description": "Only for status delayed_open.",
+          "$ref": "#/definitions/time"
+        },
+        "early_close_time": {
+          "description": "Only for status early_close.",
+          "$ref": "#/definitions/time"
+        },
+        "predicted_reason": {
+          "description": "What the prediction rests on. Only for evidence predicted.",
+          "$ref": "#/definitions/text"
+        },
+        "predicted_as_of": {
+          "description": "The day the prediction was made. Only for evidence predicted.",
+          "$ref": "#/definitions/date"
+        },
+        "prediction_confidence": {
+          "description": "How sure the prediction is. Only for evidence predicted.",
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "recheck_date": {
+          "description": "The day by which the authority's document must be read again. Required for predicted, tentative and unconfirmed; refused for published; optional for rule_derived.",
+          "$ref": "#/definitions/date"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "const": "delayed_open"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "delayed_open_time"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "closed",
+                  "early_close"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "delayed_open_time": {
+                "not": {}
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "const": "early_close"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "early_close_time"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "closed",
+                  "delayed_open"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "early_close_time": {
+                "not": {}
+              }
+            }
+          }
+        },
+        {
+          "$ref": "#/definitions/evidence_rules"
+        }
+      ]
+    },
+    "early_close": {
+      "description": "A scheduled early close.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "date",
+        "name",
+        "status",
+        "early_close_time",
+        "scope",
+        "predicted",
+        "evidence",
+        "source_title",
+        "source_url",
+        "checked_on"
+      ],
+      "properties": {
+        "date": {
+          "description": "The day, in the calendar's own time zone.",
+          "$ref": "#/definitions/date"
+        },
+        "name": {
+          "description": "The occasion, as the authority names it. Never carries a \"(predicted)\" suffix.",
+          "$ref": "#/definitions/text"
+        },
+        "status": {
+          "description": "exchange-calendar's field. Always early_close.",
+          "const": "early_close"
+        },
+        "early_close_time": {
+          "description": "The time the day ends.",
+          "$ref": "#/definitions/time"
+        },
+        "scope": {
+          "description": "Whether the early close concerns trading or settlement.",
+          "$ref": "#/definitions/scope"
+        },
+        "predicted": {
+          "description": "exchange-calendar's field and meaning: true when the date was derived from a rule or a precedent and no notice for that year has been read. Tied to evidence.",
+          "type": "boolean"
+        },
+        "evidence": {
+          "description": "How the date is known. Says what the predicted flag cannot.",
+          "$ref": "#/definitions/evidence"
+        },
+        "source_title": {
+          "description": "Title of the authority's document that gives this value.",
+          "$ref": "#/definitions/text"
+        },
+        "source_url": {
+          "description": "Where that document was read.",
+          "$ref": "#/definitions/url"
+        },
+        "checked_on": {
+          "description": "The day the document was last read.",
+          "$ref": "#/definitions/date"
+        },
+        "predicted_reason": {
+          "description": "What the prediction rests on. Only for evidence predicted.",
+          "$ref": "#/definitions/text"
+        },
+        "predicted_as_of": {
+          "description": "The day the prediction was made. Only for evidence predicted.",
+          "$ref": "#/definitions/date"
+        },
+        "prediction_confidence": {
+          "description": "How sure the prediction is. Only for evidence predicted.",
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "recheck_date": {
+          "description": "The day by which the authority's document must be read again. Required for predicted, tentative and unconfirmed; refused for published; optional for rule_derived.",
+          "$ref": "#/definitions/date"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/definitions/evidence_rules"
+        }
+      ]
+    },
+    "operating_hours_entry": {
+      "description": "The operating hours from one date on. The offsets place each time on the business day itself or on a neighbouring calendar day, so a day may start the evening before.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "effective_from",
+        "open",
+        "open_day_offset",
+        "close",
+        "close_day_offset",
+        "source_title",
+        "source_url",
+        "checked_on"
+      ],
+      "properties": {
+        "effective_from": {
+          "description": "First business day these hours apply to.",
+          "$ref": "#/definitions/date"
+        },
+        "open": {
+          "description": "Opening time.",
+          "$ref": "#/definitions/time"
+        },
+        "open_day_offset": {
+          "description": "Calendar day of the opening: -1 the day before the business day, 0 the day itself.",
+          "type": "integer",
+          "enum": [
+            -1,
+            0
+          ]
+        },
+        "close": {
+          "description": "Closing time.",
+          "$ref": "#/definitions/time"
+        },
+        "close_day_offset": {
+          "description": "Calendar day of the close: 0 the business day itself, 1 the day after.",
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "source_title": {
+          "description": "Title of the authority's document that gives this value.",
+          "$ref": "#/definitions/text"
+        },
+        "source_url": {
+          "description": "Where that document was read.",
+          "$ref": "#/definitions/url"
+        },
+        "checked_on": {
+          "description": "The day the document was last read.",
+          "$ref": "#/definitions/date"
+        }
+      }
+    },
+    "cutoff": {
+      "description": "A final settlement cut-off from one date on, for one kind and one day type.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "effective_from",
+        "kind",
+        "day_type",
+        "time",
+        "day_offset",
+        "source_title",
+        "source_url",
+        "checked_on"
+      ],
+      "properties": {
+        "effective_from": {
+          "description": "First business day this cut-off applies to.",
+          "$ref": "#/definitions/date"
+        },
+        "kind": {
+          "description": "Whose instructions it stops: customer payments, interbank payments, or securities transfers.",
+          "type": "string",
+          "enum": [
+            "customer",
+            "interbank",
+            "securities"
+          ]
+        },
+        "day_type": {
+          "description": "The days it applies to: regular days or early-close days.",
+          "type": "string",
+          "enum": [
+            "regular",
+            "early_close"
+          ]
+        },
+        "time": {
+          "description": "The cut-off.",
+          "$ref": "#/definitions/time"
+        },
+        "day_offset": {
+          "description": "Calendar day of the cut-off: -1 the day before the business day, 0 the day itself, 1 the day after.",
+          "type": "integer",
+          "enum": [
+            -1,
+            0,
+            1
+          ]
+        },
+        "source_title": {
+          "description": "Title of the authority's document that gives this value.",
+          "$ref": "#/definitions/text"
+        },
+        "source_url": {
+          "description": "Where that document was read.",
+          "$ref": "#/definitions/url"
+        },
+        "checked_on": {
+          "description": "The day the document was last read.",
+          "$ref": "#/definitions/date"
+        }
+      }
+    },
+    "document": {
+      "description": "One source document behind a coverage span.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_title",
+        "source_url",
+        "checked_on",
+        "covers_to"
+      ],
+      "properties": {
+        "source_title": {
+          "description": "Title of the authority's document that gives this value.",
+          "$ref": "#/definitions/text"
+        },
+        "source_url": {
+          "description": "Where that document was read.",
+          "$ref": "#/definitions/url"
+        },
+        "checked_on": {
+          "description": "The day the document was last read.",
+          "$ref": "#/definitions/date"
+        },
+        "covers_to": {
+          "description": "The last day this document speaks for. The same in every span that cites the document.",
+          "$ref": "#/definitions/date"
+        }
+      }
+    },
+    "coverage_span": {
+      "description": "One stretch of days with the same evidence. The spans tile generation_range.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from",
+        "to",
+        "source",
+        "evidence",
+        "documents",
+        "unconfirmed",
+        "contradicted_by",
+        "recheck_date"
+      ],
+      "properties": {
+        "from": {
+          "description": "First day of the span.",
+          "$ref": "#/definitions/date"
+        },
+        "to": {
+          "description": "Last day of the span, inclusive.",
+          "$ref": "#/definitions/date"
+        },
+        "source": {
+          "description": "Short label for the span's sources.",
+          "$ref": "#/definitions/text"
+        },
+        "evidence": {
+          "description": "How the span is known, with the meanings of a closure's evidence; unpublished: the authority has published nothing for these days.",
+          "type": "string",
+          "enum": [
+            "published",
+            "rule_derived",
+            "predicted",
+            "unpublished"
+          ]
+        },
+        "documents": {
+          "description": "The documents behind the span. At least one, unless evidence is unpublished.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/document"
+          }
+        },
+        "unconfirmed": {
+          "description": "Days in the span that no document settles.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/definitions/date"
+          }
+        },
+        "contradicted_by": {
+          "description": "Days in the span on which another source disagrees.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/definitions/date"
+          }
+        },
+        "recheck_date": {
+          "description": "The day by which the span must be checked again. Not null when unconfirmed is not empty, or when evidence is predicted or unpublished.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "format": "date"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "evidence"
+            ],
+            "properties": {
+              "evidence": {
+                "enum": [
+                  "published",
+                  "rule_derived",
+                  "predicted"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "documents": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "evidence"
+            ],
+            "properties": {
+              "evidence": {
+                "enum": [
+                  "predicted",
+                  "unpublished"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "recheck_date": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "unconfirmed"
+            ],
+            "properties": {
+              "unconfirmed": {
+                "minItems": 1
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "recheck_date": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "coverage": {
+      "description": "Which sources back which days.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from",
+        "to",
+        "sources"
+      ],
+      "properties": {
+        "from": {
+          "description": "Equal to the start of generation_range.",
+          "$ref": "#/definitions/date"
+        },
+        "to": {
+          "description": "Equal to the end of generation_range.",
+          "$ref": "#/definitions/date"
+        },
+        "sources": {
+          "description": "The spans, in date order, with no gap and no overlap.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/coverage_span"
+          }
+        }
+      }
+    },
+    "hours_evidence": {
+      "description": "Evidence for one entry of operating_hours or cutoffs.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "applies_to",
+        "effective_from",
+        "status",
+        "note",
+        "source_title",
+        "source_url",
+        "checked_on"
+      ],
+      "properties": {
+        "applies_to": {
+          "description": "The dated list this evidence is for.",
+          "type": "string",
+          "enum": [
+            "operating_hours",
+            "cutoffs"
+          ]
+        },
+        "effective_from": {
+          "description": "The effective_from of the entry this evidence is for.",
+          "$ref": "#/definitions/date"
+        },
+        "status": {
+          "description": "verified: the authority's own document gives the value. unconfirmed: it does not, or has not been read.",
+          "type": "string",
+          "enum": [
+            "verified",
+            "unconfirmed"
+          ]
+        },
+        "note": {
+          "description": "Free text, or null.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "\\S"
+        },
+        "source_title": {
+          "description": "Title of the authority's document that gives this value.",
+          "$ref": "#/definitions/text"
+        },
+        "source_url": {
+          "description": "Where that document was read.",
+          "$ref": "#/definitions/url"
+        },
+        "checked_on": {
+          "description": "The day the document was last read.",
+          "$ref": "#/definitions/date"
+        },
+        "verified_from": {
+          "description": "The earliest day the cited document proves the value for. Only for status verified.",
+          "$ref": "#/definitions/date"
+        },
+        "recheck_date": {
+          "description": "The day by which the value must be checked again. Required for status unconfirmed.",
+          "$ref": "#/definitions/date"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "const": "verified"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "verified_from"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "const": "unconfirmed"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "recheck_date"
+            ],
+            "properties": {
+              "verified_from": {
+                "not": {}
+              }
+            }
+          }
+        }
+      ]
+    },
+    "verification": {
+      "description": "How the calendar is verified.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "class",
+        "basis",
+        "last_checked",
+        "reference_note",
+        "coverage",
+        "hours"
+      ],
+      "properties": {
+        "class": {
+          "description": "exchange-calendar's four classes. Derived by a tool from S2 on, never authored.",
+          "type": "string",
+          "enum": [
+            "reference_compared",
+            "source_verified",
+            "single_source",
+            "ci_unreachable"
+          ]
+        },
+        "basis": {
+          "description": "The input the class rests on. curated: maintained by hand, with no fetcher and no reference library.",
+          "type": "string",
+          "enum": [
+            "divergence_report",
+            "fetcher:implemented",
+            "ci_network",
+            "curated"
+          ]
+        },
+        "last_checked": {
+          "description": "The day the class was last derived.",
+          "$ref": "#/definitions/date"
+        },
+        "reference_note": {
+          "description": "Which reference was compared, or why none was.",
+          "$ref": "#/definitions/text"
+        },
+        "coverage": {
+          "description": "Which sources back which days.",
+          "$ref": "#/definitions/coverage"
+        },
+        "hours": {
+          "description": "Evidence for operating_hours and cutoffs. May be empty.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/hours_evidence"
+          }
+        }
+      }
+    },
+    "calendar": {
+      "description": "One settlement calendar: one file in calendars/.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "calendar_id",
+        "name",
+        "fpml_business_center",
+        "kind",
+        "authority",
+        "currencies",
+        "country_code",
+        "timezone",
+        "generation_range",
+        "weekend",
+        "rules",
+        "closures",
+        "ad_hoc_closures",
+        "early_closes",
+        "operating_hours",
+        "cutoffs",
+        "fetcher_status",
+        "verification",
+        "note"
+      ],
+      "properties": {
+        "calendar_id": {
+          "description": "Primary key. The FpML business-centre code where the calendar is exactly what that code means, else <scope>-<system>, where scope is an ISO 3166-1 alpha-2 code, EU or INTL. Never renamed once released.",
+          "type": "string",
+          "pattern": "^([A-Z]{4}|([A-Z]{2}|INTL)(-[A-Z0-9]+)+)$"
+        },
+        "name": {
+          "description": "The calendar's name.",
+          "$ref": "#/definitions/text"
+        },
+        "fpml_business_center": {
+          "description": "The FpML business-centre code, equal to calendar_id, or null where no FpML code means this calendar.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Z]{4}$"
+        },
+        "kind": {
+          "description": "What the calendar is the calendar of.",
+          "type": "string",
+          "enum": [
+            "payment_system",
+            "securities_settlement",
+            "market_association",
+            "banking_day",
+            "fx_settlement"
+          ]
+        },
+        "authority": {
+          "description": "The body that decides this calendar.",
+          "$ref": "#/definitions/authority"
+        },
+        "currencies": {
+          "description": "The ISO 4217 codes the system settles. May be empty. No exchange-calendar equivalent.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "description": "An ISO 4217 code.",
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          }
+        },
+        "country_code": {
+          "description": "ISO 3166-1 alpha-2 code, or null for a currency area or a global system.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Z]{2}$"
+        },
+        "timezone": {
+          "description": "IANA time zone of every time in this file.",
+          "$ref": "#/definitions/text"
+        },
+        "generation_range": {
+          "description": "[start, end], both inclusive. A query outside it raises an error.",
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/definitions/date"
+          }
+        },
+        "weekend": {
+          "description": "The weekend, as a dated list.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/weekend_entry"
+          }
+        },
+        "rules": {
+          "description": "The authority's standing rules. Several may start on the same date.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/rule"
+          }
+        },
+        "closures": {
+          "description": "Full closures, in date order.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/closure"
+          }
+        },
+        "ad_hoc_closures": {
+          "description": "One-off closures, delayed opens and early closes, in date order.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ad_hoc_closure"
+          }
+        },
+        "early_closes": {
+          "description": "Scheduled early closes, in order of date, then scope.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/early_close"
+          }
+        },
+        "operating_hours": {
+          "description": "Operating hours, as a dated list. A day with no entry is unknown, not closed.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/operating_hours_entry"
+          }
+        },
+        "cutoffs": {
+          "description": "Final settlement cut-offs, as one dated list per kind and day type.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/cutoff"
+          }
+        },
+        "fetcher_status": {
+          "description": "State of the calendar's automated fetcher, with exchange-calendar's meanings. none: maintained by hand.",
+          "type": "string",
+          "enum": [
+            "implemented",
+            "ci_unreachable",
+            "blocked",
+            "none"
+          ]
+        },
+        "verification": {
+          "description": "How the calendar is verified.",
+          "$ref": "#/definitions/verification"
+        },
+        "note": {
+          "description": "Free text, or null.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "\\S"
+        }
+      }
+    },
+    "registry": {
+      "description": "The built file, settlement_calendar.json.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "meta",
+        "calendars"
+      ],
+      "properties": {
+        "meta": {
+          "description": "Identity of the built file.",
+          "$ref": "#/definitions/meta"
+        },
+        "calendars": {
+          "description": "Every calendar, sorted by calendar_id.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/calendar"
+          }
+        }
+      }
+    }
+  }
+}
