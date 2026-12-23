@@ -5,7 +5,7 @@ A number is one of three things:
 
   a claim      "12 calendars", "3 registry snapshots", "V1 to V17", "as of v1.2.3", ... It must
                equal the value in docs/facts.json, VERSION or tools/registry_meta.json.
-  a name       a date, "ISO 4217", "Apache 2.0", "Python 3.12", ... It is left alone.
+  a name       a date, "ISO 4217", "ADR 0001", "Python 3.12", a list marker, ... It is left alone.
   anything else, which is a problem: nothing would notice when it goes out of date.
 
 Code blocks, inline code and link targets are not read.
@@ -33,7 +33,11 @@ from common import (
 
 DOCUMENTS = ("README.md", "CONTRIBUTING.md")
 NAMES = re.compile(
-    r"\d{4}-\d{2}-\d{2}"
+    r"^\s*\d+\. "  # the marker of a numbered list
+    r"|\d{4}-\d{2}-\d{2}"
+    r"|\balpha-2\b"
+    r"|\bADR \d{4}\b"
+    r"|\bSHA-256\b"
     r"|\bISO (?:\d+-\d+|\d+)"
     r"|\bApache(?: License,? Version)? 2\.0"
     r"|\bPython 3\.\d+"
@@ -49,7 +53,7 @@ def claims(root: Path) -> list[tuple[re.Pattern[str], str]]:
         meta = load_json(root, "tools/registry_meta.json")
         known = {
             r"\bas of v(\d+\.\d+\.\d+)": read_text(root, "VERSION").strip(),
-            r"\bschema (\d+\.\d+\.\d+)": meta["schema_version"],
+            r"\b[Ss]chema (\d+\.\d+\.\d+)": meta["schema_version"],
             r"\bV1 to V(\d+)": facts["validation_rules"],
             r"(?<![\w.])(\d+) calendars?\b": facts["calendars"],
             r"(?<![\w.])(\d+) FpML business-centre codes\b": facts["fpml_codes"],

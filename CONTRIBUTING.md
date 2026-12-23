@@ -1,3 +1,63 @@
 # Contributing
 
-Run `make gate` before every commit. It checks the calendars against schema 1.0.0 and rules V1 to V17.
+The first rule: a value nobody can trace to a real-world text does not go in. A data decision is accepted
+only if it keeps that traceability as high as possible and preserves trust in the source (D8, in
+[ADR 0001](docs/decisions/0001-registry-charter.md)).
+
+## Sources
+
+In this order:
+
+1. **The authority's own publication:** a central bank's calendar decision, a payment system's holiday
+   schedule, an association's recommendations.
+2. **An official gazette,** only where the authority itself says that it follows the gazette. Cite both.
+3. **Leads, never sources:** calendar libraries, data vendors and the press. They tell you where to look, or
+   that two sources disagree.
+
+A public-holiday law alone is not a source. It says that offices close, not that a payment system does.
+
+When you cannot settle a date, record the doubt with `evidence` and a `recheck_date`. Do not guess, and do not
+type a date from memory.
+
+### When a site blocks access
+
+Do not look for a way around the block. Open the page in Firefox, save it as a PDF, and attach the file to the
+issue with the exact URL and the day you saved it.
+
+## Add a calendar
+
+1. Choose the `calendar_id` with the rules of D3, in
+   [ADR 0001](docs/decisions/0001-registry-charter.md#d3-calendar-ids-dir-002-1-dir-003-1-dir-003-2). It cannot
+   be renamed after a release.
+2. Write `calendars/<calendar_id>.json`. [schema.json](schema.json) describes every field, and
+   [query semantics](docs/query_semantics.md) says what the values mean to a reader.
+3. Cover the whole `generation_range` in `verification.coverage`, with no gap. Where the authority has published
+   nothing, say `unpublished`.
+4. Regenerate, in this order:
+
+   ```
+   python3 tools/build.py
+   python3 tools/update_facts.py
+   python3 tools/gen_sentinel_sources.py
+   python3 tools/gen_registry_release.py
+   ```
+
+5. Correct the numbers in `README.md` that the gate reports, and run the gate.
+
+## The gate
+
+```
+make gate
+```
+
+It checks the calendars against schema 1.0.0 and rules V1 to V17, then the code lists, the dates, the documents
+and the tests. Run it before every commit. A check exits with `0` when it passed, `1` when it found a problem and
+`2` when it could not run. Never weaken a test to make it pass.
+
+The rules cited in the documents, such as H7 or H10, are listed in [docs/rules.md](docs/rules.md).
+
+## Commits
+
+One subject per commit. The first line is `type(scope): summary`, where the type is `feat`, `fix`, `data`, `docs`,
+`ci`, `test` or `chore`. The body says why. Stage the paths by name, and read `git diff --cached --stat` before
+you commit.

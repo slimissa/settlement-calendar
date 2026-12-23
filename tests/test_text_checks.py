@@ -83,6 +83,7 @@ def test_facts_cannot_run(facts_tree: Path) -> None:
         "2 calendars, 2 FpML business-centre codes and 3 registry snapshots.",
         "2 special openings and 3 weekend entries.",
         "2 calendars since 2026-12-23, for ISO 4217 and ISO 3166-1, under Apache 2.0, in Python 3.12.",
+        "1. First, 2 calendars.\n2. Then ADR 0001, an alpha-2 code and a SHA-256. Schema 1.0.0.",
         "2 calendars. Exit code `7`, session S1a, [a link](docs/9.md), https://example.org/8\n"
         "```\n5 calendars\n```",
     ],

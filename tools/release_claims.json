@@ -1,5 +1,32 @@
 {
   "0.1.0": [
-    {"file": "schema.json", "contains": "Schema 1.0.0, with two entry points"}
+    {"file": "settlement_calendar.json", "contains": "\"calendars\": []"},
+    {"file": "README.md", "contains": "scaffold, no calendar yet"},
+    {"file": "schema.json", "contains": "Schema 1.0.0, with two entry points"},
+    {"file": "schema.json", "contains": "\"evidence_rules\""},
+    {"file": "schema.json", "contains": "\"special_openings\""},
+    {"file": "docs/decisions/0002-schema-corrections-before-release.md", "contains": "### D12"},
+    {"file": "docs/decisions/0001-registry-charter.md", "contains": "`US-FEDWIRE-FUNDS`"},
+    {"file": "docs/query_semantics.md", "contains": "specified here, implemented from S1b"},
+    {"file": "tools/build.py"},
+    {"file": "tools/validate.py", "contains": "def v17_"},
+    {"file": "tools/iso4217_snapshot.meta.json", "contains": "\"review_by\""},
+    {"file": "tools/iso3166_snapshot.meta.json", "contains": "\"review_by\""},
+    {"file": "tools/iso10383_snapshot.meta.json", "contains": "\"review_by\""},
+    {"file": "tools/fpml/business_center.meta.json", "contains": "\"review_by\""},
+    {"file": "tools/check_recheck_dates.py"},
+    {"file": "tools/check_expiring_sources.py"},
+    {"file": "tools/check_doc_facts.py"},
+    {"file": "tools/check_doc_links.py"},
+    {"file": "tools/check_mojibake.py"},
+    {"file": "tools/check_changelog_order.py"},
+    {"file": "tools/check_rules_refs.py"},
+    {"file": "scripts/release.sh", "contains": "DRY_RUN=1"},
+    {"file": "scripts/release_steps.py", "contains": "verification.md"},
+    {"file": "registry_release.json", "contains": "\"sha256\""},
+    {"file": "docs/decisions/0002-schema-corrections-before-release.md", "contains": "There is no\n`checksums.json`"},
+    {"file": "tools/sentinel_gates.json"},
+    {"file": "tools/sentinel_sources.json"},
+    {"file": "tools/consumers.json", "contains": "\"consumers\": []"}
   ]
 }
