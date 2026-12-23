@@ -20,4 +20,5 @@ A fix goes to `main` and into the next release. A released tag is never moved.
 - **A wrong or missing date.** It is a data issue, not a vulnerability, and it is just as welcome: open an
   ordinary issue with the authority's document, as [CONTRIBUTING.md](CONTRIBUTING.md#sources) describes.
 - **The websites of the authorities** and of FpML, ISO or GitHub.
-- **A vulnerability in a dependency:** report it to that project.
+- **A vulnerability in a dependency:** report it to that project. The dependencies are audited on every push and
+  every day.

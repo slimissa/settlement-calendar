@@ -21,7 +21,9 @@ releases are made, so that the first data arrives under rules that already exist
 - Vendored code lists for currencies, countries, markets and FpML business centres, each pinned to its source and
   with a review date.
 - Date checks: a recheck date that has passed, or a calendar whose newest source has expired, turns the build red.
+  They also run every day.
 - Document checks: numbers, links, encoding, changelog order, release claims and cited rules.
+- An audit of the dependencies, on every push and every day.
 
 ### The releases
 

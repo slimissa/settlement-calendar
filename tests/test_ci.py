@@ -1,39 +1,88 @@
-"""The workflow and `make gate` run the same checks, and nothing hides an exit code."""
+"""The gate list exists once, the workflows follow it, and nothing hides an exit code."""
 
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-WORKFLOW = (ROOT / ".github/workflows/validate.yml").read_text(encoding="utf-8")
+FOLDER = ROOT / ".github/workflows"
+WORKFLOWS = {path.name: path.read_text(encoding="utf-8") for path in sorted(FOLDER.iterdir())}
+VALIDATE = WORKFLOWS["validate.yml"]
+SCHEDULED = WORKFLOWS["scheduled-checks.yml"]
 MAKEFILE = (ROOT / "Makefile").read_text(encoding="utf-8")
 INSTALL = "python3 -m pip install -r requirements-dev.txt -c constraints.txt"
+AUDIT = [
+    "python3 -m pip install pip-audit==2.10.1",
+    "python3 -m pip_audit --strict -r requirements-dev.txt -r constraints.txt",
+]
+# Programs in tools/ that are imported and never run.
+LIBRARIES = {"common.py"}
 
 
-def workflow_commands(text: str) -> list[str]:
+def jobs(text: str) -> dict[str, str]:
+    """The text of each job, by name."""
+    body = text.split("\njobs:\n")[1]
+    parts = re.split(r"^  (\w+):\n", body, flags=re.MULTILINE)
+    return dict(zip(parts[1::2], parts[2::2], strict=True))
+
+
+def commands(text: str) -> list[str]:
     return re.findall(r"^\s+(?:- )?run: (.+)$", text, flags=re.MULTILINE)
 
 
-def make_recipe(text: str, target: str) -> list[str]:
-    block = re.search(rf"^{target}:.*\n((?:\t.+\n)+)", text, flags=re.MULTILINE)
+def make_recipe(target: str) -> list[str]:
+    block = re.search(rf"^{target}:.*\n((?:\t.+\n)+)", MAKEFILE, flags=re.MULTILINE)
     assert block is not None, f"no recipe for {target}"
     return [line.strip().replace("$(PYTHON)", "python3") for line in block[1].splitlines()]
 
 
-def test_make_gate_runs_what_the_workflow_runs() -> None:
-    install, *checks = workflow_commands(WORKFLOW)
+def gate_list() -> list[str]:
+    gates = json.loads((ROOT / "tools/sentinel_gates.json").read_text(encoding="utf-8"))["gates"]
+    return [" ".join(gate["argv"]) for gate in gates]
+
+
+def test_one_gate_list_in_three_places() -> None:
+    install, *checks = commands(jobs(VALIDATE)["validate"])
     assert install == INSTALL
-    assert checks == make_recipe(MAKEFILE, "gate")
+    assert checks == make_recipe("gate") == gate_list()
 
 
-def test_gate_runs_every_tool() -> None:
-    tools = {path.name for path in (ROOT / "tools").glob("*.py")} - {"common.py"}
-    called = re.findall(r"tools/(\w+\.py)", " ".join(make_recipe(MAKEFILE, "gate")))
-    assert sorted(called) == sorted(tools)
-    assert make_recipe(MAKEFILE, "gate")[-1] == "python3 -m pytest -q"
+def test_every_tool_is_a_gate_or_a_library() -> None:
+    tools = {path.name for path in (ROOT / "tools").glob("*.py")}
+    called = re.findall(r"tools/(\w+\.py)", " ".join(gate_list()))
+    assert sorted(called) == sorted(tools - LIBRARIES)
+    assert gate_list()[-1] == "python3 -m pytest -q"
+
+
+def test_the_audit_is_the_same_on_push_and_every_day() -> None:
+    assert set(jobs(VALIDATE)) == {"validate", "audit"}
+    assert set(jobs(SCHEDULED)) == {"dates", "audit"}
+    assert commands(jobs(VALIDATE)["audit"]) == commands(jobs(SCHEDULED)["audit"]) == AUDIT
+
+
+def test_the_schedule_runs_every_date_driven_check() -> None:
+    """A tool is date-driven when it takes --today."""
+    driven = {
+        f"python3 tools/{path.name}"
+        for path in (ROOT / "tools").glob("*.py")
+        if path.name not in LIBRARIES and "dated_check_parser(" in path.read_text("utf-8")
+    }
+    assert len(driven) == 3
+    assert set(commands(jobs(SCHEDULED)["dates"])) == driven
+    assert '  schedule:\n    - cron: "17 4 * * *"\n  workflow_dispatch:\n' in SCHEDULED
+
+
+def test_only_validate_runs_on_a_push() -> None:
+    """scripts/release.sh polls validate.yml alone (E6)."""
+    on_push = [name for name, text in WORKFLOWS.items()
+               if re.search(r"^  push:|^on: .*push", text, flags=re.MULTILINE)]
+    assert on_push == ["validate.yml"]
+    assert "\non:\n  push:\n  pull_request:\n\n" in VALIDATE
+    assert VALIDATE.startswith("name: validate\n")
 
 
 def test_every_make_target_is_phony_and_points_to_existing_files() -> None:
@@ -44,38 +93,32 @@ def test_every_make_target_is_phony_and_points_to_existing_files() -> None:
         assert (ROOT / path).is_file(), path
 
 
-def test_every_step_is_named() -> None:
-    steps = re.findall(r"^      - (.+)$", WORKFLOW, flags=re.MULTILINE)
+@pytest.mark.parametrize("name", WORKFLOWS)
+def test_workflow_is_named_pinned_and_read_only(name: str) -> None:
+    text = WORKFLOWS[name]
+    steps = re.findall(r"^      - (.+)$", text, flags=re.MULTILINE)
     assert steps and all(step.startswith("name: ") for step in steps)
-    actions = re.findall(r"^\s+uses: ", WORKFLOW, flags=re.MULTILINE)
-    assert len(steps) == len(actions) + len(workflow_commands(WORKFLOW))
-
-
-def test_actions_are_pinned_by_full_sha() -> None:
-    uses = re.findall(r"uses: (.+)$", WORKFLOW, flags=re.MULTILINE)
-    assert uses
+    uses = re.findall(r"uses: (.+)$", text, flags=re.MULTILINE)
+    assert len(steps) == len(uses) + len(commands(text))
     for action in uses:
         assert re.fullmatch(r"[\w./-]+@[0-9a-f]{40} # v\d+\.\d+\.\d+", action), action
-
-
-@pytest.mark.parametrize(
-    "setting",
-    [
-        "permissions:\n  contents: read\n\njobs:",
-        "runs-on: ubuntu-24.04",
-        "timeout-minutes: 15",
-        "persist-credentials: false",
-        'python-version: "3.12"',
-        "on:\n  push:\n  pull_request:\n",
-    ],
-)
-def test_workflow_settings(setting: str) -> None:
-    assert setting in WORKFLOW
+    assert set(uses) == set(re.findall(r"uses: (.+)$", VALIDATE, flags=re.MULTILINE))
+    assert "\npermissions:\n  contents: read\n\njobs:\n" in text
+    assert text.count("permissions:") == 1
+    for job in jobs(text).values():
+        for setting in ("runs-on: ubuntu-24.04", "timeout-minutes: 15",
+                        "persist-credentials: false", 'python-version: "3.12"'):
+            assert setting in job, setting
 
 
 def test_nothing_hides_an_exit_code() -> None:
-    assert "continue-on-error" not in WORKFLOW
-    commands = workflow_commands(WORKFLOW) + make_recipe(MAKEFILE, "gate")
-    for command in commands:
+    found = make_recipe("gate")
+    for name, text in WORKFLOWS.items():
+        assert "continue-on-error" not in text, name
+        # A later step may still run after a failure. The job stays red.
+        conditions = set(re.findall(r"^\s+if: (.+)$", text, flags=re.MULTILINE))
+        assert conditions <= {"${{ !cancelled() }}"}, name
+        found += commands(text)
+    for command in found:
         assert not re.search(r"[|;&]", command), command
         assert not command.startswith("-"), command
