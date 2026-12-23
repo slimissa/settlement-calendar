@@ -1,0 +1,78 @@
+"""The ADR and the semantics document agree with the schema and the vendored codes."""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parent.parent
+ADR = (ROOT / "docs/decisions/0001-registry-charter.md").read_text(encoding="utf-8")
+SEMANTICS = (ROOT / "docs/query_semantics.md").read_text(encoding="utf-8")
+SCHEMA: dict[str, Any] = json.loads((ROOT / "schema.json").read_text(encoding="utf-8"))
+
+
+def section(text: str, heading: str) -> str:
+    return text.split(f"\n{heading}\n")[1].split("\n## ")[0]
+
+
+def rows(text: str) -> list[list[str]]:
+    lines = [line for line in text.splitlines() if line.startswith("| ")]
+    return [[cell.strip() for cell in line.strip("|").split(" | ")] for line in lines[2:]]
+
+
+def test_adr_has_every_decision_and_every_settled_contradiction() -> None:
+    assert re.findall(r"^### (D\d+):", ADR, flags=re.MULTILINE) == [f"D{n}" for n in range(1, 11)]
+    parts = re.split(r"^### D\d+:", section(ADR, "## Decisions"), flags=re.MULTILINE)[1:]
+    assert all("**Why:**" in part for part in parts)
+    settled = rows(section(ADR, "## Where the planning documents disagreed"))
+    assert [row[0] for row in settled] == [f"C{n}" for n in range(1, 16)]
+    assert all(len(row) == 4 and all(row) for row in settled)
+
+
+def test_adr_evidence_table_matches_the_schema() -> None:
+    table = rows(section(ADR, "## `predicted` and `evidence`"))
+    assert [row[0].strip("`") for row in table] == SCHEMA["definitions"]["evidence"]["enum"]
+    required: dict[str, str] = {}
+    for rule in SCHEMA["definitions"]["evidence_rules"]["allOf"]:
+        flag = rule["then"].get("properties", {}).get("predicted", {})
+        if "const" in flag:
+            for value in rule["if"]["properties"]["evidence"]["enum"]:
+                required[value] = f"`{json.dumps(flag['const'])}`"
+    assert {row[0].strip("`"): row[2] for row in table} == {**required, "unconfirmed": "either"}
+
+
+def test_adr_shared_names_are_schema_fields() -> None:
+    fields = {
+        name
+        for definition in SCHEMA["definitions"].values()
+        for name in definition.get("properties", {})
+    }
+    named = {
+        name
+        for row in rows(section(ADR, "## Names shared with exchange-calendar"))
+        for name in re.findall(r"`(\w+)`", row[0])
+    }
+    assert len(named) > 30
+    assert named <= fields
+
+
+def test_adr_fpml_ids_are_in_the_scheme() -> None:
+    codes = json.loads((ROOT / "tools/fpml/business_center.json").read_text("utf-8"))["codes"]
+    table = [row for row in rows(section(ADR, "## Decisions")) if len(row) == 3]
+    assert len(table) == 4
+    for identity, center, _ in table:
+        assert re.fullmatch(
+            SCHEMA["definitions"]["calendar"]["properties"]["calendar_id"]["pattern"],
+            identity.strip("`"),
+        )
+        assert center == "null" or (center == identity and center.strip("`") in codes)
+
+
+def test_every_function_says_when_it_arrives() -> None:
+    functions = re.findall(r"^## `\w+\(.*\)`$", SEMANTICS, flags=re.MULTILINE)
+    assert len(functions) == 3
+    for heading in functions:
+        text = section(SEMANTICS, heading)
+        assert text.lstrip().startswith("*Specified here, implemented from S1b."), heading
