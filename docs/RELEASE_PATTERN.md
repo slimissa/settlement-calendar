@@ -1,0 +1,150 @@
+# Release pattern
+
+How `scripts/release.sh` releases this registry, and the working rules around it. The rule ids and their
+meanings come from iso4217 (`4217/E1` to `4217/H10`). The text below says how each applies **here**.
+[rules.md](rules.md) is the index.
+
+```
+DRY_RUN=1 bash scripts/release.sh 0.1.0    # checks everything, changes nothing
+bash scripts/release.sh 0.1.0              # releases
+```
+
+## The essential eight
+
+### E1. Refuse to start on an unclean state
+
+The branch is `main`, the tree is clean, and `HEAD` equals a freshly fetched `origin/main`. The script also
+refuses a git author other than the registry's, a `python3` without the pinned modules, and a `gh` that is
+missing or not logged in, because CI could then not be read.
+
+**Why:** a release must be reproducible from what everyone else can see.
+
+### E2. Refuse a version that collides or has no changelog section
+
+The tag is free here and on origin, `VERSION` differs from the target, and the first section of
+`CHANGELOG.md` is `## [<version>] - unreleased`, with text.
+
+**Why:** a release has a description before it has a tag.
+
+### E3. Bump every version site, then verify them
+
+Four sites are written by the script: `VERSION`, `updated` in `tools/registry_meta.json`, the date of the
+changelog heading (today, in UTC), and every "as of" version in `README.md`. The generated files follow.
+`tools/check_version_consistency.py` then compares them all.
+
+**Why:** a partial bump ships a registry that disagrees with itself.
+
+### E4. Verify after the rebuild
+
+This repository has several generators, so it uses that shape of the rule: regenerate everything, then let
+the gate compare. The generators are `build.py`, `update_facts.py`, `gen_sentinel_sources.py` and
+`gen_registry_release.py`, in that order, because the last one hashes what the others write. Each has a
+`--check` in the gate.
+
+**Why:** a generator that fails in silence leaves an old file in the release.
+
+### E5. Run the gate before the commit
+
+The script runs every gate in `tools/sentinel_gates.json`, then `check_release_claims.py <version>`. A gate
+that exits 2 is reported as "could not run", not as "failed". If one does not pass, the files go back to
+what they were and nothing is committed.
+
+The list exists once. Tests compare it with `make gate` and with the `validate` job.
+
+**One exception:** the dependency audit runs in CI and not in the gate, because it needs its own install. The
+script still waits for it, since it is a job of the workflow it polls (E6).
+
+**Why:** a check that runs only in CI can turn `main` red after the release commit.
+
+### E6. Poll every workflow before tagging
+
+`validate.yml` is the only workflow that runs on a push, and a test fails if a second one appears. The script
+reads its push run on the release commit itself. No run yet means wait, never pass. After 10 minutes it gives
+up, with exit code 1.
+
+**Why:** a tag must not hide a check that was still running.
+
+### E7. Tag only on green
+
+Every job of that run is finished and successful. The tag is annotated. Its message is `Release v<version>`,
+a blank line, and the changelog section byte for byte. The script reads the message back from git before it
+pushes the tag.
+
+**Why:** the tag is the claim that this commit passed.
+
+### E8. Tags are immutable
+
+A pushed tag is never moved, replaced or deleted. A mistake is corrected by the next version, whose changelog
+says so. After the tag, the script commits `docs/v<version>-verification.md` and its SHA-256: the commit, the
+tag object, and every gate with its exit code.
+
+**Why:** a moved tag breaks everyone who already fetched it.
+
+## Recovery
+
+| The script stopped | State | What to do |
+| --- | --- | --- |
+| in steps 1 to 4 | nothing changed | fix the cause and run it again |
+| at the push of step 5 | the release commit exists only here | `git reset --hard origin/main`, pull, run it again |
+| in step 6, CI red or too slow | the release commit is on `main`, with no tag | `git revert` that commit, fix the cause, push, run it again. The revert puts `unreleased` back |
+| in step 7, before the push of the tag | as above, and the tag may exist here | `git tag --delete` it here, then as above |
+| in step 8 | the release is complete; its report is missing or not pushed | write or push the report by hand; do not run the script again |
+
+## Operator hygiene
+
+### H1. No heredocs for multi-line scripts
+
+`scripts/release.sh` has none. Longer steps are in `scripts/release_steps.py`.
+
+### H2. Read the diff before every add
+
+Paths are staged by name, never with `git add -A` or `git add .`.
+
+### H3. Read every CI status before the next step
+
+`queued`, `in_progress` and "no run yet" are not green. Only a completed success is.
+
+### H4. Every multi-line construct goes into a file
+
+If it needs a second level of quoting, it is a file with a name and a test.
+
+### H5. A pipeline's exit code is its last command's
+
+No step of the workflow or of `make gate` holds a pipe, a `;` or an `&`. A test checks it.
+
+### H6. An artifact that quotes an implementation detail is coupled to it
+
+When a message, a name or a number changes, every document and claim that quotes it changes in the same
+commit. `tools/check_doc_facts.py` covers the numbers.
+
+### H6b. The commit is not the working tree
+
+Run `git diff --cached --stat` before every commit, and read it against the message.
+
+### H6c. Manifest claims describe state, not intent
+
+A claim in `tools/release_claims.json` is true of the tree it is committed with. A consumer, a source or a
+file that does not exist yet is not listed.
+
+### H6d. A check is only meaningful against the artifact it was designed for
+
+A check copied from another registry is rewritten for this one's data. Each check names the file and the
+place of every problem it prints.
+
+### H7. A check that cannot run must fail, not pass
+
+Every tool exits 0 when it passed, 1 when it found a problem and 2 when it could not run. A check that finds
+nothing to read has not run. Zero calendars is the exception, stated in the output, because the registry
+starts empty.
+
+### H8. Every tool proves its own reachability
+
+Every program in `tools/` is a gate or the library `common.py`. A test compares the folder with the gate.
+
+### H9. Every lockfile is audited on every push
+
+`constraints.txt` is this repository's lock. The `audit` job reads it on every push and every day.
+
+### H10. A check that cannot fail is not a check
+
+Each gate has a test that makes it exit 1 and a test that makes it exit 2.

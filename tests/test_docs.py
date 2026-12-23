@@ -113,3 +113,14 @@ def test_every_function_says_when_it_arrives() -> None:
     for heading in functions:
         text = section(SEMANTICS, heading)
         assert text.lstrip().startswith("*Specified here, implemented from S1b."), heading
+
+
+def test_rules_index_matches_the_release_pattern() -> None:
+    pattern = (ROOT / "docs/RELEASE_PATTERN.md").read_text(encoding="utf-8")
+    headings = re.findall(r"^### ([EH]\d+[a-d]?)\. (.+)$", pattern, flags=re.MULTILINE)
+    index = (ROOT / "docs/rules.md").read_text(encoding="utf-8")
+    listed = re.findall(r"^\| \[([EH]\d+[a-d]?)\]\(\S+\) \| (.+) \|$", index, flags=re.MULTILINE)
+    assert listed == headings
+    assert [rule for rule, _ in listed if rule[-1].isdigit()] == [
+        *(f"E{n}" for n in range(1, 9)), *(f"H{n}" for n in range(1, 11)),
+    ]

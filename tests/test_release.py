@@ -1,0 +1,426 @@
+"""scripts/release.sh, against a temporary clone, a temporary bare origin and a fake gh.
+
+The clone holds the real scripts, tools and generators, with its own changelog and a short gate
+list, so that these tests never run the whole gate inside itself. Nothing uses the network.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import shutil
+import subprocess
+import sys
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from importlib import metadata
+from pathlib import Path
+
+import pytest
+import repo_tree
+
+ROOT = Path(__file__).resolve().parent.parent
+AUTHOR = "Le P'tit"
+VERSION = "1.2.3"
+BODY = "First line of the release.\n\n- A point with `code`.\n#5 starts like a git comment.\n\nLast."
+COPIED = ("scripts", "tools", "calendars", "docs", "schema.json", "registry_release.schema.json",
+          "settlement_calendar.json", ".gitignore", ".gitattributes")
+COMMANDS = ("bash", "cat", "cmp", "date", "dirname", "env", "git", "grep", "mkdir", "sed", "sh")
+
+FAKE_GATE = """import os, sys
+print("fake gate")
+sys.exit(int(os.environ.get("FAKE_GATE_EXIT", "0")))
+"""
+# Answers "auth status" and "run list". FAKE_CI is a list of answers, one per call; the last one
+# repeats. Each call is recorded.
+FAKE_GH = """import json, os, pathlib, subprocess, sys
+log = pathlib.Path(os.environ["FAKE_LOG"])
+with log.open("a") as file:
+    file.write(" ".join(sys.argv[1:]) + "\\n")
+if sys.argv[1:3] == ["auth", "status"]:
+    sys.exit(int(os.environ.get("FAKE_AUTH_EXIT", "0")))
+calls = sum(line.startswith("run list") for line in log.read_text().splitlines())
+answers = os.environ.get("FAKE_CI", "green").split(",")
+answer = answers[min(calls, len(answers)) - 1]
+if answer == "error":
+    sys.exit(1)
+head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+run = {"headSha": head, "event": "push", "workflowName": "validate", "status": "completed",
+       "conclusion": "success"}
+if answer == "red":
+    run["conclusion"] = "failure"
+if answer == "running":
+    run.update(status="in_progress", conclusion="")
+if answer == "other":
+    run["headSha"] = "0" * 40
+print(json.dumps([] if answer == "none" else [run]))
+"""
+
+
+@dataclass
+class Clone:
+    root: Path
+    origin: Path
+    bin: Path
+    environment: dict[str, str] = field(default_factory=dict)
+
+    def git(self, *args: str) -> str:
+        return repo_tree.git(self.root, *args).strip()
+
+    def release(self, version: str = VERSION, **extra: str) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            ["bash", "scripts/release.sh", version],
+            cwd=self.root, env={**self.environment, **extra}, capture_output=True, text=True,
+            check=False, timeout=120,
+        )
+
+    def commit(self, text: str, push: bool = True) -> None:
+        self.git("add", "--all")
+        self.git("commit", "--quiet", "--allow-empty", "-m", text)
+        if push:
+            self.git("push", "--quiet", "origin", "main")
+
+    def edit(self, name: str, old: str, new: str) -> None:
+        text = (self.root / name).read_text(encoding="utf-8")
+        assert old in text
+        (self.root / name).write_text(text.replace(old, new), encoding="utf-8")
+
+    def state(self) -> tuple[str, str, str, str]:
+        """Everything a refused release must leave alone."""
+        return (
+            self.git("rev-parse", "HEAD"),
+            self.git("status", "--porcelain"),
+            self.git("tag", "--list"),
+            repo_tree.git(self.origin, "for-each-ref"),
+        )
+
+
+def script(path: Path, text: str) -> None:
+    path.write_text(text, encoding="utf-8")
+    path.chmod(0o755)
+
+
+@pytest.fixture(scope="module")
+def template(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    """An origin and a clone of it, made once and copied for each test."""
+    base = tmp_path_factory.mktemp("release")
+    origin, root = base / "origin.git", base / "clone"
+    base.joinpath("bin").mkdir()
+    root.mkdir()
+    for name in COPIED:
+        source = ROOT / name
+        if source.is_dir():
+            shutil.copytree(source, root / name, ignore=shutil.ignore_patterns("__pycache__"))
+        else:
+            shutil.copy(source, root / name)
+    # The pins of the interpreter that runs the tests: its own versions are not what is tested.
+    pin = f"jsonschema=={metadata.version('jsonschema')}\n"
+    for name in ("requirements.txt", "requirements-dev.txt", "constraints.txt"):
+        (root / name).write_text(pin, encoding="utf-8")
+    (root / "VERSION").write_text("0.0.0\n", encoding="utf-8")
+    (root / "README.md").write_text("# Test\n\nState as of v0.0.0.\n", encoding="utf-8")
+    (root / "CHANGELOG.md").write_text(
+        f"# Changelog\n\n## [{VERSION}] - unreleased\n\n{BODY}\n", encoding="utf-8"
+    )
+    (root / "fake_gate.py").write_text(FAKE_GATE, encoding="utf-8")
+    repo_tree.write(root / "tools/release_claims.json", {VERSION: [{"file": "schema.json"}]})
+    commands = [["tools/build.py", "--check"], ["tools/gen_registry_release.py", "--check"],
+                ["tools/check_version_consistency.py"], ["fake_gate.py"]]
+    repo_tree.write(root / "tools/sentinel_gates.json", {"gates": [
+        {"id": f"gate{index}", "argv": ["python3", *argv], "network": False, "timeout_s": 60,
+         "ok_exit_codes": [0]}
+        for index, argv in enumerate(commands)
+    ]})
+    for tool in ("build", "update_facts", "gen_sentinel_sources", "gen_registry_release"):
+        subprocess.run([sys.executable, f"tools/{tool}.py"], cwd=root, check=True,
+                       capture_output=True)
+    repo_tree.git(base, "init", "--quiet", "--bare", "--initial-branch=main", str(origin))
+    repo_tree.git(root, "init", "--quiet", "--initial-branch=main")
+    repo_tree.git(root, "config", "user.name", AUTHOR)
+    repo_tree.git(root, "config", "user.email", "test@example.org")
+    repo_tree.git(root, "remote", "add", "origin", str(origin))
+    repo_tree.git(root, "add", "--all")
+    repo_tree.git(root, "commit", "--quiet", "-m", "Start")
+    repo_tree.git(root, "push", "--quiet", "origin", "main")
+    for name in COMMANDS:
+        found = shutil.which(name)
+        assert found is not None, name
+        (base / "bin" / name).symlink_to(found)
+    # A wrapper, not a link: a link would lose the virtual environment of this interpreter.
+    script(base / "bin/python3", f'#!/bin/sh\nexec "{sys.executable}" "$@"\n')
+    script(base / "bin/gh", f'#!/bin/sh\nexec "{sys.executable}" "$(dirname "$0")/fake_gh.py" "$@"\n')
+    (base / "bin/fake_gh.py").write_text(FAKE_GH, encoding="utf-8")
+    script(base / "bin/sleep", '#!/bin/sh\necho "sleep $1" >> "$FAKE_LOG"\n')
+    return base
+
+
+@pytest.fixture
+def clone(template: Path, tmp_path: Path) -> Clone:
+    base = tmp_path / "work"
+    shutil.copytree(template, base, symlinks=True)
+    made = Clone(base / "clone", base / "origin.git", base / "bin")
+    made.git("remote", "set-url", "origin", str(made.origin))
+    made.environment = {
+        "PATH": str(made.bin), "HOME": str(base), "GIT_CONFIG_NOSYSTEM": "1", "LC_ALL": "C.UTF-8",
+        "FAKE_LOG": str(base / "log"), "PYTHONDONTWRITEBYTECODE": "1",
+    }
+    return made
+
+
+def log(clone: Clone) -> list[str]:
+    path = Path(clone.environment["FAKE_LOG"])
+    return path.read_text(encoding="utf-8").splitlines() if path.exists() else []
+
+
+# --- preconditions --------------------------------------------------------------------------
+
+
+def other_clone_pushes(clone: Clone) -> None:
+    other = clone.root.parent / "other"
+    repo_tree.git(clone.root, "clone", "--quiet", str(clone.origin), str(other))
+    repo_tree.git(other, "config", "user.name", "Someone")
+    repo_tree.git(other, "config", "user.email", "someone@example.org")
+    repo_tree.git(other, "commit", "--quiet", "--allow-empty", "-m", "Later")
+    repo_tree.git(other, "push", "--quiet", "origin", "main")
+
+
+def tag_on_origin_only(clone: Clone) -> None:
+    clone.git("tag", f"v{VERSION}")
+    clone.git("push", "--quiet", "origin", f"v{VERSION}")
+    clone.git("tag", "--delete", f"v{VERSION}")
+
+
+def change(name: str, old: str, new: str) -> Callable[[Clone], None]:
+    def act(clone: Clone) -> None:
+        clone.edit(name, old, new)
+        clone.commit("Change")
+
+    return act
+
+
+PRECONDITIONS: list[tuple[str, Callable[[Clone], object], str]] = [
+    ("pinned modules", change("constraints.txt", "jsonschema==", "jsonschema==0."),
+     "python3 has not the modules"),
+    ("author", lambda c: c.git("config", "user.name", "Someone Else"),
+     "git user.name must be Le P'tit"),
+    ("email", lambda c: c.git("config", "--unset", "user.email"), "git user.email is not set"),
+    ("author in the environment", lambda c: c.environment.update(GIT_AUTHOR_NAME="Someone"),
+     "GIT_AUTHOR_NAME or GIT_COMMITTER_NAME is set"),
+    ("branch", lambda c: c.git("switch", "--quiet", "--create", "topic"),
+     "the branch is topic, not main"),
+    ("changed file", lambda c: c.edit("README.md", "Test", "Tested"),
+     "the working tree is not clean"),
+    ("untracked file", lambda c: (c.root / "new.txt").write_text("new"),
+     "the working tree is not clean"),
+    ("ahead of origin", lambda c: c.commit("Local", push=False), "HEAD is not origin/main"),
+    ("behind origin", other_clone_pushes, "HEAD is not origin/main"),
+    ("no origin", lambda c: shutil.rmtree(c.origin), "cannot fetch origin/main"),
+    ("tag here", lambda c: c.git("tag", f"v{VERSION}"), f"the tag v{VERSION} exists here"),
+    ("tag on origin", tag_on_origin_only, f"the tag v{VERSION} exists on origin"),
+    ("same version", change("VERSION", "0.0.0", VERSION), f"VERSION is already {VERSION}"),
+    ("no changelog section", change("CHANGELOG.md", VERSION, "1.2.4"),
+     f"CHANGELOG.md has no section for {VERSION}"),
+    ("dated changelog section", change("CHANGELOG.md", "unreleased", "2050-01-02"),
+     "is marked 2050-01-02, not unreleased"),
+    ("empty changelog section", change("CHANGELOG.md", BODY, ""), "has no text"),
+    ("gh missing", lambda c: (c.bin / "gh").unlink(), "the gh command is missing"),
+    ("gh logged out", lambda c: c.environment.update(FAKE_AUTH_EXIT="1"), "gh is not logged in"),
+]
+
+
+@pytest.mark.parametrize(("act", "message"), [p[1:] for p in PRECONDITIONS],
+                         ids=[p[0] for p in PRECONDITIONS])
+@pytest.mark.parametrize("dry", ["", "1"], ids=["release", "dry run"])
+def test_refuses_on_a_precondition(
+    clone: Clone, act: Callable[[Clone], object], message: str, dry: str
+) -> None:
+    act(clone)
+    if clone.origin.exists():
+        before = clone.state()
+    done = clone.release(DRY_RUN=dry)
+    assert done.returncode == 1, done.stdout + done.stderr
+    assert message in done.stderr
+    assert "== 2." not in done.stdout
+    if clone.origin.exists():
+        assert clone.state() == before
+
+
+@pytest.mark.parametrize("version", ["1.2", "v1.2.3", "1.2.3-rc1", ""])
+def test_refuses_a_version_of_another_shape(clone: Clone, version: str) -> None:
+    done = clone.release(version)
+    assert done.returncode == 1 and "is not X.Y.Z" in done.stderr
+
+
+def test_refuses_an_unclear_dry_run(clone: Clone) -> None:
+    before = clone.state()
+    done = clone.release(DRY_RUN="true")
+    assert done.returncode == 1 and "use DRY_RUN=1" in done.stderr
+    assert clone.state() == before
+
+
+# --- the gate -------------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(("code", "word"), [("1", "failed (exit 1)"),
+                                            ("2", "could not run (exit 2)")])
+def test_failing_gate_restores_the_tree(clone: Clone, code: str, word: str) -> None:
+    before = clone.state()
+    done = clone.release(FAKE_GATE_EXIT=code)
+    assert done.returncode == 1
+    assert f"python3 fake_gate.py: {word}" in done.stderr
+    assert "every file is back as it was" in done.stderr
+    assert clone.state() == before
+    assert (clone.root / "VERSION").read_text(encoding="utf-8") == "0.0.0\n"
+
+
+def test_false_release_claim_restores_the_tree(clone: Clone) -> None:
+    clone.edit("tools/release_claims.json", "schema.json", "gone.json")
+    clone.commit("Claim")
+    before = clone.state()
+    done = clone.release()
+    assert done.returncode == 1
+    assert f"check_release_claims.py {VERSION}: failed" in done.stderr
+    assert clone.state() == before
+
+
+def test_failing_generator_restores_the_tree(clone: Clone) -> None:
+    (clone.root / "calendars/ZZAA.json").write_text("{", encoding="utf-8")
+    clone.commit("Bad calendar")
+    before = clone.state()
+    done = clone.release()
+    assert done.returncode == 2, "the exit code of the generator is kept"
+    assert "== 4." not in done.stdout
+    assert clone.state() == before
+
+
+def test_file_left_out_of_the_commit_stops_the_release(clone: Clone) -> None:
+    clone.edit("fake_gate.py", 'print("fake gate")', 'open("left.txt", "w").close()')
+    clone.commit("A gate that writes")
+    head = clone.git("rev-parse", "HEAD")
+    done = clone.release()
+    assert done.returncode == 1
+    assert "files are left unstaged or untracked: ?? left.txt" in done.stderr
+    assert clone.git("rev-parse", "HEAD") == head
+    assert clone.git("status", "--porcelain") == "?? left.txt"
+
+
+# --- CI -------------------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("answers", "message", "polls"),
+    [
+        ("red", "CI is red on", 1),
+        ("none,running,red", "CI is red on", 3),
+        ("none", "CI is not green after 600s", 41),
+        ("running", "CI is not green after 600s", 41),
+        ("other", "CI is not green after 600s", 41),
+        ("error", "CI is not green after 600s", 41),
+    ],
+)
+def test_no_tag_without_green_ci(
+    clone: Clone, answers: str, message: str, polls: int
+) -> None:
+    done = clone.release(FAKE_CI=answers)
+    assert done.returncode == 1
+    assert message in done.stderr and "nothing is tagged" in done.stderr
+    assert clone.git("tag", "--list") == ""
+    assert repo_tree.git(clone.origin, "tag", "--list") == ""
+    assert clone.git("log", "-1", "--format=%s") == f"Release v{VERSION}"
+    assert sum(line.startswith("run list") for line in log(clone)) == polls
+
+
+def test_revert_after_red_ci_allows_the_same_release(clone: Clone) -> None:
+    """The recovery that docs/RELEASE_PATTERN.md gives."""
+    assert clone.release(FAKE_CI="red").returncode == 1
+    clone.git("revert", "--no-edit", "HEAD")
+    clone.git("push", "--quiet", "origin", "main")
+    done = clone.release()
+    assert done.returncode == 0, done.stderr
+
+
+# --- a whole release ------------------------------------------------------------------------
+
+
+def test_full_release(clone: Clone) -> None:
+    done = clone.release(FAKE_CI="none,running,green")
+    assert done.returncode == 0, done.stdout + done.stderr
+    tag = f"v{VERSION}"
+    assert clone.git("status", "--porcelain") == ""
+    assert clone.git("log", "--format=%s").splitlines() == [
+        f"docs: {tag} verification", f"Release {tag}", "Start",
+    ]
+    assert set(clone.git("log", "--format=%an|%cn").splitlines()) == {f"{AUTHOR}|{AUTHOR}"}
+
+    # The tag is annotated, on the release commit, with the changelog section byte for byte.
+    commit = clone.git("rev-parse", "HEAD^")
+    assert clone.git("cat-file", "-t", tag) == "tag"
+    assert clone.git("rev-parse", f"{tag}^{{commit}}") == commit
+    header, _, text = repo_tree.git(clone.root, "cat-file", "tag", tag).partition("\n\n")
+    assert f"\ntagger {AUTHOR} <" in header
+    assert text == f"Release {tag}\n\n{BODY}\n"
+
+    # Origin has both commits and the tag.
+    refs = repo_tree.git(clone.origin, "for-each-ref", "--format=%(refname) %(objectname)")
+    assert refs.splitlines() == [
+        f"refs/heads/main {clone.git('rev-parse', 'HEAD')}",
+        f"refs/tags/{tag} {clone.git('rev-parse', tag)}",
+    ]
+
+    # Every version site moved.
+    read = clone.root.joinpath
+    assert read("VERSION").read_text("utf-8") == f"{VERSION}\n"
+    assert f"as of v{VERSION}." in read("README.md").read_text("utf-8")
+    heading = re.search(rf"^## \[{VERSION}\] - (\d{{4}}-\d\d-\d\d)$",
+                        read("CHANGELOG.md").read_text("utf-8"), flags=re.MULTILINE)
+    assert heading is not None
+    release = json.loads(read("registry_release.json").read_bytes())
+    assert (release["version"], release["released"]) == (VERSION, heading[1])
+    built = json.loads(read("settlement_calendar.json").read_bytes())
+    assert (built["meta"]["version"], built["meta"]["updated"]) == (VERSION, heading[1])
+
+    # The report names the commit, the tag object and every gate, and its hash is right.
+    report = read(f"docs/{tag}-verification.md").read_bytes()
+    lines = report.decode("utf-8")
+    assert f"- Commit: `{commit}`" in lines
+    assert f"- Tag object: `{clone.git('rev-parse', tag)}`" in lines
+    assert lines.count(" | 0 |") == 5
+    assert f"| `python3 tools/check_release_claims.py {VERSION}` | 0 |" in lines
+    recorded = read(f"docs/{tag}-verification.md.sha256").read_text("utf-8")
+    assert recorded == f"{hashlib.sha256(report).hexdigest()}  docs/{tag}-verification.md\n"
+
+    assert [line for line in log(clone) if line.startswith("sleep")] == ["sleep 15"] * 2
+    again = clone.release()
+    assert again.returncode == 1 and f"the tag {tag} exists here" in again.stderr
+
+
+def test_dry_run_changes_nothing(clone: Clone) -> None:
+    before = clone.state()
+    done = clone.release(DRY_RUN="1")
+    assert done.returncode == 0, done.stdout + done.stderr
+    assert clone.state() == before
+    assert clone.git("status", "--porcelain") == ""
+    assert "gate: 5 of 5 passed" in done.stdout, "the gate runs for real"
+    for number in range(1, 9):
+        assert f"== {number}. " in done.stdout
+    assert f"  | Release v{VERSION}" in done.stdout
+    assert log(clone) == ["auth status"]
+
+
+def test_dry_run_with_a_failing_gate_fails(clone: Clone) -> None:
+    before = clone.state()
+    done = clone.release(DRY_RUN="1", FAKE_GATE_EXIT="1")
+    assert done.returncode == 1 and "the gate did not pass" in done.stderr
+    assert clone.state() == before
+
+
+# --- the script itself ----------------------------------------------------------------------
+
+
+def test_script_is_plain_and_strict() -> None:
+    text = (ROOT / "scripts/release.sh").read_text(encoding="utf-8")
+    subprocess.run(["bash", "-n", str(ROOT / "scripts/release.sh")], check=True)
+    assert "\nset -euo pipefail\n" in text
+    assert "<<" not in text, "no heredoc (H1)"
+    assert not re.search(r"git add (-A|--all|\.)|--force|\bcontinue-on-error\b", text)
