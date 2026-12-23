@@ -31,4 +31,6 @@ gate:
 	$(PYTHON) tools/check_changelog_order.py
 	$(PYTHON) tools/check_release_claims.py
 	$(PYTHON) tools/check_rules_refs.py
+	$(PYTHON) tools/gen_sentinel_sources.py --check
+	$(PYTHON) tools/gen_registry_release.py --check
 	$(PYTHON) -m pytest -q

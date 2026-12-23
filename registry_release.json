@@ -1,0 +1,89 @@
+{
+  "commit": null,
+  "counts": {
+    "calendars": 0,
+    "entries": {
+      "ad_hoc_closures": 0,
+      "closures": 0,
+      "cutoffs": 0,
+      "early_closes": 0,
+      "operating_hours": 0,
+      "rules": 0,
+      "special_openings": 0,
+      "weekend": 0
+    },
+    "evidence": {
+      "predicted": 0,
+      "published": 0,
+      "rule_derived": 0,
+      "tentative": 0,
+      "unconfirmed": 0
+    },
+    "fpml_codes": 212,
+    "registry_snapshots": 3,
+    "validation_rules": 17
+  },
+  "distribution": "source-only",
+  "files": [
+    {
+      "bytes": 49165,
+      "layer": 1,
+      "path": "schema.json",
+      "sha256": "91eb5b20157a7e6b2f2c8a9f55103b240b63f1828a6397cb66f71cc2e2887350"
+    },
+    {
+      "bytes": 376,
+      "layer": 1,
+      "path": "settlement_calendar.json",
+      "sha256": "e26fa1a020ab0427bdd53aaed195cdc2307d2df0d5d62512d22eb1c30b43cdb6"
+    }
+  ],
+  "registry": "settlement-calendar",
+  "released": null,
+  "schema_version": "1.0.0",
+  "tag": "v0.0.0",
+  "tag_object": null,
+  "vendors": [
+    {
+      "file": "tools/fpml/business_center.json",
+      "name": "FpML",
+      "review_by": "2027-03-01",
+      "sha256": "d021e9d4f89487926371fe7c58820ba7c343a562afa32c2fb285bf7427c19c92",
+      "source_version": "9.4.0",
+      "vendored_at": "2026-12-23"
+    },
+    {
+      "file": "tools/iso10383_snapshot.json",
+      "name": "iso10383",
+      "review_by": "2027-03-01",
+      "sha256": "3c4816cc8ceef5240daf778d0bb24d361cec7e9a215777bd6bfa5b57ae057747",
+      "source_version": "1.1.10",
+      "vendored_at": "2026-12-23"
+    },
+    {
+      "file": "tools/iso3166_snapshot.json",
+      "name": "iso3166",
+      "review_by": "2027-03-01",
+      "sha256": "501d01c78db68530808b8e25e52e3eaf5d51deed8d0dc9c2b2fbb9c31c7cf4e2",
+      "source_version": "1.15.5",
+      "vendored_at": "2026-12-23"
+    },
+    {
+      "file": "tools/iso4217_snapshot.json",
+      "name": "iso4217",
+      "review_by": "2027-03-01",
+      "sha256": "aa3a212e05fb9b7ff4afba3ed61673e29154d8f580c367dd9a236d2c7be4c9fa",
+      "source_version": "1.9.7",
+      "vendored_at": "2026-12-23"
+    },
+    {
+      "file": "tools/sentinel_gates.schema.json",
+      "name": "qlf-sentinel",
+      "review_by": "2027-03-01",
+      "sha256": "4720fdbdf4982920d2a5cad82a8ecdc34077738561c88faf337ad8aac416e495",
+      "source_version": "0.0.0",
+      "vendored_at": "2026-12-23"
+    }
+  ],
+  "version": "0.0.0"
+}

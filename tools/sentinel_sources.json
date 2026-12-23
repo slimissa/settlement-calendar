@@ -1,0 +1,44 @@
+{
+  "sources": [
+    {
+      "id": "fpml",
+      "kind": "coding_scheme",
+      "url": "https://www.fpml.org/spec/coding-scheme/codelist.zip",
+      "used_by": [
+        "tools/fpml/business_center.json"
+      ]
+    },
+    {
+      "id": "iso10383",
+      "kind": "registry",
+      "url": "https://raw.githubusercontent.com/slimissa/iso10383/refs/tags/v1.1.10/iso10383.json",
+      "used_by": [
+        "tools/iso10383_snapshot.json"
+      ]
+    },
+    {
+      "id": "iso3166",
+      "kind": "registry",
+      "url": "https://raw.githubusercontent.com/slimissa/iso3166/refs/tags/v1.15.5/iso3166.json",
+      "used_by": [
+        "tools/iso3166_snapshot.json"
+      ]
+    },
+    {
+      "id": "iso4217",
+      "kind": "registry",
+      "url": "https://raw.githubusercontent.com/slimissa/iso4217/refs/tags/v1.9.7/iso4217.json",
+      "used_by": [
+        "tools/iso4217_snapshot.json"
+      ]
+    },
+    {
+      "id": "qlf-sentinel",
+      "kind": "contract",
+      "url": "https://raw.githubusercontent.com/slimissa/qlf-sentinel/2e7e54784faf82a0ab85c0fcc4c6fde88c20b2ef/schema/sentinel_gates.schema.json",
+      "used_by": [
+        "tools/sentinel_gates.schema.json"
+      ]
+    }
+  ]
+}

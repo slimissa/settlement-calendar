@@ -303,3 +303,18 @@ def markdown_prose(text: str) -> str:
         else:
             out.append(re.sub(r"`[^`]*`", lambda code: " " * len(code[0]), line))
     return "\n".join(out)
+
+
+def vendored_metas(root: Path) -> list[tuple[str, str, dict[str, Any]]]:
+    """(vendored file, meta file, meta object) for every *.meta.json under tools/."""
+    found = []
+    for path in sorted((root / "tools").rglob("*.meta.json")):
+        name = path.relative_to(root).as_posix()
+        data = load_json(root, name)
+        meta = data.get("meta") if isinstance(data, dict) else None
+        if not isinstance(meta, dict):
+            raise CannotRun(f"{name}: $.meta: is not an object")
+        found.append((name.removesuffix(".meta.json") + ".json", name, meta))
+    if not found:
+        raise CannotRun("tools: $: no *.meta.json file found")
+    return found

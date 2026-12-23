@@ -79,5 +79,11 @@ jobs:
       - name: Check the rules cited in the documents
         run: python3 tools/check_rules_refs.py
 
+      - name: Check the list of sources
+        run: python3 tools/gen_sentinel_sources.py --check
+
+      - name: Check the release manifest
+        run: python3 tools/gen_registry_release.py --check
+
       - name: Run the tests
         run: python3 -m pytest -q

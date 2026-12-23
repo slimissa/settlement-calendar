@@ -1,0 +1,4 @@
+{
+  "_comment": "The registries that vendor settlement-calendar. There is none yet. fin-conventions is planned from its phase F3, and is added when its snapshot exists. Each entry has name, repo, snapshot_path and fields_read (qlf-sentinel's client contract, CC-5).",
+  "consumers": []
+}
