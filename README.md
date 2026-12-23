@@ -13,7 +13,7 @@ decides when a payment or a delivery can settle. The two calendars differ:
 
 - TARGET, the euro payment system, is open on national holidays when some euro-area exchanges are closed.
 - When a holiday falls on a Saturday, the Federal Reserve Banks stay open on the Friday before it, and the
-  New York Stock Exchange closes.
+  New York Stock Exchange usually closes.
 
 A payment date or a value date rolled on a trading calendar can therefore land on a day when nothing
 settles. Trading days are recorded in [exchange-calendar](https://github.com/slimissa/exchange-calendar).
@@ -41,7 +41,8 @@ it is worth:
 | `tentative` | The authority published it and calls it provisional |
 | `unconfirmed` | The authority's document has not been read, or does not settle the point |
 
-The last three are doubts. A doubtful closure counts as closed, and the answer carries a flag.
+The last three are doubts. A doubtful closure counts as closed, a doubtful special opening does not open the
+day, and the answer carries a flag.
 [Query semantics](docs/query_semantics.md) says exactly what each question means. It is a specification: no
 wrapper answers these questions yet.
 

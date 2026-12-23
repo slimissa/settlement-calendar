@@ -34,6 +34,8 @@ is still there. Refusing the status would turn the build red whenever a record i
   `settlement`. A `closed` entry has none, because a closed day is closed for both.
 - A new required list, `special_openings`, holds the weekend days on which the calendar operates by
   exception. It may be empty.
+- A special opening whose `evidence` is `predicted`, `tentative` or `unconfirmed` does not open the day:
+  the answer stays closed, with a flag. `published` and `rule_derived` openings do open it.
 - `can_settle_at` takes an optional `kind`, and never picks one for the caller.
 - `tools/validate.py` gains three rules. V15: an ad hoc early close does not repeat one planned
   in `early_closes`. V16: operating hours have a length. V17: a special opening falls on a weekend day.
@@ -43,7 +45,9 @@ is still there. Refusing the status would turn the build red whenever a record i
 
 **Why:** without a scope, an ad hoc early close says nothing about settlement, so every settlement query
 on that day would have to fail. Some systems that close at weekends have working Saturdays. Adding the
-list after release 0.2.0 would change what `is_business_day` answers for data already in use.
+list after release 0.2.0 would change what `is_business_day` answers for data already in use. A doubtful
+opening follows the reason of D6: a payment planned for a closed day fails, and one planned a day early does
+not.
 
 ### D13: the release manifest carries the checksums
 

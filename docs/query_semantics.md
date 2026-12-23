@@ -26,8 +26,9 @@ A question about a date only. It never looks at hours or cut-offs.
 
 A date is a business day on one calendar when all three hold:
 
-1. it is in `special_openings`, or its weekday is not in the `weekend_days` of the `weekend` entry in
-   force on that date, which is the one with the latest `effective_from` on or before it;
+1. it is in `special_openings` with `evidence` `published` or `rule_derived`, or its weekday is not in the
+   `weekend_days` of the `weekend` entry in force on that date, which is the one with the latest
+   `effective_from` on or before it;
 2. it is not in `closures`;
 3. it is not in `ad_hoc_closures` with `status: closed`.
 
@@ -36,9 +37,10 @@ A date is a business day on one calendar when all three hold:
 | `all` (default) | every member |
 | `any` | at least one member |
 
-- A date in `special_openings` **is** a business day, although its weekday is in `weekend_days` (D12).
-  When its `evidence` is `predicted`, `tentative` or `unconfirmed`, the result carries the same flag as
-  a doubtful closure.
+- A date in `special_openings` whose `evidence` is `published` or `rule_derived` **is** a business day,
+  although its weekday is in `weekend_days` (D12).
+- When that `evidence` is `predicted`, `tentative` or `unconfirmed`, the date **is not** a business day,
+  and the result carries the same flag as a doubtful closure. Doubt always gives the cautious answer.
 - An ad hoc `delayed_open` or `early_close` day **is** a business day.
 - A day in `early_closes` **is** a business day, whatever its scope.
 - A closure that falls on a weekend day changes nothing: the day was already closed.
