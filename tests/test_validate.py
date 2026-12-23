@@ -82,17 +82,35 @@ BROKEN: list[tuple[str, str, Edit, list[str]]] = [
      ["$.ad_hoc_closures[2].date: V5: 2051-01-01 is outside 2050-01-01..2050-12-31"]),
     ("V5 early_closes", COMPLETE, lambda d: d["early_closes"][1].update(date="2051-01-01"),
      ["$.early_closes[1].date: V5: 2051-01-01 is outside 2050-01-01..2050-12-31"]),
+    ("V5 special_openings", COMPLETE,
+     lambda d: d["special_openings"][0].update(date="2049-12-31"),
+     ["$.special_openings[0].date: V5: 2049-12-31 is outside 2050-01-01..2050-12-31"]),
+    ("V6 special_openings", COMPLETE,
+     lambda d: d["special_openings"][1].update(date="2050-01-15"),
+     ["$.special_openings[1]: V6: 2050-01-15 is not after 2050-01-15"]),
+    ("V6 ad_hoc_closures scope", COMPLETE,
+     lambda d: d["ad_hoc_closures"][2].update(date="2050-06-09", scope="settlement"),
+     ["$.ad_hoc_closures[2]: V6: 2050-06-09 settlement is not after 2050-06-09 trading"]),
     ("V6 closures", COMPLETE, lambda d: d["closures"][1].update(date="2050-01-11"),
      ["$.closures[1]: V6: 2050-01-11 is not after 2050-01-11"]),
     ("V6 ad_hoc_closures", COMPLETE, lambda d: d["ad_hoc_closures"].reverse(),
-     ["$.ad_hoc_closures[1]: V6: 2050-06-09 is not after 2050-06-10",
-      "$.ad_hoc_closures[2]: V6: 2050-06-08 is not after 2050-06-09"]),
+     ["$.ad_hoc_closures[1]: V6: 2050-06-09 trading is not after 2050-06-10 settlement",
+      "$.ad_hoc_closures[2]: V6: 2050-06-08 is not after 2050-06-09 trading"]),
     ("V6 early_closes", COMPLETE, lambda d: d["early_closes"].reverse(),
      ["$.early_closes[1]: V6: 2050-08-03 settlement is not after 2050-08-03 trading"]),
     ("V7 ad_hoc_closures", COMPLETE, lambda d: d["ad_hoc_closures"][0].update(date="2050-05-17"),
-     ["$.ad_hoc_closures[0].date: V7: 2050-05-17 is also in closures"]),
+     ["$.ad_hoc_closures[0].date: V7: 2050-05-17 is fully closed in closures"]),
     ("V7 early_closes", COMPLETE, lambda d: d["early_closes"][0].update(date="2050-05-17"),
-     ["$.early_closes[0].date: V7: 2050-05-17 is also in closures"]),
+     ["$.early_closes[0].date: V7: 2050-05-17 is fully closed in closures"]),
+    ("V7 special_openings", COMPLETE,
+     lambda d: d["closures"][0].update(date="2050-01-15"),
+     ["$.special_openings[0].date: V7: 2050-01-15 is fully closed in closures"]),
+    ("V7 an ad hoc closure beside a planned early close", COMPLETE,
+     lambda d: d["early_closes"][0].update(date="2050-06-08"),
+     ["$.early_closes[0].date: V7: 2050-06-08 is fully closed in ad_hoc_closures"]),
+    ("V7 an ad hoc closure beside an ad hoc early close", COMPLETE,
+     lambda d: d["ad_hoc_closures"][1].update(date="2050-06-08"),
+     ["$.ad_hoc_closures[1].date: V7: 2050-06-08 is fully closed in ad_hoc_closures"]),
     ("V8 from", MINIMAL, lambda d: d["verification"]["coverage"].update({"from": "2050-01-02"}),
      [f"{AT}.from: V8: 2050-01-02 is not 2050-01-01, as in generation_range"]),
     ("V8 to", MINIMAL, lambda d: d["verification"]["coverage"].update({"to": "2050-12-30"}),
@@ -134,6 +152,20 @@ BROKEN: list[tuple[str, str, Edit, list[str]]] = [
      ["$.country_code: V13: is ZY, but the id's scope is ZZ"]),
     ("V13 no country", COMPLETE, lambda d: d.update(country_code=None),
      ["$.country_code: V13: is None, but the id's scope is ZZ"]),
+    ("V15", COMPLETE, lambda d: d["ad_hoc_closures"][2].update(date="2050-08-03"),
+     ["$.ad_hoc_closures[2]: V15: 2050-08-03 already has a settlement early close in "
+      "early_closes"]),
+    ("V16 equal", COMPLETE, lambda d: d["operating_hours"][1].update(close="00:00", close_day_offset=0),
+     ["$.operating_hours[1].close: V16: 00:00 (day +0) is not after 00:00 (day +0)"]),
+    ("V16 before", COMPLETE, lambda d: d["operating_hours"][0].update(open_day_offset=0),
+     ["$.operating_hours[0].close: V16: 19:00 (day +0) is not after 21:00 (day +0)"]),
+    ("V17 a weekday", COMPLETE, lambda d: d["special_openings"][0].update(date="2050-01-14"),
+     ["$.special_openings[0].date: V17: 2050-01-14 is not a weekend day, under the weekend in "
+      "force from 2050-01-01"]),
+    ("V17 a later weekend", COMPLETE,
+     lambda d: d["special_openings"][1].update(date="2050-07-02"),
+     ["$.special_openings[1].date: V17: 2050-07-02 is not a weekend day, under the weekend in "
+      "force from 2050-07-01"]),
     ("line feed", COMPLETE, lambda d: d["cutoffs"][0].update(time="17:00\n"),
      ["$.cutoffs[0].time: ends with a line feed"]),
     ("schema", MINIMAL, lambda d: d.update(kind="invented", weekend=[]),
@@ -203,8 +235,18 @@ ALLOWED: list[tuple[str, str, Edit]] = [
     ("V6 one date with two scopes", COMPLETE, lambda d: None),
     ("V6 a closure on a weekend day", COMPLETE,
      lambda d: d["closures"][0].update(date="2050-01-08")),
-    ("V7 one date in ad_hoc_closures and early_closes", COMPLETE,
-     lambda d: d["ad_hoc_closures"][2].update(date="2050-08-03")),
+    ("V6 one ad hoc date with two scopes", COMPLETE,
+     lambda d: d["ad_hoc_closures"][1].update(date="2050-06-10", scope="settlement")
+     or d["ad_hoc_closures"][2].update(scope="trading")),
+    ("V7 a delayed open on the day of a planned early close", COMPLETE,
+     lambda d: d["ad_hoc_closures"].append(
+         {**d["ad_hoc_closures"][1], "date": "2050-08-03"})),
+    ("V15 the other scope", COMPLETE,
+     lambda d: (d["early_closes"].pop(), d["ad_hoc_closures"][2].update(
+         date="2050-08-03", scope="trading"))),
+    ("V16 across midnight", COMPLETE, lambda d: None),
+    ("V17 a weekend day", COMPLETE,
+     lambda d: d["special_openings"][1].update(date="2050-02-06")),
     ("V8 one span for the range", COMPLETE,
      lambda d: (spans(d).__delitem__(slice(1, None)), spans(d)[0].update({"to": "2050-12-31"}))),
     ("V9 the last day of a span", COMPLETE,
@@ -230,7 +272,7 @@ def test_allowed(
 
 def test_every_rule_has_a_negative_and_a_positive_test() -> None:
     numbers = {"V1"} | {rule.__name__.split("_")[0].upper() for rule in RULES}
-    assert numbers == {f"V{n}" for n in range(1, 15)}
+    assert numbers == {f"V{n}" for n in range(1, 18)}
     refused = {name.split()[0] for name, *_ in [*BROKEN, *IDENTITY]} | {"V1"}
     assert numbers <= refused
     assert numbers <= {name.split()[0] for name, *_ in ALLOWED}

@@ -9,6 +9,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 ADR = (ROOT / "docs/decisions/0001-registry-charter.md").read_text(encoding="utf-8")
+ADR2 = (ROOT / "docs/decisions/0002-schema-corrections-before-release.md").read_text("utf-8")
 SEMANTICS = (ROOT / "docs/query_semantics.md").read_text(encoding="utf-8")
 SCHEMA: dict[str, Any] = json.loads((ROOT / "schema.json").read_text(encoding="utf-8"))
 
@@ -68,6 +69,42 @@ def test_adr_fpml_ids_are_in_the_scheme() -> None:
             identity.strip("`"),
         )
         assert center == "null" or (center == identity and center.strip("`") in codes)
+
+
+def test_adr_0002_records_its_decisions() -> None:
+    assert re.findall(r"^### (D\d+):", ADR2, flags=re.MULTILINE) == ["D11", "D12", "D13", "D14"]
+    parts = re.split(r"^### D\d+:", section(ADR2, "## Decisions"), flags=re.MULTILINE)[1:]
+    assert all("**Why:**" in part for part in parts)
+
+
+def test_adrs_name_every_field_of_a_calendar() -> None:
+    """A field added to the schema without a word in an ADR is noticed here."""
+    named = set(re.findall(r"[a-z_]+", " ".join(re.findall(r"`([^`]+)`", ADR + ADR2))))
+    fields = {
+        name
+        for key, definition in SCHEMA["definitions"].items()
+        if key not in ("meta", "registry")
+        for name in definition.get("properties", {})
+    }
+    assert fields - named == {"lei", "time"}  # plain words that say what they are
+
+
+def test_adr_0002_names_are_in_the_schema() -> None:
+    definitions = SCHEMA["definitions"]
+    assert "special_openings" in definitions["calendar"]["required"]
+    assert "scope" in definitions["ad_hoc_closure"]["properties"]
+    assert definitions["special_opening"]["properties"]["status"]["const"] == "open"
+    table = rows(section(ADR2, "## New names"))
+    assert {re.findall(r"`(\w+)`", row[0])[0] for row in table} == {
+        "scope", "special_openings", "status",
+    }
+
+
+def test_semantics_names_every_cut_off_kind_and_scope() -> None:
+    text = section(SEMANTICS, "## `can_settle_at(id, datetime, kind=None)`")
+    kinds = SCHEMA["definitions"]["cutoff"]["properties"]["kind"]["enum"]
+    for value in [*kinds, *SCHEMA["definitions"]["scope"]["enum"]]:
+        assert value in text
 
 
 def test_every_function_says_when_it_arrives() -> None:

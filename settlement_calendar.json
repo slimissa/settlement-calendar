@@ -3,7 +3,7 @@
   "meta": {
     "description": "Dated operating calendars of payment systems, securities settlement systems and market associations: when money and securities can move.",
     "license": "Apache-2.0",
-    "project": "QuantOS",
+    "project": "https://github.com/slimissa/settlement-calendar",
     "schema_version": "1.0.0",
     "updated": "2026-12-23",
     "version": "0.0.0"

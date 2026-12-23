@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://github.com/slimissa/settlement-calendar/schema/1.0.0",
   "title": "settlement-calendar data schema",
-  "description": "Schema 1.0.0, with two entry points: definitions/calendar for one file in calendars/, and definitions/registry for the built settlement_calendar.json. validate.py checks each file against its own definition, so that an error names the exact field; the oneOf at the root serves editors and other tools. The rules a schema cannot express are V1 to V14 in tools/validate.py.",
+  "description": "Schema 1.0.0, with two entry points: definitions/calendar for one file in calendars/, and definitions/registry for the built settlement_calendar.json. validate.py checks each file against its own definition, so that an error names the exact field; the oneOf at the root serves editors and other tools. The rules a schema cannot express are V1 to V17 in tools/validate.py.",
   "oneOf": [
     {
       "$ref": "#/definitions/calendar"
@@ -39,7 +39,7 @@
       "pattern": "^https://[^\\s/]+(/\\S*)?$"
     },
     "scope": {
-      "description": "What an early close changes: trading (a recommendation to stop trading, which never changes a settlement answer) or settlement (the settlement day itself ends early).",
+      "description": "What an early close or a delayed open changes: trading (it never changes a settlement answer) or settlement (the settlement day itself is shorter).",
       "type": "string",
       "enum": [
         "trading",
@@ -225,8 +225,8 @@
           "$ref": "#/definitions/text"
         },
         "project": {
-          "description": "The project the registry belongs to.",
-          "$ref": "#/definitions/text"
+          "description": "The home page of the registry.",
+          "$ref": "#/definitions/url"
         },
         "license": {
           "description": "The SPDX identifier of the data licence.",
@@ -716,6 +716,10 @@
           "description": "Only for status early_close.",
           "$ref": "#/definitions/time"
         },
+        "scope": {
+          "description": "Whether the event concerns trading or settlement. Required for delayed_open and early_close, refused for closed: a closed day is closed for both.",
+          "$ref": "#/definitions/scope"
+        },
         "predicted_reason": {
           "description": "What the prediction rests on. Only for evidence predicted.",
           "$ref": "#/definitions/text"
@@ -817,6 +821,120 @@
             }
           }
         },
+        {
+          "if": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "delayed_open",
+                  "early_close"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "scope"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "const": "closed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "scope": {
+                "not": {}
+              }
+            }
+          }
+        },
+        {
+          "$ref": "#/definitions/evidence_rules"
+        }
+      ]
+    },
+    "special_opening": {
+      "description": "A weekend day on which the calendar operates by exception, such as a working Saturday.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "date",
+        "name",
+        "status",
+        "predicted",
+        "evidence",
+        "source_title",
+        "source_url",
+        "checked_on"
+      ],
+      "properties": {
+        "date": {
+          "description": "The day, in the calendar's own time zone.",
+          "$ref": "#/definitions/date"
+        },
+        "name": {
+          "description": "The occasion, as the authority names it. Never carries a \"(predicted)\" suffix.",
+          "$ref": "#/definitions/text"
+        },
+        "status": {
+          "description": "Always open.",
+          "const": "open"
+        },
+        "predicted": {
+          "description": "exchange-calendar's field and meaning: true when the date was derived from a rule or a precedent and no notice for that year has been read. Tied to evidence.",
+          "type": "boolean"
+        },
+        "evidence": {
+          "description": "How the date is known. Says what the predicted flag cannot.",
+          "$ref": "#/definitions/evidence"
+        },
+        "source_title": {
+          "description": "Title of the authority's document that gives this value.",
+          "$ref": "#/definitions/text"
+        },
+        "source_url": {
+          "description": "Where that document was read.",
+          "$ref": "#/definitions/url"
+        },
+        "checked_on": {
+          "description": "The day the document was last read.",
+          "$ref": "#/definitions/date"
+        },
+        "predicted_reason": {
+          "description": "What the prediction rests on. Only for evidence predicted.",
+          "$ref": "#/definitions/text"
+        },
+        "predicted_as_of": {
+          "description": "The day the prediction was made. Only for evidence predicted.",
+          "$ref": "#/definitions/date"
+        },
+        "prediction_confidence": {
+          "description": "How sure the prediction is. Only for evidence predicted.",
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "recheck_date": {
+          "description": "The day by which the authority's document must be read again. Required for predicted, tentative and unconfirmed; refused for published; optional for rule_derived.",
+          "$ref": "#/definitions/date"
+        }
+      },
+      "allOf": [
         {
           "$ref": "#/definitions/evidence_rules"
         }
@@ -1397,6 +1515,7 @@
         "rules",
         "closures",
         "ad_hoc_closures",
+        "special_openings",
         "early_closes",
         "operating_hours",
         "cutoffs",
@@ -1491,10 +1610,17 @@
           }
         },
         "ad_hoc_closures": {
-          "description": "One-off closures, delayed opens and early closes, in date order.",
+          "description": "One-off closures, delayed opens and early closes, in order of date, then scope.",
           "type": "array",
           "items": {
             "$ref": "#/definitions/ad_hoc_closure"
+          }
+        },
+        "special_openings": {
+          "description": "Weekend days on which the calendar operates by exception, in date order. May be empty.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/special_opening"
           }
         },
         "early_closes": {

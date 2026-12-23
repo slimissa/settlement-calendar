@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Validate calendars/*.json and settlement_calendar.json: the schema, then rules V1 to V14.
+"""Validate calendars/*.json and settlement_calendar.json: the schema, then rules V1 to V17.
 
   V1   the file name is <calendar_id>.json, and no id appears twice
   V2   weekend and operating_hours are strictly increasing by effective_from, and so are
        cutoffs within one kind and day_type
   V3   the first weekend entry starts no later than generation_range[0]
   V4   generation_range[0] is not after generation_range[1]
-  V5   every date in closures, ad_hoc_closures and early_closes is inside generation_range
-  V6   closures and ad_hoc_closures are strictly increasing by date, and early_closes by date
-       and then scope
-  V7   no date in closures is also in ad_hoc_closures or early_closes
+  V5   every date in the dated lists (closures, ad_hoc_closures, special_openings and
+       early_closes) is inside generation_range
+  V6   closures and special_openings are strictly increasing by date; ad_hoc_closures and
+       early_closes by date and then scope, where an entry with no scope comes first
+  V7   a fully closed date (in closures, or closed in ad_hoc_closures) is in no other entry
   V8   coverage.from and coverage.to equal generation_range, and the spans tile it with no gap
        and no overlap
   V9   a span's unconfirmed and contradicted_by dates are inside the span
@@ -18,6 +19,9 @@
   V12  timezone is a known IANA time zone
   V13  calendar_id, fpml_business_center and country_code agree (ADR 0001, D3)
   V14  an id that starts with INTL-CLS is INTL-CLS-<CCY>, and currencies is [<CCY>]
+  V15  an ad hoc early_close has not the date and scope of an entry in early_closes
+  V16  operating_hours close after they open, once the day offsets are applied
+  V17  a special_openings date is a weekend day under the weekend entry in force that day
 
 A closure on a weekend day is allowed, because authorities list such dates. No text may end
 with a line feed, which Python's "$" would let through the schema's patterns.
@@ -44,7 +48,7 @@ from build import OUTPUT
 from common import CannotRun, Report, argument_parser, calendar_files, load_json
 
 Problem = Callable[[str, str], None]
-DATED = ("closures", "ad_hoc_closures", "early_closes")
+DATED = ("closures", "ad_hoc_closures", "special_openings", "early_closes")
 CURRENCY_AREA_SCOPES = ("EU", "INTL")
 
 
@@ -140,22 +144,31 @@ def v5_dates_in_range(calendar: dict[str, Any], problem: Problem) -> None:
 
 def v6_date_order(calendar: dict[str, Any], problem: Problem) -> None:
     for field in DATED:
-        keys = ("date", "scope") if field == "early_closes" else ("date",)
+        scoped = field in ("ad_hoc_closures", "early_closes")
         increasing(
             [
-                (f"$.{field}[{index}]", tuple(entry[key] for key in keys))
+                (
+                    f"$.{field}[{index}]",
+                    (entry["date"], entry["scope"]) if scoped and "scope" in entry
+                    else (entry["date"],),
+                )
                 for index, entry in enumerate(calendar[field])
             ],
             problem,
         )
 
 
-def v7_one_list_per_date(calendar: dict[str, Any], problem: Problem) -> None:
-    closed = {entry["date"] for entry in calendar["closures"]}
-    for field in ("ad_hoc_closures", "early_closes"):
+def v7_closed_dates_stand_alone(calendar: dict[str, Any], problem: Problem) -> None:
+    closed: dict[str, str] = {entry["date"]: "closures" for entry in calendar["closures"]}
+    for entry in calendar["ad_hoc_closures"]:
+        if entry["status"] == "closed":
+            closed.setdefault(entry["date"], "ad_hoc_closures")
+    for field in DATED[1:]:
         for index, entry in enumerate(calendar[field]):
-            if entry["date"] in closed:
-                problem(f"$.{field}[{index}].date", f"{entry['date']} is also in closures")
+            where = closed.get(entry["date"])
+            if where is None or (where == field and entry["status"] == "closed"):
+                continue  # Not a closed date, or the entry that closes it.
+            problem(f"$.{field}[{index}].date", f"{entry['date']} is fully closed in {where}")
 
 
 def v8_coverage_tiles_range(calendar: dict[str, Any], problem: Problem) -> None:
@@ -258,13 +271,54 @@ def v14_cls(calendar: dict[str, Any], problem: Problem) -> None:
         problem("$.currencies", f"is {calendar['currencies']}, but the id needs ['{match[1]}']")
 
 
+def v15_one_early_close(calendar: dict[str, Any], problem: Problem) -> None:
+    planned = {(entry["date"], entry["scope"]) for entry in calendar["early_closes"]}
+    for index, entry in enumerate(calendar["ad_hoc_closures"]):
+        if entry["status"] == "early_close" and (entry["date"], entry["scope"]) in planned:
+            problem(
+                f"$.ad_hoc_closures[{index}]",
+                f"{entry['date']} already has a {entry['scope']} early close in early_closes",
+            )
+
+
+def minutes(time: str, day_offset: int) -> int:
+    """Minutes from the start of the business day's own calendar day."""
+    return day_offset * 24 * 60 + int(time[:2]) * 60 + int(time[3:])
+
+
+def v16_hours_have_a_length(calendar: dict[str, Any], problem: Problem) -> None:
+    for index, entry in enumerate(calendar["operating_hours"]):
+        opens = minutes(entry["open"], entry["open_day_offset"])
+        closes = minutes(entry["close"], entry["close_day_offset"])
+        if closes <= opens:
+            problem(
+                f"$.operating_hours[{index}].close",
+                f"{entry['close']} (day {entry['close_day_offset']:+d}) is not after "
+                f"{entry['open']} (day {entry['open_day_offset']:+d})",
+            )
+
+
+def v17_openings_on_weekend_days(calendar: dict[str, Any], problem: Problem) -> None:
+    for index, entry in enumerate(calendar["special_openings"]):
+        in_force = [w for w in calendar["weekend"] if w["effective_from"] <= entry["date"]]
+        if not in_force:
+            continue  # No weekend is recorded that early: V3 or V5 reports it.
+        weekend = max(in_force, key=lambda w: w["effective_from"])
+        if date.fromisoformat(entry["date"]).weekday() not in weekend["weekend_days"]:
+            problem(
+                f"$.special_openings[{index}].date",
+                f"{entry['date']} is not a weekend day, under the weekend in force from "
+                f"{weekend['effective_from']}",
+            )
+
+
 RULES = (
     v2_dated_lists,
     v3_first_weekend,
     v4_range_order,
     v5_dates_in_range,
     v6_date_order,
-    v7_one_list_per_date,
+    v7_closed_dates_stand_alone,
     v8_coverage_tiles_range,
     v9_doubts_in_span,
     v10_one_covers_to,
@@ -272,6 +326,9 @@ RULES = (
     v12_time_zone,
     v13_identity,
     v14_cls,
+    v15_one_early_close,
+    v16_hours_have_a_length,
+    v17_openings_on_weekend_days,
 )
 
 

@@ -34,7 +34,7 @@ def load(path: Path) -> Any:
 SCHEMA: dict[str, Any] = load(ROOT / "schema.json")
 DOCUMENTS: dict[str, Any] = {name: load(FIXTURES / f"{name}.json") for name in ENTRY}
 INVALID: list[dict[str, Any]] = load(FIXTURES / "invalid.json")
-DATED = ("closures", "ad_hoc_closures", "early_closes")
+DATED = ("closures", "ad_hoc_closures", "special_openings", "early_closes")
 
 
 def errors(name: str, data: Any) -> list[jsonschema.ValidationError]:
@@ -243,6 +243,33 @@ def test_evidence_table(group: str, evidence: str) -> None:
     assert accepted(allowed, {**needed, **recheck}) is (evidence != "published")
 
 
+@pytest.mark.parametrize(
+    ("status", "fields", "valid"),
+    [
+        ("closed", {}, True),
+        ("closed", {"scope": "settlement"}, False),
+        ("early_close", {"early_close_time": "12:00", "scope": "trading"}, True),
+        ("early_close", {"early_close_time": "12:00", "scope": "settlement"}, True),
+        ("early_close", {"early_close_time": "12:00"}, False),
+        ("early_close", {"early_close_time": "12:00", "scope": "invented"}, False),
+        ("delayed_open", {"delayed_open_time": "12:00", "scope": "settlement"}, True),
+        ("delayed_open", {"delayed_open_time": "12:00"}, False),
+    ],
+)
+def test_ad_hoc_scope(status: str, fields: dict[str, str], valid: bool) -> None:
+    data = copy.deepcopy(DOCUMENTS["complete"])
+    data["ad_hoc_closures"][0].update(status=status, **fields)
+    assert (errors("complete", data) == []) is valid
+
+
+def test_special_opening_is_only_ever_open() -> None:
+    data = copy.deepcopy(DOCUMENTS["complete"])
+    data["special_openings"][0]["status"] = "closed"
+    assert [error.json_path for error in errors("complete", data)] == [
+        "$.special_openings[0].status"
+    ]
+
+
 PARAMETERS = {"month": 1, "day": 1, "weekday": "monday", "n": 1, "offset_days": 1}
 
 
@@ -306,8 +333,8 @@ def test_weekend_holds_zero_to_seven_days(days: list[int]) -> None:
     assert errors("complete", data) == []
 
 
-@pytest.mark.parametrize("field", ["rules", "closures", "ad_hoc_closures", "early_closes",
-                                   "operating_hours", "cutoffs", "currencies"])
+@pytest.mark.parametrize("field", ["rules", "closures", "ad_hoc_closures",
+                                   "special_openings", "early_closes", "operating_hours", "cutoffs", "currencies"])
 def test_lists_may_be_empty(field: str) -> None:
     assert errors("complete", {**DOCUMENTS["complete"], field: []}) == []
 

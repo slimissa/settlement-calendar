@@ -3,7 +3,8 @@
 What each question to the registry means, whatever the language of the wrapper. Schema 1.0.0
 carries the data for all of it. Every function below is **specified here, implemented from S1b**.
 
-Decision numbers (D4, D6) refer to `docs/decisions/0001-registry-charter.md`.
+Decision numbers (D4, D6) refer to [ADR 0001](decisions/0001-registry-charter.md), and D12 to
+[ADR 0002](decisions/0002-schema-corrections-before-release.md).
 
 ## Rules for every function
 
@@ -25,8 +26,8 @@ A question about a date only. It never looks at hours or cut-offs.
 
 A date is a business day on one calendar when all three hold:
 
-1. its weekday is not in the `weekend_days` of the `weekend` entry in force on that date, which is the
-   one with the latest `effective_from` on or before it;
+1. it is in `special_openings`, or its weekday is not in the `weekend_days` of the `weekend` entry in
+   force on that date, which is the one with the latest `effective_from` on or before it;
 2. it is not in `closures`;
 3. it is not in `ad_hoc_closures` with `status: closed`.
 
@@ -35,11 +36,14 @@ A date is a business day on one calendar when all three hold:
 | `all` (default) | every member |
 | `any` | at least one member |
 
+- A date in `special_openings` **is** a business day, although its weekday is in `weekend_days` (D12).
+  When its `evidence` is `predicted`, `tentative` or `unconfirmed`, the result carries the same flag as
+  a doubtful closure.
 - An ad hoc `delayed_open` or `early_close` day **is** a business day.
 - A day in `early_closes` **is** a business day, whatever its scope.
 - A closure that falls on a weekend day changes nothing: the day was already closed.
 
-## `can_settle_at(id, datetime)`
+## `can_settle_at(id, datetime, kind=None)`
 
 *Specified here, implemented from S1b. Cut-off data arrives in S6; until then every call raises.*
 
@@ -49,13 +53,16 @@ Whether an instruction given at that moment can still settle on its business day
   must not be assumed.
 - It raises when the calendar has no cut-off data for that date. It never guesses, and it never falls
   back to `operating_hours`.
-- `day_type: early_close` applies on days in `early_closes` with `scope: settlement`, and
-  `day_type: regular` on the other business days.
-- An early close with `scope: trading` never changes a settlement answer.
-- An ad hoc `early_close` or `delayed_open` day raises. Schema 1.0.0 records no scope for it, so the
-  regular cut-off may not hold that day.
-- When cut-offs of more than one `kind` apply, the question needs a kind. How the caller names it is
-  settled in S6; until then such a call raises.
+- `kind` is `customer`, `interbank` or `securities`. With it, the answer uses that cut-off, and the call
+  raises if the calendar has none of that kind on that date. Without it, the call answers only if
+  exactly one kind applies on that date, and raises otherwise.
+- The cut-offs with `day_type: early_close` apply on days in `early_closes` with `scope: settlement`,
+  and those with `day_type: regular` on the other business days.
+- An entry with `scope: trading`, in `early_closes` or in `ad_hoc_closures`, never changes a settlement
+  answer.
+- An ad hoc `early_close` with `scope: settlement` raises, because no standing cut-off can be assumed
+  for that day. An ad hoc `delayed_open` uses the `regular` cut-off: it moves the start of the day, not
+  its end.
 - `day_offset` places a cut-off on the calendar day before (-1), of (0) or after (1) its business day.
 
 ## `business_days_between(ids, start, end)`

@@ -4,7 +4,7 @@
     "schema_version": "1.0.0",
     "updated": "2050-01-02",
     "description": "Invented registry.",
-    "project": "Invented",
+    "project": "https://example.org/registry",
     "license": "Apache-2.0"
   },
   "calendars": []

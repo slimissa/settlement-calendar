@@ -207,6 +207,7 @@
       "source_url": "https://example.org/list",
       "checked_on": "2050-01-02",
       "delayed_open_time": "11:30",
+      "scope": "trading",
       "predicted_reason": "Invented reason.",
       "predicted_as_of": "2050-01-02",
       "prediction_confidence": "medium",
@@ -222,6 +223,33 @@
       "source_url": "https://example.org/list",
       "checked_on": "2050-01-02",
       "early_close_time": "15:00",
+      "scope": "settlement",
+      "recheck_date": "2050-02-01"
+    }
+  ],
+  "special_openings": [
+    {
+      "date": "2050-01-15",
+      "name": "Invented working day A",
+      "status": "open",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Invented document list",
+      "source_url": "https://example.org/list",
+      "checked_on": "2050-01-02"
+    },
+    {
+      "date": "2050-02-05",
+      "name": "Invented working day B",
+      "status": "open",
+      "predicted": true,
+      "evidence": "predicted",
+      "source_title": "Invented document list",
+      "source_url": "https://example.org/list",
+      "checked_on": "2050-01-02",
+      "predicted_reason": "Invented reason.",
+      "predicted_as_of": "2050-01-02",
+      "prediction_confidence": "high",
       "recheck_date": "2050-02-01"
     }
   ],
