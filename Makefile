@@ -11,7 +11,7 @@ validate:
 test:
 	$(PYTHON) -m pytest -q
 
-# Every check that exists, in one command.
+# The same commands, in the same order, as .github/workflows/validate.yml.
 gate:
 	$(PYTHON) tools/build.py --check
 	$(PYTHON) tools/validate.py
