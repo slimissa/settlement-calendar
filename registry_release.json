@@ -35,13 +35,13 @@
       "bytes": 376,
       "layer": 1,
       "path": "settlement_calendar.json",
-      "sha256": "e26fa1a020ab0427bdd53aaed195cdc2307d2df0d5d62512d22eb1c30b43cdb6"
+      "sha256": "8ce861c466c09f4acf312a7d3abaebe7573a95a056aa733de544e59b2a47ca59"
     }
   ],
   "registry": "settlement-calendar",
-  "released": null,
+  "released": "2026-12-23",
   "schema_version": "1.0.0",
-  "tag": "v0.0.0",
+  "tag": "v0.1.0",
   "tag_object": null,
   "vendors": [
     {
@@ -85,5 +85,5 @@
       "vendored_at": "2026-12-23"
     }
   ],
-  "version": "0.0.0"
+  "version": "0.1.0"
 }

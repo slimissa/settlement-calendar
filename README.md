@@ -3,7 +3,7 @@
 A registry of the days on which money and securities can move: the dated operating calendars of payment
 systems, securities settlement systems and market associations.
 
-> **Current state, as of v0.0.0: scaffold, no calendar yet.** The registry holds 0 calendars. The schema, the
+> **Current state, as of v0.1.0: scaffold, no calendar yet.** The registry holds 0 calendars. The schema, the
 > checks and the release process exist. The data, the wrappers and the exports do not.
 
 ## Why a trading day is not a settlement day

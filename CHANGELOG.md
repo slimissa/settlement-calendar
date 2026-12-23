@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.1.0] - unreleased
+## [0.1.0] - 2026-12-23
 
 The scaffold of the registry. It holds no calendar yet: this release fixes the format, the checks and the way
 releases are made, so that the first data arrives under rules that already exist.
