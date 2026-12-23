@@ -208,3 +208,27 @@ def snapshot_statuses(root: Path, name: str, key: str) -> dict[str, set[str]]:
     except (KeyError, TypeError) as error:
         raise CannotRun(f"{name}: $.codes: an entry has no {key} or status") from error
     return statuses
+
+
+def walk(node: Any, path: str = "$") -> Iterator[tuple[str, dict[str, Any]]]:
+    """(json path, object) for every object in a document, at any depth."""
+    if isinstance(node, dict):
+        yield path, node
+        for key, child in node.items():
+            yield from walk(child, f"{path}.{key}")
+    elif isinstance(node, list):
+        for index, child in enumerate(node):
+            yield from walk(child, f"{path}[{index}]")
+
+
+def dated_check_parser(doc: str | None) -> argparse.ArgumentParser:
+    """argument_parser with --today, for the checks that compare with the current date."""
+    parser = argument_parser(doc)
+    parser.add_argument(
+        "--today", type=date_argument, default=None, help="check as of this date (default: today)"
+    )
+    return parser
+
+
+def days_until(day: str, today: str) -> int:
+    return (date.fromisoformat(day) - date.fromisoformat(today)).days

@@ -52,5 +52,11 @@ jobs:
       - name: Check the business-centre codes
         run: python3 tools/check_business_centers.py
 
+      - name: Check that no recheck date has passed
+        run: python3 tools/check_recheck_dates.py
+
+      - name: Check that every calendar has a current source
+        run: python3 tools/check_expiring_sources.py
+
       - name: Run the tests
         run: python3 -m pytest -q

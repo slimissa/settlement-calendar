@@ -19,7 +19,7 @@ from __future__ import annotations
 from datetime import date
 from pathlib import Path
 
-from common import CannotRun, Report, argument_parser, date_argument, load_json, parse_date
+from common import CannotRun, Report, dated_check_parser, load_json, parse_date
 
 
 def vendored_files(root: Path) -> list[Path]:
@@ -33,11 +33,7 @@ def vendored_files(root: Path) -> list[Path]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argument_parser(__doc__)
-    parser.add_argument(
-        "--today", type=date_argument, default=None, help="check as of this date (default: today)"
-    )
-    args = parser.parse_args(argv)
+    args = dated_check_parser(__doc__).parse_args(argv)
     today = args.today or date.today().isoformat()
 
     report = Report("check_snapshot_freshness")

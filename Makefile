@@ -22,4 +22,6 @@ gate:
 	$(PYTHON) tools/check_country_codes.py
 	$(PYTHON) tools/check_mic_codes.py
 	$(PYTHON) tools/check_business_centers.py
+	$(PYTHON) tools/check_recheck_dates.py
+	$(PYTHON) tools/check_expiring_sources.py
 	$(PYTHON) -m pytest -q
