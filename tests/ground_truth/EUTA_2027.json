@@ -1,0 +1,7 @@
+{
+  "source": [
+    {"document": "P2", "file": "e2.pdf", "url": "https://www.ecb.europa.eu/ecb/contacts/working-hours/html/index.en.html"}
+  ],
+  "closed_weekdays": ["2027-01-01", "2027-03-26", "2027-03-29"],
+  "early_closes": []
+}

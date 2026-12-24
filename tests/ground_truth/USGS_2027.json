@@ -1,0 +1,17 @@
+{
+  "source": [
+    {"document": "P9", "file": "e10.pdf", "url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule"}
+  ],
+  "closed_weekdays": [
+    "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31", "2027-06-18", "2027-07-05",
+    "2027-09-06", "2027-10-11", "2027-11-11", "2027-11-25", "2027-12-24"
+  ],
+  "early_closes": [
+    {"date": "2027-03-25", "time": "14:00", "scope": "trading"},
+    {"date": "2027-05-28", "time": "14:00", "scope": "trading"},
+    {"date": "2027-07-02", "time": "14:00", "scope": "trading"},
+    {"date": "2027-11-26", "time": "14:00", "scope": "trading"},
+    {"date": "2027-12-23", "time": "14:00", "scope": "trading"},
+    {"date": "2027-12-31", "time": "14:00", "scope": "trading"}
+  ]
+}

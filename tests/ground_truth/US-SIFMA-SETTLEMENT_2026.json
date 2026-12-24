@@ -1,0 +1,12 @@
+{
+  "source": [
+    {"document": "P3", "file": "e3.pdf", "url": "https://www.frbservices.org/about/holiday-schedules/"},
+    {"document": "P9", "file": "e9.pdf", "url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule"},
+    {"document": "P11", "file": "e15.pdf", "url": "https://www.sifma.org/news/press-releases/sifma-fixed-income-market-close-recommendations-in-the-u-s-the-u-k-and-japan-for-good-friday-easter-monday-holidays-2026"}
+  ],
+  "closed_weekdays": [
+    "2026-01-01", "2026-01-19", "2026-02-16", "2026-04-03", "2026-05-25", "2026-06-19", "2026-07-03",
+    "2026-09-07", "2026-10-12", "2026-11-11", "2026-11-26", "2026-12-25"
+  ],
+  "early_closes": []
+}
