@@ -3,8 +3,9 @@
 What each question to the registry means, whatever the language of the wrapper. Schema 1.0.0
 carries the data for all of it. Every function below is **specified here, implemented from S1b**.
 
-Decision numbers (D4, D6) refer to [ADR 0001](decisions/0001-registry-charter.md), and D12 to
-[ADR 0002](decisions/0002-schema-corrections-before-release.md).
+Decision numbers D4 and D6 refer to [ADR 0001](decisions/0001-registry-charter.md), D12 to
+[ADR 0002](decisions/0002-schema-corrections-before-release.md), and D19 to
+[ADR 0003](decisions/0003-recurrence-and-first-calendars.md).
 
 ## Rules for every function
 
@@ -16,6 +17,10 @@ Decision numbers (D4, D6) refer to [ADR 0001](decisions/0001-registry-charter.md
 - **Doubt is visible (D6).** A closure whose `evidence` is `predicted`, `tentative` or `unconfirmed`
   counts as closed, and the result carries a flag. `published` and `rule_derived` closures carry no
   flag; the closure record still says which one it is.
+- **Every answer says how its day is known (D19).** The result carries the `evidence` of the coverage span
+  that holds the date, for open days as well as closed ones. A rule cannot know a holiday created after it
+  was written, so "open" in a `rule_derived` span is worth less than "open" in a `published` one. In a
+  joint query the result carries it for each member. *Specified here, implemented from S1b.*
 - **Joint calendars are computed, never stored.**
 
 ## `is_business_day(ids, date, mode)`

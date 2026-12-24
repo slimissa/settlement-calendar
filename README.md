@@ -68,6 +68,7 @@ examples show the form of the ids; these calendars are not in the registry yet.
 | `tools/` | The build, the checks and the vendored code lists |
 | `scripts/release.sh` | The release |
 | [docs/query_semantics.md](docs/query_semantics.md) | What each question means |
+| [docs/recurrence_rules.md](docs/recurrence_rules.md) | How a standing rule becomes dates |
 | [docs/decisions/](docs/decisions/) | The decisions, with their reasons |
 | [docs/DESIGN.md](docs/DESIGN.md), [docs/ROADMAP.md](docs/ROADMAP.md) | The original design, and the plan |
 | [docs/RELEASE_PATTERN.md](docs/RELEASE_PATTERN.md) | How a release is made |

@@ -10,6 +10,8 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 ADR = (ROOT / "docs/decisions/0001-registry-charter.md").read_text(encoding="utf-8")
 ADR2 = (ROOT / "docs/decisions/0002-schema-corrections-before-release.md").read_text("utf-8")
+ADR3 = (ROOT / "docs/decisions/0003-recurrence-and-first-calendars.md").read_text("utf-8")
+RECURRENCE = (ROOT / "docs/recurrence_rules.md").read_text(encoding="utf-8")
 SEMANTICS = (ROOT / "docs/query_semantics.md").read_text(encoding="utf-8")
 SCHEMA: dict[str, Any] = json.loads((ROOT / "schema.json").read_text(encoding="utf-8"))
 
@@ -75,6 +77,19 @@ def test_adr_0002_records_its_decisions() -> None:
     assert re.findall(r"^### (D\d+):", ADR2, flags=re.MULTILINE) == ["D11", "D12", "D13", "D14"]
     parts = re.split(r"^### D\d+:", section(ADR2, "## Decisions"), flags=re.MULTILINE)[1:]
     assert all("**Why:**" in part for part in parts)
+
+
+def test_adr_0003_records_its_decisions() -> None:
+    found = re.findall(r"^### (D\d+):", ADR3, flags=re.MULTILINE)
+    assert found == [f"D{n}" for n in range(15, 21)]
+    parts = re.split(r"^### D\d+:", section(ADR3, "## Decisions"), flags=re.MULTILINE)[1:]
+    assert all("**Why:**" in part for part in parts)
+
+
+def test_recurrence_document_has_every_rule_type() -> None:
+    table = rows(section(RECURRENCE, "## The seven rule types"))
+    kinds = SCHEMA["definitions"]["rule"]["properties"]["rule"]["enum"]
+    assert [row[0].strip("`") for row in table] == kinds
 
 
 def test_adrs_name_every_field_of_a_calendar() -> None:

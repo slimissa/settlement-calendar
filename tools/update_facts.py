@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Write docs/facts.json: the numbers the documents may quote, counted from the repository.
 
+The calendars and their entries are counted in the built file, settlement_calendar.json, so that
+the dates tools/build.py generates are counted too. Run the build first.
+
 There is no test count, because it would change with every commit.
 
   (no option)  write docs/facts.json
@@ -19,11 +22,11 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+from build import OUTPUT as BUILT
 from common import (
     CannotRun,
     Report,
     argument_parser,
-    calendar_files,
     generated_json,
     load_json,
     read_bytes,
@@ -37,11 +40,15 @@ LISTS = ("weekend", "rules", *DATED, "operating_hours", "cutoffs")
 
 
 def count_facts(root: Path) -> dict[str, Any]:
-    calendars = [(file, load_json(root, file)) for file in calendar_files(root)]
+    built = load_json(root, BUILT)
+    try:
+        calendars = [(calendar["calendar_id"], calendar) for calendar in built["calendars"]]
+    except (KeyError, TypeError) as error:
+        raise CannotRun(f"{BUILT}: $: does not follow schema.json") from error
     values = load_json(root, "schema.json")["definitions"]["evidence"]["enum"]
     entries = dict.fromkeys(LISTS, 0)
     evidence = dict.fromkeys(values, 0)
-    for file, calendar in calendars:
+    for identity, calendar in calendars:
         try:
             for name in LISTS:
                 entries[name] += len(calendar[name])
@@ -49,7 +56,7 @@ def count_facts(root: Path) -> dict[str, Any]:
                 for entry in calendar[name]:
                     evidence[entry["evidence"]] += 1
         except (KeyError, TypeError) as error:
-            raise CannotRun(f"{file}: $: does not follow schema.json") from error
+            raise CannotRun(f"{BUILT}: {identity}: does not follow schema.json") from error
     return {
         "calendars": len(calendars),
         "entries": entries,

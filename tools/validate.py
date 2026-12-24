@@ -23,6 +23,10 @@
   V16  operating_hours close after they open, once the day offsets are applied
   V17  a special_openings date is a weekend day under the weekend entry in force that day
 
+Both the files in calendars/ and the calendars in the built file are checked against the schema and
+rules V2 to V17, because the build adds the dates that the rules give. V1 checks the file names, and
+that no id appears twice in either place.
+
 A closure on a weekend day is allowed, because authorities list such dates. No text may end
 with a line feed, which Python's "$" would let through the schema's patterns.
 
@@ -332,6 +336,12 @@ RULES = (
 )
 
 
+def check_rules(calendar: dict[str, Any], tagged: Callable[[str], Problem]) -> None:
+    """V2 to V17 on one calendar. tagged gives the reporter for one rule's name."""
+    for rule in RULES:
+        rule(calendar, tagged(rule.__name__.split("_")[0].upper()))
+
+
 def check_unique(entries: list[tuple[str, str, str]], report: Report) -> None:
     """V1, second half. entries holds (file, json path, calendar_id)."""
     first: dict[str, str] = {}
@@ -362,8 +372,7 @@ def main(argv: list[str] | None = None) -> int:
                     return lambda where, what: report.problem(file, where, f"{tag}: {what}")
 
                 v1_file_name(calendar, file, tagged("V1"))
-                for rule in RULES:
-                    rule(calendar, tagged(rule.__name__.split("_")[0].upper()))
+                check_rules(calendar, tagged)
             except CannotRun as error:
                 report.failed(error)
         check_unique(identities, report)
@@ -377,6 +386,14 @@ def main(argv: list[str] | None = None) -> int:
                 ],
                 report,
             )
+            for index, calendar in enumerate(built["calendars"]):
+
+                def built_tagged(tag: str, at: str = f"$.calendars[{index}]") -> Problem:
+                    return lambda where, what: report.problem(
+                        OUTPUT, at + where.removeprefix("$"), f"{tag}: {what}"
+                    )
+
+                check_rules(calendar, built_tagged)
     except CannotRun as error:
         report.failed(error)
     return report.finish(f"{count} calendars")

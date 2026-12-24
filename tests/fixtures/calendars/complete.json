@@ -139,7 +139,7 @@
       "checked_on": "2050-01-02"
     },
     {
-      "date": "2050-02-12",
+      "date": "2050-02-11",
       "name": "Invented day B",
       "status": "closed",
       "predicted": true,
@@ -371,7 +371,7 @@
             }
           ],
           "unconfirmed": [
-            "2050-02-12"
+            "2050-02-11"
           ],
           "contradicted_by": [
             "2050-03-14"

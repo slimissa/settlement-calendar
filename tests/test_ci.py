@@ -20,7 +20,7 @@ AUDIT = [
     "python3 -m pip_audit --strict -r requirements-dev.txt -r constraints.txt",
 ]
 # Programs in tools/ that are imported and never run.
-LIBRARIES = {"common.py"}
+LIBRARIES = {"common.py", "recurrence.py"}
 
 
 def jobs(text: str) -> dict[str, str]:

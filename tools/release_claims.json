@@ -1,4 +1,14 @@
 {
+  "0.2.0": [
+    {"file": "tools/recurrence.py", "contains": "def easter_sunday"},
+    {"file": "tools/build.py", "contains": "def expand"},
+    {"file": "tools/validate.py", "contains": "def check_rules"},
+    {"file": "tools/update_facts.py", "contains": "counted in the built file"},
+    {"file": "docs/decisions/0003-recurrence-and-first-calendars.md", "contains": "### D20"},
+    {"file": "docs/recurrence_rules.md"},
+    {"file": "docs/query_semantics.md", "contains": "Every answer says how its day is known (D19)"},
+    {"file": "tools/check_author_name.py"}
+  ],
   "0.1.0": [
     {"file": "settlement_calendar.json", "contains": "\"calendars\": []"},
     {"file": "README.md", "contains": "scaffold, no calendar yet"},

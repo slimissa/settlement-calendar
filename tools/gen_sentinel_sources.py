@@ -10,6 +10,9 @@ the vendored .meta.json files and in the citations of calendars/:
            registry must satisfy) or authority (a document a calendar cites)
   used_by  the files that cite it
 
+The files of calendars/ are read, not the built file: a date that tools/build.py generates
+carries the citation of its rule, which is already there.
+
   (no option)  write tools/sentinel_sources.json
   --check      build it again and compare byte for byte; writes nothing
 

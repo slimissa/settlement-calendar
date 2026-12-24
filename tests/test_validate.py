@@ -8,6 +8,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+import build
 import pytest
 import repo_tree
 from repo_tree import COMPLETE, MINIMAL, read, write
@@ -295,6 +296,21 @@ def test_built_file_is_checked(tree: Path, capsys: pytest.CaptureFixture[str]) -
     edit(tree, "settlement_calendar.json", lambda d: d["meta"].update(license="Invented"))
     assert run(tree) == 1
     assert "settlement_calendar.json: $.meta.license:" in capsys.readouterr().err
+
+
+def test_rules_run_on_the_built_file(tree: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """The build can add a date that breaks a rule which the file in calendars/ satisfies."""
+    def ad_hoc_on_a_ruled_day(data: Any) -> None:
+        data["ad_hoc_closures"][0]["date"] = "2050-04-14"
+
+    edit(tree, COMPLETE, ad_hoc_on_a_ruled_day)
+    assert build.main(["--root", str(tree)]) == 0
+    capsys.readouterr()
+    assert run(tree) == 1
+    assert capsys.readouterr().err.splitlines() == [
+        "settlement_calendar.json: $.calendars[0].ad_hoc_closures[0].date: V7: 2050-04-14 is "
+        "fully closed in closures",
+    ]
 
 
 def test_problems_in_every_file_are_printed(

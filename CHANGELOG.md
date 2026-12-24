@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.2.0] - unreleased
+
+The first data.
+
+### The build
+
+- Standing rules generate dates: `tools/recurrence.py`, with the seven rule types of the schema. In years the
+  authority has not listed, the rules fill the calendar. In years it has, they check its list, and a
+  disagreement fails the build.
+- Rules V2 to V17 also run on the built file, because it holds more dates than the files in `calendars/`.
+- `docs/facts.json` counts the built file.
+
+### The documents
+
+- ADR 0003: how rules and lists work together, how far each calendar reaches, and why SIFMA has two calendars.
+- `docs/recurrence_rules.md`, and in the query semantics: every answer will say how its day is known.
+- One public author name in every document, and a check that keeps it.
+
 ## [0.1.0] - 2026-12-23
 
 The scaffold of the registry. It holds no calendar yet: this release fixes the format, the checks and the way

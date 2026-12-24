@@ -3,8 +3,9 @@
 
 A recheck_date says by which day a doubtful value must be looked at again. Without this check
 the day would pass in silence, and the doubt would stay in the registry as if it were settled.
-Every recheck_date is read, at any depth. The day itself still passes. A date 14 days away or
-less prints a warning and does not change the exit code.
+Every recheck_date in the files of calendars/ is read, at any depth. The built file is not read,
+because the dates that tools/build.py generates carry no recheck_date. The day itself still
+passes. A date 14 days away or less prints a warning and does not change the exit code.
 
 Exits 1 when a recheck_date has passed. Exits 2 when a calendar cannot be read, or holds a
 recheck_date that is neither a date nor null.

@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from pathlib import Path
 
+import build
 import check_author_name
 import check_changelog_order
 import check_doc_facts
@@ -37,6 +38,7 @@ def errors(capsys: Capture) -> list[str]:
 @pytest.fixture
 def facts_tree(tmp_path: Path) -> Path:
     root = repo_tree.build(tmp_path / "repo")
+    assert run(build.main, root) == 0
     assert run(update_facts.main, root) == 0
     document(root, "As of v1.2.3 there are 2 calendars.")
     (root / "VERSION").write_text("1.2.3\n", encoding="utf-8")
@@ -58,6 +60,7 @@ def test_facts_are_counted(facts_tree: Path) -> None:
     assert facts["entries"]["weekend"] == len(complete["weekend"]) + 1
     assert facts["entries"]["special_openings"] == 2
     assert facts["evidence"]["tentative"] == 1
+    assert facts["evidence"]["rule_derived"] == 1 + 4, "one typed, and four from the rules"
     dated = ("closures", "ad_hoc_closures", "special_openings", "early_closes")
     assert sum(facts["evidence"].values()) == sum(facts["entries"][name] for name in dated)
 
@@ -66,6 +69,7 @@ def test_stale_facts_exit_1(facts_tree: Path) -> None:
     assert run(update_facts.main, facts_tree, "--check") == 0
     before = (facts_tree / "docs/facts.json").read_bytes()
     (facts_tree / MINIMAL).unlink()
+    assert run(build.main, facts_tree) == 0
     assert run(update_facts.main, facts_tree, "--check") == 1
     assert (facts_tree / "docs/facts.json").read_bytes() == before
 
@@ -73,7 +77,9 @@ def test_stale_facts_exit_1(facts_tree: Path) -> None:
 def test_facts_cannot_run(facts_tree: Path) -> None:
     (facts_tree / "docs/facts.json").unlink()
     assert run(update_facts.main, facts_tree, "--check") == 2
-    write(facts_tree / MINIMAL, {})
+    write(facts_tree / build.OUTPUT, {"calendars": [{}]})
+    assert run(update_facts.main, facts_tree) == 2
+    write(facts_tree / build.OUTPUT, {"calendars": [{"calendar_id": "ZZAA"}]})
     assert run(update_facts.main, facts_tree) == 2
 
 
