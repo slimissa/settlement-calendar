@@ -1,6 +1,6 @@
 # settlement-calendar: roadmap to perfection (v2, exchange-calendar parity)
 
-As of 2026-12-23 (first written 2026-11-21) · Owner: LASS · Repo: `slimissa/settlement-calendar` · Design: `docs/DESIGN.md`
+As of 2026-12-23 (first written 2026-11-21) · Owner: Le P'tit · Repo: `slimissa/settlement-calendar` · Design: `docs/DESIGN.md`
 
 Confidence tags: [Confirmed] = read in a primary source or a sibling repo today · [Likely] = strong inference · [Guess] = gap filled, verify before relying on it.
 

@@ -1,6 +1,6 @@
 # settlement-calendar registry: full description
 
-Nov 21, 2026 · @LASS
+Nov 21, 2026 · Le P'tit
 
 > **Amended 2026-12-23** by control directives 002 and 003: the US calendar ids and the id policy. Everything else is the text of 21 November 2026. `docs/decisions/0001-registry-charter.md` records where schema 1.0.0 departs from this design.
 

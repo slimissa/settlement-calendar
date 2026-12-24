@@ -27,6 +27,7 @@ gate:
 	$(PYTHON) tools/update_facts.py --check
 	$(PYTHON) tools/check_doc_facts.py
 	$(PYTHON) tools/check_mojibake.py
+	$(PYTHON) tools/check_author_name.py
 	$(PYTHON) tools/check_doc_links.py
 	$(PYTHON) tools/check_changelog_order.py
 	$(PYTHON) tools/check_release_claims.py

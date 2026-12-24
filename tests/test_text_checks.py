@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from pathlib import Path
 
+import check_author_name
 import check_changelog_order
 import check_doc_facts
 import check_doc_links
@@ -159,7 +160,9 @@ def test_open_code_block_and_other_encoding_exit_1(tmp_path: Path, capsys: Captu
     ]
 
 
-@pytest.mark.parametrize("main", [check_mojibake.main, check_doc_links.main])
+@pytest.mark.parametrize(
+    "main", [check_mojibake.main, check_author_name.main, check_doc_links.main]
+)
 def test_outside_git_or_without_files_cannot_run(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, main: Main
 ) -> None:
@@ -167,6 +170,44 @@ def test_outside_git_or_without_files_cannot_run(
     assert run(main, tmp_path) == 2
     write_texts(tmp_path, {})
     assert run(main, tmp_path) == 2
+
+
+# --- check_author_name.py -------------------------------------------------------------------
+
+OLD = check_author_name.OLD_NAME
+
+
+def test_old_author_name_exits_1(tmp_path: Path, capsys: Capture) -> None:
+    write_texts(tmp_path, {
+        "a.md": f"one\nOwner: {OLD}\n",
+        "docs/b.md": f"@{OLD}\n({OLD}, 2050-01-02)\n",
+        "c.py": f'OWNER = "{OLD}"\n',
+    })
+    assert run(check_author_name.main, tmp_path) == 1
+    assert errors(capsys) == [
+        "a.md: line 2: holds the author's old name",
+        "c.py: line 1: holds the author's old name",
+        "docs/b.md: line 1: holds the author's old name",
+        "docs/b.md: line 2: holds the author's old name",
+    ]
+
+
+def test_other_words_are_not_the_old_name(tmp_path: Path) -> None:
+    text = f"Le P'tit, c{OLD}, {OLD}O, {OLD}_x, {OLD.lower()} and {OLD.title()}\n"
+    assert run(check_author_name.main, write_texts(tmp_path, {"a.md": text})) == 0
+
+
+def test_allowed_file_and_stale_entry(
+    tmp_path: Path, capsys: Capture, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    assert check_author_name.ALLOWED == ()
+    write_texts(tmp_path, {"a.md": f"{OLD}\n", "b.md": "none\n"})
+    monkeypatch.setattr(check_author_name, "ALLOWED", (("a.md", "Invented reason."),))
+    assert run(check_author_name.main, tmp_path) == 0
+    entries = (("a.md", "Invented reason."), ("b.md", "Invented reason."))
+    monkeypatch.setattr(check_author_name, "ALLOWED", entries)
+    assert run(check_author_name.main, tmp_path) == 1
+    assert errors(capsys) == ["b.md: $: is in ALLOWED, but does not hold the old name"]
 
 
 # --- check_doc_links.py ---------------------------------------------------------------------
@@ -350,7 +391,7 @@ def test_rules_index_missing_or_empty_cannot_run(tmp_path: Path) -> None:
 
 @pytest.mark.parametrize(
     "main",
-    [check_doc_facts.main, check_mojibake.main, check_doc_links.main,
+    [check_doc_facts.main, check_mojibake.main, check_author_name.main, check_doc_links.main,
      check_changelog_order.main, check_release_claims.main, check_rules_refs.main],
 )
 def test_repository_passes(main: Main) -> None:

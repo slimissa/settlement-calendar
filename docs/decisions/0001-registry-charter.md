@@ -2,7 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-12-23
-- **Decided by:** LASS
+- **Decided by:** Le P'tit
 
 ## Context
 
@@ -85,7 +85,7 @@ the choice to the caller.
 
 **Why:** each was added to exchange-calendar after release, at the cost of a migration.
 
-### D8: traceability to real-world texts decides (LASS, 2026-12-22)
+### D8: traceability to real-world texts decides (Le P'tit, 2026-12-22)
 
 A data decision is accepted only if it keeps traceability to real-world texts as high as possible and
 preserves trust in them.

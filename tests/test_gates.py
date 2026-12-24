@@ -44,6 +44,8 @@ PROOFS: dict[str, tuple[str, str]] = {
                         f"{TEXTS}::test_no_claim_at_all_cannot_run"),
     "check_mojibake": (f"{TEXTS}::test_mojibake_exits_1",
                        f"{TEXTS}::test_outside_git_or_without_files_cannot_run"),
+    "check_author_name": (f"{TEXTS}::test_old_author_name_exits_1",
+                          f"{TEXTS}::test_outside_git_or_without_files_cannot_run"),
     "check_doc_links": (f"{TEXTS}::test_broken_links_exit_1",
                         f"{TEXTS}::test_outside_git_or_without_files_cannot_run"),
     "check_changelog_order": (f"{TEXTS}::test_changelog_out_of_order_exits_1",

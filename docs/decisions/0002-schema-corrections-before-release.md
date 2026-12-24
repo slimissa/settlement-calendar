@@ -2,7 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-12-23
-- **Decided by:** LASS
+- **Decided by:** Le P'tit
 
 ## Context
 

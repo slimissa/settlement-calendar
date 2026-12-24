@@ -14,6 +14,7 @@
     {"id": "update_facts", "argv": ["python3", "tools/update_facts.py", "--check"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
     {"id": "check_doc_facts", "argv": ["python3", "tools/check_doc_facts.py"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
     {"id": "check_mojibake", "argv": ["python3", "tools/check_mojibake.py"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
+    {"id": "check_author_name", "argv": ["python3", "tools/check_author_name.py"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
     {"id": "check_doc_links", "argv": ["python3", "tools/check_doc_links.py"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
     {"id": "check_changelog_order", "argv": ["python3", "tools/check_changelog_order.py"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
     {"id": "check_release_claims", "argv": ["python3", "tools/check_release_claims.py"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
