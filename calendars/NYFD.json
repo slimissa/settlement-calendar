@@ -1,0 +1,878 @@
+{
+  "calendar_id": "NYFD",
+  "name": "Federal Reserve Banks holiday schedule",
+  "fpml_business_center": "NYFD",
+  "kind": "banking_day",
+  "authority": {
+    "name": "Federal Reserve Bank of New York",
+    "mic": null,
+    "lei": null
+  },
+  "currencies": [
+    "USD"
+  ],
+  "country_code": "US",
+  "timezone": "America/New_York",
+  "generation_range": [
+    "2025-01-01",
+    "2060-12-31"
+  ],
+  "weekend": [
+    {
+      "effective_from": "2025-01-01",
+      "weekend_days": [
+        5,
+        6
+      ],
+      "source_title": "Fedwire Securities Service Schedule and FedPayments Manager - Securities Hours of Availability",
+      "source_url": "https://www.frbservices.org/resources/financial-services/fedwire-securities-resources/fedwire-securities-service-schedule-fedpayments-manager-securities-hours-availability/",
+      "checked_on": "2026-12-23"
+    }
+  ],
+  "rules": [
+    {
+      "rule": "fixed_with_sunday_observance",
+      "name": "New Year's Day",
+      "status": "closed",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23",
+      "month": 1,
+      "day": 1
+    },
+    {
+      "rule": "nth_weekday",
+      "name": "Martin Luther King Jr. Day",
+      "status": "closed",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23",
+      "month": 1,
+      "weekday": "monday",
+      "n": 3
+    },
+    {
+      "rule": "nth_weekday",
+      "name": "Washington's Birthday (Presidents Day)",
+      "status": "closed",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23",
+      "month": 2,
+      "weekday": "monday",
+      "n": 3
+    },
+    {
+      "rule": "last_weekday",
+      "name": "Memorial Day",
+      "status": "closed",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23",
+      "month": 5,
+      "weekday": "monday"
+    },
+    {
+      "rule": "fixed_with_sunday_observance",
+      "name": "Juneteenth National Independence Day",
+      "status": "closed",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23",
+      "month": 6,
+      "day": 19
+    },
+    {
+      "rule": "fixed_with_sunday_observance",
+      "name": "Independence Day",
+      "status": "closed",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23",
+      "month": 7,
+      "day": 4
+    },
+    {
+      "rule": "nth_weekday",
+      "name": "Labor Day",
+      "status": "closed",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23",
+      "month": 9,
+      "weekday": "monday",
+      "n": 1
+    },
+    {
+      "rule": "nth_weekday",
+      "name": "Columbus Day",
+      "status": "closed",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23",
+      "month": 10,
+      "weekday": "monday",
+      "n": 2
+    },
+    {
+      "rule": "fixed_with_sunday_observance",
+      "name": "Veterans Day",
+      "status": "closed",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23",
+      "month": 11,
+      "day": 11
+    },
+    {
+      "rule": "nth_weekday",
+      "name": "Thanksgiving Day",
+      "status": "closed",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23",
+      "month": 11,
+      "weekday": "thursday",
+      "n": 4
+    },
+    {
+      "rule": "fixed_with_sunday_observance",
+      "name": "Christmas Day",
+      "status": "closed",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23",
+      "month": 12,
+      "day": 25
+    }
+  ],
+  "closures": [
+    {
+      "date": "2025-01-01",
+      "name": "New Year's Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules (2025 to 2029), as archived on 2025-05-27",
+      "source_url": "https://web.archive.org/web/20250527141302/https://www.frbservices.org/about/holiday-schedules",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2025-01-20",
+      "name": "Martin Luther King Jr. Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules (2025 to 2029), as archived on 2025-05-27",
+      "source_url": "https://web.archive.org/web/20250527141302/https://www.frbservices.org/about/holiday-schedules",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2025-02-17",
+      "name": "Washington's Birthday (Presidents Day)",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules (2025 to 2029), as archived on 2025-05-27",
+      "source_url": "https://web.archive.org/web/20250527141302/https://www.frbservices.org/about/holiday-schedules",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2025-05-26",
+      "name": "Memorial Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules (2025 to 2029), as archived on 2025-05-27",
+      "source_url": "https://web.archive.org/web/20250527141302/https://www.frbservices.org/about/holiday-schedules",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2025-06-19",
+      "name": "Juneteenth National Independence Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules (2025 to 2029), as archived on 2025-05-27",
+      "source_url": "https://web.archive.org/web/20250527141302/https://www.frbservices.org/about/holiday-schedules",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2025-07-04",
+      "name": "Independence Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules (2025 to 2029), as archived on 2025-05-27",
+      "source_url": "https://web.archive.org/web/20250527141302/https://www.frbservices.org/about/holiday-schedules",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2025-09-01",
+      "name": "Labor Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules (2025 to 2029), as archived on 2025-05-27",
+      "source_url": "https://web.archive.org/web/20250527141302/https://www.frbservices.org/about/holiday-schedules",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2025-10-13",
+      "name": "Columbus Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules (2025 to 2029), as archived on 2025-05-27",
+      "source_url": "https://web.archive.org/web/20250527141302/https://www.frbservices.org/about/holiday-schedules",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2025-11-11",
+      "name": "Veterans Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules (2025 to 2029), as archived on 2025-05-27",
+      "source_url": "https://web.archive.org/web/20250527141302/https://www.frbservices.org/about/holiday-schedules",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2025-11-27",
+      "name": "Thanksgiving Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules (2025 to 2029), as archived on 2025-05-27",
+      "source_url": "https://web.archive.org/web/20250527141302/https://www.frbservices.org/about/holiday-schedules",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2025-12-25",
+      "name": "Christmas Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules (2025 to 2029), as archived on 2025-05-27",
+      "source_url": "https://web.archive.org/web/20250527141302/https://www.frbservices.org/about/holiday-schedules",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2026-01-01",
+      "name": "New Year's Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2026-01-19",
+      "name": "Martin Luther King Jr. Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2026-02-16",
+      "name": "Washington's Birthday (Presidents Day)",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2026-05-25",
+      "name": "Memorial Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2026-06-19",
+      "name": "Juneteenth National Independence Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2026-09-07",
+      "name": "Labor Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2026-10-12",
+      "name": "Columbus Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2026-11-11",
+      "name": "Veterans Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2026-11-26",
+      "name": "Thanksgiving Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2026-12-25",
+      "name": "Christmas Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2027-01-18",
+      "name": "Martin Luther King Jr. Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2027-02-15",
+      "name": "Washington's Birthday (Presidents Day)",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2027-05-31",
+      "name": "Memorial Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2027-07-05",
+      "name": "Independence Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2027-09-06",
+      "name": "Labor Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2027-10-11",
+      "name": "Columbus Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2027-11-11",
+      "name": "Veterans Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2027-11-25",
+      "name": "Thanksgiving Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2028-01-17",
+      "name": "Martin Luther King Jr. Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2028-02-21",
+      "name": "Washington's Birthday (Presidents Day)",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2028-05-29",
+      "name": "Memorial Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2028-06-19",
+      "name": "Juneteenth National Independence Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2028-07-04",
+      "name": "Independence Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2028-09-04",
+      "name": "Labor Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2028-10-09",
+      "name": "Columbus Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2028-11-23",
+      "name": "Thanksgiving Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2028-12-25",
+      "name": "Christmas Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2029-01-01",
+      "name": "New Year's Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2029-01-15",
+      "name": "Martin Luther King Jr. Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2029-02-19",
+      "name": "Washington's Birthday (Presidents Day)",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2029-05-28",
+      "name": "Memorial Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2029-06-19",
+      "name": "Juneteenth National Independence Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2029-07-04",
+      "name": "Independence Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2029-09-03",
+      "name": "Labor Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2029-10-08",
+      "name": "Columbus Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2029-11-12",
+      "name": "Veterans Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2029-11-22",
+      "name": "Thanksgiving Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2029-12-25",
+      "name": "Christmas Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2030-01-01",
+      "name": "New Year's Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2030-01-21",
+      "name": "Martin Luther King Jr. Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2030-02-18",
+      "name": "Washington's Birthday (Presidents Day)",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2030-05-27",
+      "name": "Memorial Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2030-06-19",
+      "name": "Juneteenth National Independence Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2030-07-04",
+      "name": "Independence Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2030-09-02",
+      "name": "Labor Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2030-10-14",
+      "name": "Columbus Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2030-11-11",
+      "name": "Veterans Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2030-11-28",
+      "name": "Thanksgiving Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2030-12-25",
+      "name": "Christmas Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedules",
+      "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+      "checked_on": "2026-12-23"
+    }
+  ],
+  "ad_hoc_closures": [],
+  "special_openings": [],
+  "early_closes": [],
+  "operating_hours": [],
+  "cutoffs": [],
+  "fetcher_status": "none",
+  "verification": {
+    "class": "single_source",
+    "basis": "curated",
+    "last_checked": "2026-12-24",
+    "reference_note": "No reference compared yet: the comparison with other calendars comes in session S3. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand.",
+    "coverage": {
+      "from": "2025-01-01",
+      "to": "2060-12-31",
+      "sources": [
+        {
+          "from": "2025-01-01",
+          "to": "2025-12-31",
+          "source": "Reserve Banks holiday schedule for 2025, archived",
+          "evidence": "published",
+          "documents": [
+            {
+              "source_title": "Holiday Schedules (2025 to 2029), as archived on 2025-05-27",
+              "source_url": "https://web.archive.org/web/20250527141302/https://www.frbservices.org/about/holiday-schedules",
+              "checked_on": "2026-12-24",
+              "covers_to": "2029-12-31"
+            }
+          ],
+          "unconfirmed": [],
+          "contradicted_by": [],
+          "recheck_date": null
+        },
+        {
+          "from": "2026-01-01",
+          "to": "2030-12-31",
+          "source": "Reserve Banks holiday schedule, 2026 to 2030",
+          "evidence": "published",
+          "documents": [
+            {
+              "source_title": "Holiday Schedules",
+              "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+              "checked_on": "2026-12-23",
+              "covers_to": "2030-12-31"
+            },
+            {
+              "source_title": "K.8 - Holidays Observed by the Federal Reserve System 2026-2030",
+              "source_url": "https://www.federalreserve.gov/aboutthefed/k8.htm",
+              "checked_on": "2026-12-23",
+              "covers_to": "2030-12-31"
+            },
+            {
+              "source_title": "Fedwire Securities Service Schedule and FedPayments Manager - Securities Hours of Availability",
+              "source_url": "https://www.frbservices.org/resources/financial-services/fedwire-securities-resources/fedwire-securities-service-schedule-fedpayments-manager-securities-hours-availability/",
+              "checked_on": "2026-12-23",
+              "covers_to": "2060-12-31"
+            }
+          ],
+          "unconfirmed": [],
+          "contradicted_by": [],
+          "recheck_date": "2027-12-15"
+        },
+        {
+          "from": "2031-01-01",
+          "to": "2060-12-31",
+          "source": "Reserve Banks holiday pattern and weekend rule",
+          "evidence": "rule_derived",
+          "documents": [
+            {
+              "source_title": "Holiday Schedules",
+              "source_url": "https://www.frbservices.org/about/holiday-schedules/",
+              "checked_on": "2026-12-23",
+              "covers_to": "2030-12-31"
+            },
+            {
+              "source_title": "K.8 - Holidays Observed by the Federal Reserve System 2026-2030",
+              "source_url": "https://www.federalreserve.gov/aboutthefed/k8.htm",
+              "checked_on": "2026-12-23",
+              "covers_to": "2030-12-31"
+            },
+            {
+              "source_title": "Fedwire Securities Service Schedule and FedPayments Manager - Securities Hours of Availability",
+              "source_url": "https://www.frbservices.org/resources/financial-services/fedwire-securities-resources/fedwire-securities-service-schedule-fedpayments-manager-securities-hours-availability/",
+              "checked_on": "2026-12-23",
+              "covers_to": "2060-12-31"
+            }
+          ],
+          "unconfirmed": [],
+          "contradicted_by": [],
+          "recheck_date": null
+        }
+      ]
+    },
+    "hours": []
+  },
+  "note": "A holiday on a Saturday has no entry, because the Reserve Banks do not observe it: they are open on the Friday before (ADR 0003, D18). A holiday on a Sunday is recorded on the Monday, when the Reserve Banks are closed. The Reserve Banks publish the dates of each year and the rule for weekends. They do not state the pattern, such as the third Monday of January: the rules here reproduce every date listed for 2025 to 2030. No document read gives the day a rule started, so effective_from is the first day of the range. The schedule is that of all the Federal Reserve Banks."
+}

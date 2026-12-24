@@ -17,6 +17,53 @@
       ]
     },
     {
+      "id": "authority-52805c3bc0e0",
+      "kind": "authority",
+      "url": "https://www.frbservices.org/about/holiday-schedules/",
+      "used_by": [
+        "calendars/NYFD.json",
+        "calendars/US-FEDWIRE-FUNDS.json",
+        "calendars/US-FEDWIRE-SECURITIES.json"
+      ]
+    },
+    {
+      "id": "authority-5941af421348",
+      "kind": "authority",
+      "url": "https://www.federalreserve.gov/aboutthefed/k8.htm",
+      "used_by": [
+        "calendars/NYFD.json",
+        "calendars/US-FEDWIRE-FUNDS.json",
+        "calendars/US-FEDWIRE-SECURITIES.json"
+      ]
+    },
+    {
+      "id": "authority-a74ddfca0c1f",
+      "kind": "authority",
+      "url": "https://www.frbservices.org/resources/financial-services/fedwire-securities-resources/fedwire-securities-service-schedule-fedpayments-manager-securities-hours-availability/",
+      "used_by": [
+        "calendars/NYFD.json",
+        "calendars/US-FEDWIRE-SECURITIES.json"
+      ]
+    },
+    {
+      "id": "authority-e28b8150f1bc",
+      "kind": "authority",
+      "url": "https://www.frbservices.org/resources/financial-services/wires/fedwire-funds-service-national-settlement-service-operating-hours/",
+      "used_by": [
+        "calendars/US-FEDWIRE-FUNDS.json"
+      ]
+    },
+    {
+      "id": "authority-e7da57239e2f",
+      "kind": "authority",
+      "url": "https://web.archive.org/web/20250527141302/https://www.frbservices.org/about/holiday-schedules",
+      "used_by": [
+        "calendars/NYFD.json",
+        "calendars/US-FEDWIRE-FUNDS.json",
+        "calendars/US-FEDWIRE-SECURITIES.json"
+      ]
+    },
+    {
       "id": "fpml",
       "kind": "coding_scheme",
       "url": "https://www.fpml.org/spec/coding-scheme/codelist.zip",

@@ -8,6 +8,10 @@ The first data.
 
 - `EUTA`: TARGET closing days, 2025 to 2060. The European Central Bank lists 2026 to 2028; the other years follow
   its decision of 14 December 2000.
+- `NYFD` and `US-FEDWIRE-SECURITIES`, 2025 to 2060. The Reserve Banks list the years to 2030; the later ones follow
+  the same pattern.
+- `US-FEDWIRE-FUNDS`, 2025 to 2027 only. The service is due to open on Sundays and weekday holidays in 2028 or
+  2029, on a date not yet published.
 
 ### The build
 

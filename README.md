@@ -3,7 +3,7 @@
 A registry of the days on which money and securities can move: the dated operating calendars of payment
 systems, securities settlement systems and market associations.
 
-> **Current state, as of v0.1.0: the first data is here, and not released yet.** The registry holds 1 calendar.
+> **Current state, as of v0.1.0: the first data is here, and not released yet.** The registry holds 4 calendars.
 > The wrappers and the exports do not exist yet.
 
 ## Why a trading day is not a settlement day
@@ -24,8 +24,12 @@ Settlement days belong here.
 | `calendar_id` | What it records | From | To |
 | --- | --- | --- | --- |
 | [`EUTA`](calendars/EUTA.json) | TARGET closing days (European Central Bank) | 2025-01-01 | 2060-12-31 |
+| [`NYFD`](calendars/NYFD.json) | The Federal Reserve Banks' holidays | 2025-01-01 | 2060-12-31 |
+| [`US-FEDWIRE-FUNDS`](calendars/US-FEDWIRE-FUNDS.json) | Fedwire Funds operating days | 2025-01-01 | 2027-12-31 |
+| [`US-FEDWIRE-SECURITIES`](calendars/US-FEDWIRE-SECURITIES.json) | Fedwire Securities operating days | 2025-01-01 | 2060-12-31 |
 
-A question about a day outside its range must raise an error, never answer "open" or "closed".
+Fedwire Funds stops early on purpose: its operating days are due to change, on a date that is not published yet.
+A question about a day outside a calendar's range must raise an error, never answer "open" or "closed".
 
 ## How to read a record
 
