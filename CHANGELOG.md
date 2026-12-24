@@ -4,6 +4,11 @@
 
 The first data.
 
+### The calendars
+
+- `EUTA`: TARGET closing days, 2025 to 2060. The European Central Bank lists 2026 to 2028; the other years follow
+  its decision of 14 December 2000.
+
 ### The build
 
 - Standing rules generate dates: `tools/recurrence.py`, with the seven rule types of the schema. In years the

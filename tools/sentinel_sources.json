@@ -1,6 +1,22 @@
 {
   "sources": [
     {
+      "id": "authority-1e76cf67481e",
+      "kind": "authority",
+      "url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+      "used_by": [
+        "calendars/EUTA.json"
+      ]
+    },
+    {
+      "id": "authority-259295e9e29d",
+      "kind": "authority",
+      "url": "https://www.ecb.europa.eu/ecb/contacts/working-hours/html/index.en.html",
+      "used_by": [
+        "calendars/EUTA.json"
+      ]
+    },
+    {
       "id": "fpml",
       "kind": "coding_scheme",
       "url": "https://www.fpml.org/spec/coding-scheme/codelist.zip",

@@ -1,11 +1,2355 @@
 {
-  "calendars": [],
+  "calendars": [
+    {
+      "ad_hoc_closures": [],
+      "authority": {
+        "lei": null,
+        "mic": null,
+        "name": "European Central Bank"
+      },
+      "calendar_id": "EUTA",
+      "closures": [
+        {
+          "checked_on": "2026-12-23",
+          "date": "2025-01-01",
+          "evidence": "rule_derived",
+          "name": "New Year's Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2025-04-18",
+          "evidence": "rule_derived",
+          "name": "Good Friday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2025-04-21",
+          "evidence": "rule_derived",
+          "name": "Easter Monday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2025-05-01",
+          "evidence": "rule_derived",
+          "name": "Labour Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2025-12-25",
+          "evidence": "rule_derived",
+          "name": "Christmas Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2025-12-26",
+          "evidence": "rule_derived",
+          "name": "26 December",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2026-01-01",
+          "evidence": "published",
+          "name": "New Year's Day",
+          "predicted": false,
+          "source_title": "ECB public holidays",
+          "source_url": "https://www.ecb.europa.eu/ecb/contacts/working-hours/html/index.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2026-04-03",
+          "evidence": "published",
+          "name": "Good Friday",
+          "predicted": false,
+          "source_title": "ECB public holidays",
+          "source_url": "https://www.ecb.europa.eu/ecb/contacts/working-hours/html/index.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2026-04-06",
+          "evidence": "published",
+          "name": "Easter Monday",
+          "predicted": false,
+          "source_title": "ECB public holidays",
+          "source_url": "https://www.ecb.europa.eu/ecb/contacts/working-hours/html/index.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2026-05-01",
+          "evidence": "published",
+          "name": "Labour Day",
+          "predicted": false,
+          "source_title": "ECB public holidays",
+          "source_url": "https://www.ecb.europa.eu/ecb/contacts/working-hours/html/index.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2026-12-25",
+          "evidence": "published",
+          "name": "Christmas Day",
+          "predicted": false,
+          "source_title": "ECB public holidays",
+          "source_url": "https://www.ecb.europa.eu/ecb/contacts/working-hours/html/index.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2026-12-26",
+          "evidence": "published",
+          "name": "Christmas Holiday",
+          "predicted": false,
+          "source_title": "ECB public holidays",
+          "source_url": "https://www.ecb.europa.eu/ecb/contacts/working-hours/html/index.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2027-01-01",
+          "evidence": "published",
+          "name": "New Year's Day",
+          "predicted": false,
+          "source_title": "ECB public holidays",
+          "source_url": "https://www.ecb.europa.eu/ecb/contacts/working-hours/html/index.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2027-03-26",
+          "evidence": "published",
+          "name": "Good Friday",
+          "predicted": false,
+          "source_title": "ECB public holidays",
+          "source_url": "https://www.ecb.europa.eu/ecb/contacts/working-hours/html/index.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2027-03-29",
+          "evidence": "published",
+          "name": "Easter Monday",
+          "predicted": false,
+          "source_title": "ECB public holidays",
+          "source_url": "https://www.ecb.europa.eu/ecb/contacts/working-hours/html/index.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2027-05-01",
+          "evidence": "published",
+          "name": "Labour Day",
+          "predicted": false,
+          "source_title": "ECB public holidays",
+          "source_url": "https://www.ecb.europa.eu/ecb/contacts/working-hours/html/index.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2027-12-25",
+          "evidence": "published",
+          "name": "Christmas Day",
+          "predicted": false,
+          "source_title": "ECB public holidays",
+          "source_url": "https://www.ecb.europa.eu/ecb/contacts/working-hours/html/index.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2027-12-26",
+          "evidence": "published",
+          "name": "Christmas Holiday",
+          "predicted": false,
+          "source_title": "ECB public holidays",
+          "source_url": "https://www.ecb.europa.eu/ecb/contacts/working-hours/html/index.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2028-01-01",
+          "evidence": "published",
+          "name": "New Year's Day",
+          "predicted": false,
+          "source_title": "ECB public holidays",
+          "source_url": "https://www.ecb.europa.eu/ecb/contacts/working-hours/html/index.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2028-04-14",
+          "evidence": "published",
+          "name": "Good Friday",
+          "predicted": false,
+          "source_title": "ECB public holidays",
+          "source_url": "https://www.ecb.europa.eu/ecb/contacts/working-hours/html/index.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2028-04-17",
+          "evidence": "published",
+          "name": "Easter Monday",
+          "predicted": false,
+          "source_title": "ECB public holidays",
+          "source_url": "https://www.ecb.europa.eu/ecb/contacts/working-hours/html/index.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2028-05-01",
+          "evidence": "published",
+          "name": "Labour Day",
+          "predicted": false,
+          "source_title": "ECB public holidays",
+          "source_url": "https://www.ecb.europa.eu/ecb/contacts/working-hours/html/index.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2028-12-25",
+          "evidence": "published",
+          "name": "Christmas Day",
+          "predicted": false,
+          "source_title": "ECB public holidays",
+          "source_url": "https://www.ecb.europa.eu/ecb/contacts/working-hours/html/index.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2028-12-26",
+          "evidence": "published",
+          "name": "Christmas Holiday",
+          "predicted": false,
+          "source_title": "ECB public holidays",
+          "source_url": "https://www.ecb.europa.eu/ecb/contacts/working-hours/html/index.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2029-01-01",
+          "evidence": "rule_derived",
+          "name": "New Year's Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2029-03-30",
+          "evidence": "rule_derived",
+          "name": "Good Friday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2029-04-02",
+          "evidence": "rule_derived",
+          "name": "Easter Monday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2029-05-01",
+          "evidence": "rule_derived",
+          "name": "Labour Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2029-12-25",
+          "evidence": "rule_derived",
+          "name": "Christmas Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2029-12-26",
+          "evidence": "rule_derived",
+          "name": "26 December",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2030-01-01",
+          "evidence": "rule_derived",
+          "name": "New Year's Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2030-04-19",
+          "evidence": "rule_derived",
+          "name": "Good Friday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2030-04-22",
+          "evidence": "rule_derived",
+          "name": "Easter Monday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2030-05-01",
+          "evidence": "rule_derived",
+          "name": "Labour Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2030-12-25",
+          "evidence": "rule_derived",
+          "name": "Christmas Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2030-12-26",
+          "evidence": "rule_derived",
+          "name": "26 December",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2031-01-01",
+          "evidence": "rule_derived",
+          "name": "New Year's Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2031-04-11",
+          "evidence": "rule_derived",
+          "name": "Good Friday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2031-04-14",
+          "evidence": "rule_derived",
+          "name": "Easter Monday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2031-05-01",
+          "evidence": "rule_derived",
+          "name": "Labour Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2031-12-25",
+          "evidence": "rule_derived",
+          "name": "Christmas Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2031-12-26",
+          "evidence": "rule_derived",
+          "name": "26 December",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2032-01-01",
+          "evidence": "rule_derived",
+          "name": "New Year's Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2032-03-26",
+          "evidence": "rule_derived",
+          "name": "Good Friday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2032-03-29",
+          "evidence": "rule_derived",
+          "name": "Easter Monday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2032-05-01",
+          "evidence": "rule_derived",
+          "name": "Labour Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2032-12-25",
+          "evidence": "rule_derived",
+          "name": "Christmas Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2032-12-26",
+          "evidence": "rule_derived",
+          "name": "26 December",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2033-01-01",
+          "evidence": "rule_derived",
+          "name": "New Year's Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2033-04-15",
+          "evidence": "rule_derived",
+          "name": "Good Friday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2033-04-18",
+          "evidence": "rule_derived",
+          "name": "Easter Monday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2033-05-01",
+          "evidence": "rule_derived",
+          "name": "Labour Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2033-12-25",
+          "evidence": "rule_derived",
+          "name": "Christmas Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2033-12-26",
+          "evidence": "rule_derived",
+          "name": "26 December",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2034-01-01",
+          "evidence": "rule_derived",
+          "name": "New Year's Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2034-04-07",
+          "evidence": "rule_derived",
+          "name": "Good Friday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2034-04-10",
+          "evidence": "rule_derived",
+          "name": "Easter Monday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2034-05-01",
+          "evidence": "rule_derived",
+          "name": "Labour Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2034-12-25",
+          "evidence": "rule_derived",
+          "name": "Christmas Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2034-12-26",
+          "evidence": "rule_derived",
+          "name": "26 December",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2035-01-01",
+          "evidence": "rule_derived",
+          "name": "New Year's Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2035-03-23",
+          "evidence": "rule_derived",
+          "name": "Good Friday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2035-03-26",
+          "evidence": "rule_derived",
+          "name": "Easter Monday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2035-05-01",
+          "evidence": "rule_derived",
+          "name": "Labour Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2035-12-25",
+          "evidence": "rule_derived",
+          "name": "Christmas Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2035-12-26",
+          "evidence": "rule_derived",
+          "name": "26 December",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2036-01-01",
+          "evidence": "rule_derived",
+          "name": "New Year's Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2036-04-11",
+          "evidence": "rule_derived",
+          "name": "Good Friday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2036-04-14",
+          "evidence": "rule_derived",
+          "name": "Easter Monday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2036-05-01",
+          "evidence": "rule_derived",
+          "name": "Labour Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2036-12-25",
+          "evidence": "rule_derived",
+          "name": "Christmas Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2036-12-26",
+          "evidence": "rule_derived",
+          "name": "26 December",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2037-01-01",
+          "evidence": "rule_derived",
+          "name": "New Year's Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2037-04-03",
+          "evidence": "rule_derived",
+          "name": "Good Friday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2037-04-06",
+          "evidence": "rule_derived",
+          "name": "Easter Monday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2037-05-01",
+          "evidence": "rule_derived",
+          "name": "Labour Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2037-12-25",
+          "evidence": "rule_derived",
+          "name": "Christmas Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2037-12-26",
+          "evidence": "rule_derived",
+          "name": "26 December",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2038-01-01",
+          "evidence": "rule_derived",
+          "name": "New Year's Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2038-04-23",
+          "evidence": "rule_derived",
+          "name": "Good Friday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2038-04-26",
+          "evidence": "rule_derived",
+          "name": "Easter Monday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2038-05-01",
+          "evidence": "rule_derived",
+          "name": "Labour Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2038-12-25",
+          "evidence": "rule_derived",
+          "name": "Christmas Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2038-12-26",
+          "evidence": "rule_derived",
+          "name": "26 December",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2039-01-01",
+          "evidence": "rule_derived",
+          "name": "New Year's Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2039-04-08",
+          "evidence": "rule_derived",
+          "name": "Good Friday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2039-04-11",
+          "evidence": "rule_derived",
+          "name": "Easter Monday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2039-05-01",
+          "evidence": "rule_derived",
+          "name": "Labour Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2039-12-25",
+          "evidence": "rule_derived",
+          "name": "Christmas Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2039-12-26",
+          "evidence": "rule_derived",
+          "name": "26 December",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2040-01-01",
+          "evidence": "rule_derived",
+          "name": "New Year's Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2040-03-30",
+          "evidence": "rule_derived",
+          "name": "Good Friday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2040-04-02",
+          "evidence": "rule_derived",
+          "name": "Easter Monday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2040-05-01",
+          "evidence": "rule_derived",
+          "name": "Labour Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2040-12-25",
+          "evidence": "rule_derived",
+          "name": "Christmas Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2040-12-26",
+          "evidence": "rule_derived",
+          "name": "26 December",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2041-01-01",
+          "evidence": "rule_derived",
+          "name": "New Year's Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2041-04-19",
+          "evidence": "rule_derived",
+          "name": "Good Friday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2041-04-22",
+          "evidence": "rule_derived",
+          "name": "Easter Monday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2041-05-01",
+          "evidence": "rule_derived",
+          "name": "Labour Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2041-12-25",
+          "evidence": "rule_derived",
+          "name": "Christmas Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2041-12-26",
+          "evidence": "rule_derived",
+          "name": "26 December",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2042-01-01",
+          "evidence": "rule_derived",
+          "name": "New Year's Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2042-04-04",
+          "evidence": "rule_derived",
+          "name": "Good Friday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2042-04-07",
+          "evidence": "rule_derived",
+          "name": "Easter Monday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2042-05-01",
+          "evidence": "rule_derived",
+          "name": "Labour Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2042-12-25",
+          "evidence": "rule_derived",
+          "name": "Christmas Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2042-12-26",
+          "evidence": "rule_derived",
+          "name": "26 December",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2043-01-01",
+          "evidence": "rule_derived",
+          "name": "New Year's Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2043-03-27",
+          "evidence": "rule_derived",
+          "name": "Good Friday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2043-03-30",
+          "evidence": "rule_derived",
+          "name": "Easter Monday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2043-05-01",
+          "evidence": "rule_derived",
+          "name": "Labour Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2043-12-25",
+          "evidence": "rule_derived",
+          "name": "Christmas Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2043-12-26",
+          "evidence": "rule_derived",
+          "name": "26 December",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2044-01-01",
+          "evidence": "rule_derived",
+          "name": "New Year's Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2044-04-15",
+          "evidence": "rule_derived",
+          "name": "Good Friday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2044-04-18",
+          "evidence": "rule_derived",
+          "name": "Easter Monday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2044-05-01",
+          "evidence": "rule_derived",
+          "name": "Labour Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2044-12-25",
+          "evidence": "rule_derived",
+          "name": "Christmas Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2044-12-26",
+          "evidence": "rule_derived",
+          "name": "26 December",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2045-01-01",
+          "evidence": "rule_derived",
+          "name": "New Year's Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2045-04-07",
+          "evidence": "rule_derived",
+          "name": "Good Friday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2045-04-10",
+          "evidence": "rule_derived",
+          "name": "Easter Monday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2045-05-01",
+          "evidence": "rule_derived",
+          "name": "Labour Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2045-12-25",
+          "evidence": "rule_derived",
+          "name": "Christmas Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2045-12-26",
+          "evidence": "rule_derived",
+          "name": "26 December",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2046-01-01",
+          "evidence": "rule_derived",
+          "name": "New Year's Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2046-03-23",
+          "evidence": "rule_derived",
+          "name": "Good Friday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2046-03-26",
+          "evidence": "rule_derived",
+          "name": "Easter Monday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2046-05-01",
+          "evidence": "rule_derived",
+          "name": "Labour Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2046-12-25",
+          "evidence": "rule_derived",
+          "name": "Christmas Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2046-12-26",
+          "evidence": "rule_derived",
+          "name": "26 December",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2047-01-01",
+          "evidence": "rule_derived",
+          "name": "New Year's Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2047-04-12",
+          "evidence": "rule_derived",
+          "name": "Good Friday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2047-04-15",
+          "evidence": "rule_derived",
+          "name": "Easter Monday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2047-05-01",
+          "evidence": "rule_derived",
+          "name": "Labour Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2047-12-25",
+          "evidence": "rule_derived",
+          "name": "Christmas Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2047-12-26",
+          "evidence": "rule_derived",
+          "name": "26 December",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2048-01-01",
+          "evidence": "rule_derived",
+          "name": "New Year's Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2048-04-03",
+          "evidence": "rule_derived",
+          "name": "Good Friday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2048-04-06",
+          "evidence": "rule_derived",
+          "name": "Easter Monday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2048-05-01",
+          "evidence": "rule_derived",
+          "name": "Labour Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2048-12-25",
+          "evidence": "rule_derived",
+          "name": "Christmas Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2048-12-26",
+          "evidence": "rule_derived",
+          "name": "26 December",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2049-01-01",
+          "evidence": "rule_derived",
+          "name": "New Year's Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2049-04-16",
+          "evidence": "rule_derived",
+          "name": "Good Friday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2049-04-19",
+          "evidence": "rule_derived",
+          "name": "Easter Monday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2049-05-01",
+          "evidence": "rule_derived",
+          "name": "Labour Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2049-12-25",
+          "evidence": "rule_derived",
+          "name": "Christmas Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2049-12-26",
+          "evidence": "rule_derived",
+          "name": "26 December",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2050-01-01",
+          "evidence": "rule_derived",
+          "name": "New Year's Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2050-04-08",
+          "evidence": "rule_derived",
+          "name": "Good Friday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2050-04-11",
+          "evidence": "rule_derived",
+          "name": "Easter Monday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2050-05-01",
+          "evidence": "rule_derived",
+          "name": "Labour Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2050-12-25",
+          "evidence": "rule_derived",
+          "name": "Christmas Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2050-12-26",
+          "evidence": "rule_derived",
+          "name": "26 December",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2051-01-01",
+          "evidence": "rule_derived",
+          "name": "New Year's Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2051-03-31",
+          "evidence": "rule_derived",
+          "name": "Good Friday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2051-04-03",
+          "evidence": "rule_derived",
+          "name": "Easter Monday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2051-05-01",
+          "evidence": "rule_derived",
+          "name": "Labour Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2051-12-25",
+          "evidence": "rule_derived",
+          "name": "Christmas Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2051-12-26",
+          "evidence": "rule_derived",
+          "name": "26 December",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2052-01-01",
+          "evidence": "rule_derived",
+          "name": "New Year's Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2052-04-19",
+          "evidence": "rule_derived",
+          "name": "Good Friday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2052-04-22",
+          "evidence": "rule_derived",
+          "name": "Easter Monday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2052-05-01",
+          "evidence": "rule_derived",
+          "name": "Labour Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2052-12-25",
+          "evidence": "rule_derived",
+          "name": "Christmas Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2052-12-26",
+          "evidence": "rule_derived",
+          "name": "26 December",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2053-01-01",
+          "evidence": "rule_derived",
+          "name": "New Year's Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2053-04-04",
+          "evidence": "rule_derived",
+          "name": "Good Friday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2053-04-07",
+          "evidence": "rule_derived",
+          "name": "Easter Monday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2053-05-01",
+          "evidence": "rule_derived",
+          "name": "Labour Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2053-12-25",
+          "evidence": "rule_derived",
+          "name": "Christmas Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2053-12-26",
+          "evidence": "rule_derived",
+          "name": "26 December",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2054-01-01",
+          "evidence": "rule_derived",
+          "name": "New Year's Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2054-03-27",
+          "evidence": "rule_derived",
+          "name": "Good Friday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2054-03-30",
+          "evidence": "rule_derived",
+          "name": "Easter Monday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2054-05-01",
+          "evidence": "rule_derived",
+          "name": "Labour Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2054-12-25",
+          "evidence": "rule_derived",
+          "name": "Christmas Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2054-12-26",
+          "evidence": "rule_derived",
+          "name": "26 December",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2055-01-01",
+          "evidence": "rule_derived",
+          "name": "New Year's Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2055-04-16",
+          "evidence": "rule_derived",
+          "name": "Good Friday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2055-04-19",
+          "evidence": "rule_derived",
+          "name": "Easter Monday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2055-05-01",
+          "evidence": "rule_derived",
+          "name": "Labour Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2055-12-25",
+          "evidence": "rule_derived",
+          "name": "Christmas Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2055-12-26",
+          "evidence": "rule_derived",
+          "name": "26 December",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2056-01-01",
+          "evidence": "rule_derived",
+          "name": "New Year's Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2056-03-31",
+          "evidence": "rule_derived",
+          "name": "Good Friday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2056-04-03",
+          "evidence": "rule_derived",
+          "name": "Easter Monday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2056-05-01",
+          "evidence": "rule_derived",
+          "name": "Labour Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2056-12-25",
+          "evidence": "rule_derived",
+          "name": "Christmas Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2056-12-26",
+          "evidence": "rule_derived",
+          "name": "26 December",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2057-01-01",
+          "evidence": "rule_derived",
+          "name": "New Year's Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2057-04-20",
+          "evidence": "rule_derived",
+          "name": "Good Friday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2057-04-23",
+          "evidence": "rule_derived",
+          "name": "Easter Monday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2057-05-01",
+          "evidence": "rule_derived",
+          "name": "Labour Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2057-12-25",
+          "evidence": "rule_derived",
+          "name": "Christmas Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2057-12-26",
+          "evidence": "rule_derived",
+          "name": "26 December",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2058-01-01",
+          "evidence": "rule_derived",
+          "name": "New Year's Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2058-04-12",
+          "evidence": "rule_derived",
+          "name": "Good Friday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2058-04-15",
+          "evidence": "rule_derived",
+          "name": "Easter Monday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2058-05-01",
+          "evidence": "rule_derived",
+          "name": "Labour Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2058-12-25",
+          "evidence": "rule_derived",
+          "name": "Christmas Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2058-12-26",
+          "evidence": "rule_derived",
+          "name": "26 December",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2059-01-01",
+          "evidence": "rule_derived",
+          "name": "New Year's Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2059-03-28",
+          "evidence": "rule_derived",
+          "name": "Good Friday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2059-03-31",
+          "evidence": "rule_derived",
+          "name": "Easter Monday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2059-05-01",
+          "evidence": "rule_derived",
+          "name": "Labour Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2059-12-25",
+          "evidence": "rule_derived",
+          "name": "Christmas Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2059-12-26",
+          "evidence": "rule_derived",
+          "name": "26 December",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2060-01-01",
+          "evidence": "rule_derived",
+          "name": "New Year's Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2060-04-16",
+          "evidence": "rule_derived",
+          "name": "Good Friday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2060-04-19",
+          "evidence": "rule_derived",
+          "name": "Easter Monday",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2060-05-01",
+          "evidence": "rule_derived",
+          "name": "Labour Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2060-12-25",
+          "evidence": "rule_derived",
+          "name": "Christmas Day",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "date": "2060-12-26",
+          "evidence": "rule_derived",
+          "name": "26 December",
+          "predicted": true,
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        }
+      ],
+      "country_code": null,
+      "currencies": [
+        "EUR"
+      ],
+      "cutoffs": [],
+      "early_closes": [],
+      "fetcher_status": "none",
+      "fpml_business_center": "EUTA",
+      "generation_range": [
+        "2025-01-01",
+        "2060-12-31"
+      ],
+      "kind": "payment_system",
+      "name": "TARGET closing days",
+      "note": "TARGET runs on Central European Time; Europe/Berlin is the IANA zone used for it. Closing days that fall on a Saturday or a Sunday are recorded, because the ECB says that TARGET is closed on those dates (ADR 0003, D18). The ECB list also holds days off of its own staff that are not TARGET closing days; they are not here. The decision of 14 December 2000 applies until further notice, so the years after the list are derived from it, and a later decision would change them.",
+      "operating_hours": [],
+      "rules": [
+        {
+          "checked_on": "2026-12-23",
+          "day": 1,
+          "effective_from": "2002-01-01",
+          "effective_to": null,
+          "month": 1,
+          "name": "New Year's Day",
+          "rule": "fixed_date",
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "effective_from": "2002-01-01",
+          "effective_to": null,
+          "name": "Good Friday",
+          "offset_days": -2,
+          "rule": "easter_offset",
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "effective_from": "2002-01-01",
+          "effective_to": null,
+          "name": "Easter Monday",
+          "offset_days": 1,
+          "rule": "easter_offset",
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "day": 1,
+          "effective_from": "2002-01-01",
+          "effective_to": null,
+          "month": 5,
+          "name": "Labour Day",
+          "rule": "fixed_date",
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "day": 25,
+          "effective_from": "2002-01-01",
+          "effective_to": null,
+          "month": 12,
+          "name": "Christmas Day",
+          "rule": "fixed_date",
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        },
+        {
+          "checked_on": "2026-12-23",
+          "day": 26,
+          "effective_from": "2002-01-01",
+          "effective_to": null,
+          "month": 12,
+          "name": "26 December",
+          "rule": "fixed_date",
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "status": "closed"
+        }
+      ],
+      "special_openings": [],
+      "timezone": "Europe/Berlin",
+      "verification": {
+        "basis": "curated",
+        "class": "single_source",
+        "coverage": {
+          "from": "2025-01-01",
+          "sources": [
+            {
+              "contradicted_by": [],
+              "documents": [
+                {
+                  "checked_on": "2026-12-23",
+                  "covers_to": "2060-12-31",
+                  "source_title": "Long-term calendar for TARGET closing days",
+                  "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html"
+                }
+              ],
+              "evidence": "rule_derived",
+              "from": "2025-01-01",
+              "recheck_date": null,
+              "source": "ECB decision of 14 December 2000",
+              "to": "2025-12-31",
+              "unconfirmed": []
+            },
+            {
+              "contradicted_by": [],
+              "documents": [
+                {
+                  "checked_on": "2026-12-23",
+                  "covers_to": "2028-12-31",
+                  "source_title": "ECB public holidays",
+                  "source_url": "https://www.ecb.europa.eu/ecb/contacts/working-hours/html/index.en.html"
+                },
+                {
+                  "checked_on": "2026-12-23",
+                  "covers_to": "2060-12-31",
+                  "source_title": "Long-term calendar for TARGET closing days",
+                  "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html"
+                }
+              ],
+              "evidence": "published",
+              "from": "2026-01-01",
+              "recheck_date": "2027-12-15",
+              "source": "ECB list of public holidays, days marked as TARGET closing days",
+              "to": "2028-12-31",
+              "unconfirmed": []
+            },
+            {
+              "contradicted_by": [],
+              "documents": [
+                {
+                  "checked_on": "2026-12-23",
+                  "covers_to": "2060-12-31",
+                  "source_title": "Long-term calendar for TARGET closing days",
+                  "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html"
+                }
+              ],
+              "evidence": "rule_derived",
+              "from": "2029-01-01",
+              "recheck_date": null,
+              "source": "ECB decision of 14 December 2000",
+              "to": "2060-12-31",
+              "unconfirmed": []
+            }
+          ],
+          "to": "2060-12-31"
+        },
+        "hours": [],
+        "last_checked": "2026-12-24",
+        "reference_note": "No reference compared yet: the comparison with other calendars comes in session S3. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
+      },
+      "weekend": [
+        {
+          "checked_on": "2026-12-23",
+          "effective_from": "2002-01-01",
+          "source_title": "Long-term calendar for TARGET closing days",
+          "source_url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+          "weekend_days": [
+            5,
+            6
+          ]
+        }
+      ]
+    }
+  ],
   "meta": {
     "description": "Dated operating calendars of payment systems, securities settlement systems and market associations: when money and securities can move.",
     "license": "Apache-2.0",
     "project": "https://github.com/slimissa/settlement-calendar",
     "schema_version": "1.0.0",
-    "updated": "2026-12-23",
+    "updated": "2026-12-24",
     "version": "0.1.0"
   }
 }

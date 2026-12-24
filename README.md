@@ -3,8 +3,8 @@
 A registry of the days on which money and securities can move: the dated operating calendars of payment
 systems, securities settlement systems and market associations.
 
-> **Current state, as of v0.1.0: scaffold, no calendar yet.** The registry holds 0 calendars. The schema, the
-> checks and the release process exist. The data, the wrappers and the exports do not.
+> **Current state, as of v0.1.0: the first data is here, and not released yet.** The registry holds 1 calendar.
+> The wrappers and the exports do not exist yet.
 
 ## Why a trading day is not a settlement day
 
@@ -19,10 +19,18 @@ A payment date or a value date rolled on a trading calendar can therefore land o
 settles. Trading days are recorded in [exchange-calendar](https://github.com/slimissa/exchange-calendar).
 Settlement days belong here.
 
+## The calendars
+
+| `calendar_id` | What it records | From | To |
+| --- | --- | --- | --- |
+| [`EUTA`](calendars/EUTA.json) | TARGET closing days (European Central Bank) | 2025-01-01 | 2060-12-31 |
+
+A question about a day outside its range must raise an error, never answer "open" or "closed".
+
 ## How to read a record
 
-Each calendar will be one file, `calendars/<calendar_id>.json`. `settlement_calendar.json` is all of them,
-built into one file. [schema.json](schema.json) describes every field.
+Each calendar is one file, `calendars/<calendar_id>.json`. `settlement_calendar.json` is all of them, built into
+one file, with the dates that the standing rules give added. [schema.json](schema.json) describes every field.
 
 Every date says where it comes from (`source_title`, `source_url`, `checked_on`), and three fields say what
 it is worth:
@@ -62,7 +70,7 @@ examples show the form of the ids; these calendars are not in the registry yet.
 | Path | Content |
 | --- | --- |
 | [schema.json](schema.json) | Schema 1.0.0 |
-| `calendars/` | One file per calendar; empty today |
+| `calendars/` | One file per calendar |
 | `settlement_calendar.json` | The built registry |
 | `registry_release.json` | The files of the release, with their SHA-256 |
 | `tools/` | The build, the checks and the vendored code lists |
