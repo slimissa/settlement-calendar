@@ -1,21 +1,21 @@
 {
-  "calendars": 4,
+  "calendars": 6,
   "entries": {
-    "ad_hoc_closures": 0,
-    "closures": 984,
+    "ad_hoc_closures": 1,
+    "closures": 1076,
     "cutoffs": 0,
-    "early_closes": 0,
+    "early_closes": 22,
     "operating_hours": 0,
     "rules": 39,
     "special_openings": 0,
-    "weekend": 4
+    "weekend": 6
   },
   "evidence": {
     "predicted": 0,
-    "published": 170,
+    "published": 278,
     "rule_derived": 814,
-    "tentative": 0,
-    "unconfirmed": 0
+    "tentative": 1,
+    "unconfirmed": 6
   },
   "fpml_codes": 212,
   "registry_snapshots": 3,

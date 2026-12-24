@@ -1,23 +1,23 @@
 {
   "commit": null,
   "counts": {
-    "calendars": 4,
+    "calendars": 6,
     "entries": {
-      "ad_hoc_closures": 0,
-      "closures": 984,
+      "ad_hoc_closures": 1,
+      "closures": 1076,
       "cutoffs": 0,
-      "early_closes": 0,
+      "early_closes": 22,
       "operating_hours": 0,
       "rules": 39,
       "special_openings": 0,
-      "weekend": 4
+      "weekend": 6
     },
     "evidence": {
       "predicted": 0,
-      "published": 170,
+      "published": 278,
       "rule_derived": 814,
-      "tentative": 0,
-      "unconfirmed": 0
+      "tentative": 1,
+      "unconfirmed": 6
     },
     "fpml_codes": 212,
     "registry_snapshots": 3,
@@ -32,10 +32,10 @@
       "sha256": "91eb5b20157a7e6b2f2c8a9f55103b240b63f1828a6397cb66f71cc2e2887350"
     },
     {
-      "bytes": 396307,
+      "bytes": 451614,
       "layer": 1,
       "path": "settlement_calendar.json",
-      "sha256": "e2b4cc349427f88dcddc1ef77fc92d781b56f0df60ad1545ef533979baf953bb"
+      "sha256": "5117a516c7ad9afc4474a30712bda5487e0680b24586321e7e0ea95edbb87c7a"
     }
   ],
   "registry": "settlement-calendar",

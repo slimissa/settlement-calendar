@@ -12,6 +12,10 @@ The first data.
   the same pattern.
 - `US-FEDWIRE-FUNDS`, 2025 to 2027 only. The service is due to open on Sundays and weekday holidays in 2028 or
   2029, on a date not yet published.
+- `USGS`, 2025 to 2028: SIFMA's recommendations for trading, with their early closes.
+- `US-SIFMA-SETTLEMENT`, 2025 to 2028: the days on which U.S. dollar bonds settle. On 6 days SIFMA advises a full
+  trading close, the Reserve Banks are open, and no document read speaks about settlement. They are `unconfirmed`,
+  and count as closed with a flag.
 
 ### The build
 

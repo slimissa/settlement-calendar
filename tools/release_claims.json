@@ -4,6 +4,8 @@
     {"file": "calendars/NYFD.json", "contains": "\"2060-12-31\""},
     {"file": "calendars/US-FEDWIRE-FUNDS.json", "contains": "\"recheck_date\": \"2027-06-30\""},
     {"file": "calendars/US-FEDWIRE-SECURITIES.json", "contains": "\"2060-12-31\""},
+    {"file": "calendars/USGS.json", "contains": "\"early_close_time\": \"12:00\""},
+    {"file": "calendars/US-SIFMA-SETTLEMENT.json", "contains": "\"unconfirmed\""},
     {"file": "tools/recurrence.py", "contains": "def easter_sunday"},
     {"file": "tools/build.py", "contains": "def expand"},
     {"file": "tools/validate.py", "contains": "def check_rules"},

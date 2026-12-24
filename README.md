@@ -3,7 +3,7 @@
 A registry of the days on which money and securities can move: the dated operating calendars of payment
 systems, securities settlement systems and market associations.
 
-> **Current state, as of v0.1.0: the first data is here, and not released yet.** The registry holds 4 calendars.
+> **Current state, as of v0.1.0: the first data is here, and not released yet.** The registry holds 6 calendars.
 > The wrappers and the exports do not exist yet.
 
 ## Why a trading day is not a settlement day
@@ -27,8 +27,13 @@ Settlement days belong here.
 | [`NYFD`](calendars/NYFD.json) | The Federal Reserve Banks' holidays | 2025-01-01 | 2060-12-31 |
 | [`US-FEDWIRE-FUNDS`](calendars/US-FEDWIRE-FUNDS.json) | Fedwire Funds operating days | 2025-01-01 | 2027-12-31 |
 | [`US-FEDWIRE-SECURITIES`](calendars/US-FEDWIRE-SECURITIES.json) | Fedwire Securities operating days | 2025-01-01 | 2060-12-31 |
+| [`USGS`](calendars/USGS.json) | SIFMA's U.S. recommendations for trading | 2025-01-01 | 2028-12-31 |
+| [`US-SIFMA-SETTLEMENT`](calendars/US-SIFMA-SETTLEMENT.json) | Days on which U.S. dollar bonds settle | 2025-01-01 | 2028-12-31 |
 
 Fedwire Funds stops early on purpose: its operating days are due to change, on a date that is not published yet.
+SIFMA has two calendars, because its advice for trading and for settlement can differ on one day: on Good Friday
+2026-04-03 it advised an early close for trading, and no settlement.
+
 A question about a day outside a calendar's range must raise an error, never answer "open" or "closed".
 
 ## How to read a record

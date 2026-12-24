@@ -9,11 +9,37 @@
       ]
     },
     {
+      "id": "authority-236553b8c8fc",
+      "kind": "authority",
+      "url": "https://www.sifma.org/news/press-releases/sifma-fixed-income-market-close-recommendations-in-the-u-s-the-u-k-and-japan-for-good-friday-easter-monday-holidays-2026",
+      "used_by": [
+        "calendars/US-SIFMA-SETTLEMENT.json",
+        "calendars/USGS.json"
+      ]
+    },
+    {
       "id": "authority-259295e9e29d",
       "kind": "authority",
       "url": "https://www.ecb.europa.eu/ecb/contacts/working-hours/html/index.en.html",
       "used_by": [
         "calendars/EUTA.json"
+      ]
+    },
+    {
+      "id": "authority-2e3191816c4c",
+      "kind": "authority",
+      "url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "used_by": [
+        "calendars/US-SIFMA-SETTLEMENT.json",
+        "calendars/USGS.json"
+      ]
+    },
+    {
+      "id": "authority-2ea681234dcf",
+      "kind": "authority",
+      "url": "https://www.sifma.org/news/press-releases/sifma-recommends-early-market-close-on-january-9-2025-for-the-national-day-of-mourning-in-honor-of-former-president-carter",
+      "used_by": [
+        "calendars/USGS.json"
       ]
     },
     {
@@ -23,7 +49,8 @@
       "used_by": [
         "calendars/NYFD.json",
         "calendars/US-FEDWIRE-FUNDS.json",
-        "calendars/US-FEDWIRE-SECURITIES.json"
+        "calendars/US-FEDWIRE-SECURITIES.json",
+        "calendars/US-SIFMA-SETTLEMENT.json"
       ]
     },
     {
@@ -42,7 +69,18 @@
       "url": "https://www.frbservices.org/resources/financial-services/fedwire-securities-resources/fedwire-securities-service-schedule-fedpayments-manager-securities-hours-availability/",
       "used_by": [
         "calendars/NYFD.json",
-        "calendars/US-FEDWIRE-SECURITIES.json"
+        "calendars/US-FEDWIRE-SECURITIES.json",
+        "calendars/US-SIFMA-SETTLEMENT.json",
+        "calendars/USGS.json"
+      ]
+    },
+    {
+      "id": "authority-d7119fd749a7",
+      "kind": "authority",
+      "url": "https://www.sifma.org/resources/guides-playbooks/us-holiday-archive",
+      "used_by": [
+        "calendars/US-SIFMA-SETTLEMENT.json",
+        "calendars/USGS.json"
       ]
     },
     {
@@ -60,7 +98,8 @@
       "used_by": [
         "calendars/NYFD.json",
         "calendars/US-FEDWIRE-FUNDS.json",
-        "calendars/US-FEDWIRE-SECURITIES.json"
+        "calendars/US-FEDWIRE-SECURITIES.json",
+        "calendars/US-SIFMA-SETTLEMENT.json"
       ]
     },
     {

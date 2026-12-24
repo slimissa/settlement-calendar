@@ -1,0 +1,840 @@
+{
+  "calendar_id": "USGS",
+  "name": "SIFMA U.S. trading recommendations",
+  "fpml_business_center": "USGS",
+  "kind": "market_association",
+  "authority": {
+    "name": "Securities Industry and Financial Markets Association",
+    "mic": null,
+    "lei": null
+  },
+  "currencies": [
+    "USD"
+  ],
+  "country_code": "US",
+  "timezone": "America/New_York",
+  "generation_range": [
+    "2025-01-01",
+    "2028-12-31"
+  ],
+  "weekend": [
+    {
+      "effective_from": "2025-01-01",
+      "weekend_days": [
+        5,
+        6
+      ],
+      "source_title": "Fedwire Securities Service Schedule and FedPayments Manager - Securities Hours of Availability",
+      "source_url": "https://www.frbservices.org/resources/financial-services/fedwire-securities-resources/fedwire-securities-service-schedule-fedpayments-manager-securities-hours-availability/",
+      "checked_on": "2026-12-23"
+    }
+  ],
+  "rules": [],
+  "closures": [
+    {
+      "date": "2025-01-01",
+      "name": "New Year's Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "U.S. Holiday Archive",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/us-holiday-archive",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2025-01-20",
+      "name": "Martin Luther King Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "U.S. Holiday Archive",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/us-holiday-archive",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2025-02-17",
+      "name": "Presidents Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "U.S. Holiday Archive",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/us-holiday-archive",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2025-04-18",
+      "name": "Good Friday",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "U.S. Holiday Archive",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/us-holiday-archive",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2025-05-26",
+      "name": "Memorial Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "U.S. Holiday Archive",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/us-holiday-archive",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2025-06-19",
+      "name": "Juneteenth",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "U.S. Holiday Archive",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/us-holiday-archive",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2025-07-04",
+      "name": "U.S. Independence Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "U.S. Holiday Archive",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/us-holiday-archive",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2025-09-01",
+      "name": "Labor Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "U.S. Holiday Archive",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/us-holiday-archive",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2025-10-13",
+      "name": "Columbus Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "U.S. Holiday Archive",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/us-holiday-archive",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2025-11-11",
+      "name": "Veterans Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "U.S. Holiday Archive",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/us-holiday-archive",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2025-11-27",
+      "name": "Thanksgiving Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "U.S. Holiday Archive",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/us-holiday-archive",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2025-12-25",
+      "name": "Christmas Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "U.S. Holiday Archive",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/us-holiday-archive",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2026-01-01",
+      "name": "New Year's Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2026-01-19",
+      "name": "Martin Luther King Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2026-02-16",
+      "name": "Presidents Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2026-05-25",
+      "name": "Memorial Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2026-06-19",
+      "name": "Juneteenth",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2026-07-03",
+      "name": "U.S. Independence Day (observed)",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2026-09-07",
+      "name": "Labor Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2026-10-12",
+      "name": "Columbus Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2026-11-11",
+      "name": "Veterans Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2026-11-26",
+      "name": "Thanksgiving Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2026-12-25",
+      "name": "Christmas Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2027-01-18",
+      "name": "Martin Luther King Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2027-02-15",
+      "name": "Presidents Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2027-03-26",
+      "name": "Good Friday",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2027-05-31",
+      "name": "Memorial Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2027-06-18",
+      "name": "Juneteenth",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2027-07-05",
+      "name": "U.S. Independence Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2027-09-06",
+      "name": "Labor Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2027-10-11",
+      "name": "Columbus Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2027-11-11",
+      "name": "Veterans Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2027-11-25",
+      "name": "Thanksgiving Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2027-12-24",
+      "name": "Christmas Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2028-01-17",
+      "name": "Martin Luther King Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2028-02-21",
+      "name": "Presidents Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "tentative",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23",
+      "recheck_date": "2027-12-31"
+    },
+    {
+      "date": "2028-04-14",
+      "name": "Good Friday",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2028-05-29",
+      "name": "Memorial Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2028-06-19",
+      "name": "Juneteenth",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2028-07-04",
+      "name": "U.S. Independence Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2028-09-04",
+      "name": "Labor Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2028-10-09",
+      "name": "Columbus Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2028-11-11",
+      "name": "Veterans Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2028-11-23",
+      "name": "Thanksgiving Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2028-12-25",
+      "name": "Christmas Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    }
+  ],
+  "ad_hoc_closures": [
+    {
+      "date": "2025-01-09",
+      "name": "National Day of Mourning in honor of former President Carter",
+      "status": "early_close",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "SIFMA Recommends Early Market Close on January 9, 2025, for the National Day of Mourning in Honor of Former President Carter",
+      "source_url": "https://www.sifma.org/news/press-releases/sifma-recommends-early-market-close-on-january-9-2025-for-the-national-day-of-mourning-in-honor-of-former-president-carter",
+      "checked_on": "2026-12-24",
+      "early_close_time": "14:00",
+      "scope": "trading"
+    }
+  ],
+  "special_openings": [],
+  "early_closes": [
+    {
+      "date": "2025-04-17",
+      "name": "Good Friday",
+      "status": "early_close",
+      "early_close_time": "14:00",
+      "scope": "trading",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "U.S. Holiday Archive",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/us-holiday-archive",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2025-05-23",
+      "name": "Memorial Day",
+      "status": "early_close",
+      "early_close_time": "14:00",
+      "scope": "trading",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "U.S. Holiday Archive",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/us-holiday-archive",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2025-07-03",
+      "name": "U.S. Independence Day",
+      "status": "early_close",
+      "early_close_time": "14:00",
+      "scope": "trading",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "U.S. Holiday Archive",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/us-holiday-archive",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2025-11-28",
+      "name": "Thanksgiving Day",
+      "status": "early_close",
+      "early_close_time": "14:00",
+      "scope": "trading",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "U.S. Holiday Archive",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/us-holiday-archive",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2025-12-24",
+      "name": "Christmas Day",
+      "status": "early_close",
+      "early_close_time": "14:00",
+      "scope": "trading",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "U.S. Holiday Archive",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/us-holiday-archive",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2025-12-31",
+      "name": "New Year's Day",
+      "status": "early_close",
+      "early_close_time": "14:00",
+      "scope": "trading",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "U.S. Holiday Archive",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/us-holiday-archive",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2026-04-03",
+      "name": "Good Friday",
+      "status": "early_close",
+      "early_close_time": "12:00",
+      "scope": "trading",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "SIFMA Fixed Income Market Close Recommendations in the U.S., the U.K., and Japan for Good Friday & Easter Monday Holidays",
+      "source_url": "https://www.sifma.org/news/press-releases/sifma-fixed-income-market-close-recommendations-in-the-u-s-the-u-k-and-japan-for-good-friday-easter-monday-holidays-2026",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2026-05-22",
+      "name": "Memorial Day",
+      "status": "early_close",
+      "early_close_time": "14:00",
+      "scope": "trading",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2026-07-02",
+      "name": "U.S. Independence Day",
+      "status": "early_close",
+      "early_close_time": "14:00",
+      "scope": "trading",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2026-11-27",
+      "name": "Thanksgiving Day",
+      "status": "early_close",
+      "early_close_time": "14:00",
+      "scope": "trading",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2026-12-24",
+      "name": "Christmas Day",
+      "status": "early_close",
+      "early_close_time": "14:00",
+      "scope": "trading",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2026-12-31",
+      "name": "New Year's Day",
+      "status": "early_close",
+      "early_close_time": "14:00",
+      "scope": "trading",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2027-03-25",
+      "name": "Good Friday",
+      "status": "early_close",
+      "early_close_time": "14:00",
+      "scope": "trading",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2027-05-28",
+      "name": "Memorial Day",
+      "status": "early_close",
+      "early_close_time": "14:00",
+      "scope": "trading",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2027-07-02",
+      "name": "U.S. Independence Day",
+      "status": "early_close",
+      "early_close_time": "14:00",
+      "scope": "trading",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2027-11-26",
+      "name": "Thanksgiving Day",
+      "status": "early_close",
+      "early_close_time": "14:00",
+      "scope": "trading",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2027-12-23",
+      "name": "Christmas Day",
+      "status": "early_close",
+      "early_close_time": "14:00",
+      "scope": "trading",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2027-12-31",
+      "name": "New Year's Day",
+      "status": "early_close",
+      "early_close_time": "14:00",
+      "scope": "trading",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2028-04-13",
+      "name": "Good Friday",
+      "status": "early_close",
+      "early_close_time": "14:00",
+      "scope": "trading",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2028-05-26",
+      "name": "Memorial Day",
+      "status": "early_close",
+      "early_close_time": "14:00",
+      "scope": "trading",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2028-07-03",
+      "name": "U.S. Independence Day",
+      "status": "early_close",
+      "early_close_time": "14:00",
+      "scope": "trading",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "date": "2028-11-24",
+      "name": "Thanksgiving Day",
+      "status": "early_close",
+      "early_close_time": "14:00",
+      "scope": "trading",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Holiday Schedule",
+      "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+      "checked_on": "2026-12-23"
+    }
+  ],
+  "operating_hours": [],
+  "cutoffs": [],
+  "fetcher_status": "none",
+  "verification": {
+    "class": "single_source",
+    "basis": "curated",
+    "last_checked": "2026-12-24",
+    "reference_note": "No reference compared yet: the comparison with other calendars comes in session S3. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand.",
+    "coverage": {
+      "from": "2025-01-01",
+      "to": "2028-12-31",
+      "sources": [
+        {
+          "from": "2025-01-01",
+          "to": "2025-12-31",
+          "source": "SIFMA archive for 2025, and a press release",
+          "evidence": "published",
+          "documents": [
+            {
+              "source_title": "U.S. Holiday Archive",
+              "source_url": "https://www.sifma.org/resources/guides-playbooks/us-holiday-archive",
+              "checked_on": "2026-12-23",
+              "covers_to": "2025-12-31"
+            },
+            {
+              "source_title": "SIFMA Recommends Early Market Close on January 9, 2025, for the National Day of Mourning in Honor of Former President Carter",
+              "source_url": "https://www.sifma.org/news/press-releases/sifma-recommends-early-market-close-on-january-9-2025-for-the-national-day-of-mourning-in-honor-of-former-president-carter",
+              "checked_on": "2026-12-24",
+              "covers_to": "2025-01-09"
+            }
+          ],
+          "unconfirmed": [],
+          "contradicted_by": [],
+          "recheck_date": null
+        },
+        {
+          "from": "2026-01-01",
+          "to": "2028-12-31",
+          "source": "SIFMA U.S. schedule, and a press release",
+          "evidence": "published",
+          "documents": [
+            {
+              "source_title": "Holiday Schedule",
+              "source_url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
+              "checked_on": "2026-12-23",
+              "covers_to": "2028-12-31"
+            },
+            {
+              "source_title": "SIFMA Fixed Income Market Close Recommendations in the U.S., the U.K., and Japan for Good Friday & Easter Monday Holidays",
+              "source_url": "https://www.sifma.org/news/press-releases/sifma-fixed-income-market-close-recommendations-in-the-u-s-the-u-k-and-japan-for-good-friday-easter-monday-holidays-2026",
+              "checked_on": "2026-12-23",
+              "covers_to": "2026-04-03"
+            }
+          ],
+          "unconfirmed": [],
+          "contradicted_by": [],
+          "recheck_date": null
+        }
+      ]
+    },
+    "hours": []
+  },
+  "note": "These are recommendations: each firm decides for itself, and SIFMA may change them. A closure is a full close recommended for trading; an early close changes trading and not settlement. For settlement, see US-SIFMA-SETTLEMENT. 2028-02-21 is tentative because SIFMA's U.S. list makes it subject to confirmation by the Bank of Japan; the Reserve Banks list the same day as a holiday (ADR 0003, D20). 2028-11-11 is a Saturday, recorded as SIFMA lists it. For 1 January 2028, a Saturday, SIFMA lists only the early close of the day before. The 2028 list ends with Christmas Day and names no early close after 24 November. SIFMA's pages do not state the weekend, so it is cited to the Reserve Banks' page for the Fedwire Securities Service."
+}
