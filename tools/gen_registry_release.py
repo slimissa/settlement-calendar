@@ -59,8 +59,10 @@ REGISTRY = "settlement-calendar"
 # will be 2 and 3. The other files explain the data or its terms, and have no layer.
 FILES = {
     "schema.json": 1,
+    "schema/built.schema.json": 1,
     "settlement_calendar.json": 1,
     SCHEMA: None,
+    "docs/built_format.md": None,
     "docs/query_semantics.md": None,
     "docs/source-notes.md": None,
     "LICENSE": None,

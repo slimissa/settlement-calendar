@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://github.com/slimissa/settlement-calendar/schema/1.1.0",
   "title": "settlement-calendar data schema",
-  "description": "Schema 1.1.0, with two entry points: definitions/calendar for one file in calendars/, and definitions/registry for the built settlement_calendar.json. validate.py checks each file against its own definition, so that an error names the exact field; the oneOf at the root serves editors and other tools. The rules a schema cannot express are V1 to V17 in tools/validate.py.",
+  "description": "Schema 1.1.0, with two entry points: definitions/calendar for one file in calendars/, and definitions/registry for the full form of the registry, which the built settlement_calendar.json gives once expanded. The built file itself follows schema/built.schema.json. validate.py checks each against its own definition, so that an error names the exact field; the oneOf at the root serves editors and other tools. The rules a schema cannot express are V1 to V17 in tools/validate.py.",
   "oneOf": [
     {
       "$ref": "#/definitions/calendar"
@@ -1670,7 +1670,7 @@
       }
     },
     "registry": {
-      "description": "The built file, settlement_calendar.json.",
+      "description": "The full form of the registry: every calendar, with the dates the build adds. settlement_calendar.json gives it once expanded (docs/built_format.md).",
       "type": "object",
       "additionalProperties": false,
       "required": [

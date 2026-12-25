@@ -80,7 +80,8 @@ def test_readme_tables(facts_tree: Path) -> None:
     assert text.startswith("There are 2 calendars.\n\n<!-- facts:start -->\n\n| Fact | Value |\n")
     closures = read(facts_tree / "docs/facts.json")["entries"]["closures"]
     for row in (
-        "| Newest release | 0.0.0 |", "| Schema version | 1.1.0 |", "| Calendars | 2 |",
+        "| Newest release | 0.0.0 |", "| Schema version | 1.1.0 |",
+        "| Format of the built file | 2.0.0 |", "| Calendars | 2 |",
         f"| Closures | {closures} |", "| Gates | 2 |", "| Vendored sources | iso4217 1.0.0 |",
         "| [`ZZAA`](calendars/ZZAA.json) | Invented city | Invented Authority |"
         " 2050-01-01 | 2050-12-31 | 2050-12-31 |",

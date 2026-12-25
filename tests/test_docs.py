@@ -7,6 +7,7 @@ import re
 from pathlib import Path
 from typing import Any
 
+from built_format import read_full
 from common import walk
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -15,6 +16,7 @@ ADR2 = (ROOT / "docs/decisions/0002-schema-corrections-before-release.md").read_
 ADR3 = (ROOT / "docs/decisions/0003-recurrence-and-first-calendars.md").read_text("utf-8")
 ADR4 = (ROOT / "docs/decisions/0004-shared-structure.md").read_text("utf-8")
 ADR5 = (ROOT / "docs/decisions/0005-city-calendars-and-predictions.md").read_text("utf-8")
+ADR6 = (ROOT / "docs/decisions/0006-built-format.md").read_text("utf-8")
 NOTES = (ROOT / "docs/source-notes.md").read_text(encoding="utf-8")
 README = (ROOT / "README.md").read_text(encoding="utf-8")
 RECURRENCE = (ROOT / "docs/recurrence_rules.md").read_text(encoding="utf-8")
@@ -109,9 +111,15 @@ def test_adr_0005_records_its_decisions() -> None:
     assert all("**Why:**" in part for part in parts)
 
 
+def test_adr_0006_records_its_decisions() -> None:
+    found = re.findall(r"^### (D\d+):", ADR6, flags=re.MULTILINE)
+    assert found == [f"D{n}" for n in range(33, 38)]
+    parts = re.split(r"^### D\d+:", section(ADR6, "## Decisions"), flags=re.MULTILINE)[1:]
+    assert all("**Why:**" in part for part in parts)
+
+
 def built() -> dict[str, dict[str, Any]]:
-    data = json.loads((ROOT / "settlement_calendar.json").read_text(encoding="utf-8"))
-    return {calendar["calendar_id"]: calendar for calendar in data["calendars"]}
+    return {calendar["calendar_id"]: calendar for calendar in read_full(ROOT)["calendars"]}
 
 
 def test_source_notes_use_only_recorded_sources() -> None:

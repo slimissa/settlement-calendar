@@ -16,7 +16,7 @@ import pytest
 import repo_tree
 from build import main as build
 from reference import ROOT, OutOfRange, ask, built_calendars, days, is_business_day
-from repo_tree import COMPLETE, read
+from repo_tree import COMPLETE, built_calendar, read
 
 FOLDER = ROOT / "tests" / "ground_truth"
 YEARS = ("2026", "2027")
@@ -90,8 +90,7 @@ def test_a_calendar_without_ground_truth_is_noticed() -> None:
 def invented(tmp_path: Path) -> dict[str, Any]:
     root = repo_tree.build(tmp_path / "repo")
     assert build(["--root", str(root)]) == 0
-    calendar: dict[str, Any] = read(root / "settlement_calendar.json")["calendars"][0]
-    assert calendar["calendar_id"] == read(root / COMPLETE)["calendar_id"]
+    calendar: dict[str, Any] = built_calendar(root, read(root / COMPLETE)["calendar_id"])
     return calendar
 
 

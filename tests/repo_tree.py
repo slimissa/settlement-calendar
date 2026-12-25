@@ -10,6 +10,8 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
+from built_format import BUILT, compact, read_full
+
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = ROOT / "tests" / "fixtures" / "calendars"
 COMPLETE = "calendars/ZZ-INVENTED-SYSTEM.json"
@@ -26,6 +28,12 @@ def write(path: Path, data: Any) -> None:
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def built_calendar(root: Path, identity: str) -> Any:
+    """One calendar of the built file, in its full form."""
+    (found,) = [c for c in read_full(root)["calendars"] if c["calendar_id"] == identity]
+    return found
+
+
 def snapshot(root: Path, name: str, key: str, statuses: dict[str, str]) -> None:
     codes = [{key: code, "status": status} for code, status in statuses.items()]
     write(root / f"tools/{name}_snapshot.json", {"codes": codes})
@@ -35,13 +43,14 @@ def build(root: Path) -> Path:
     """Two invented calendars, and the files the tools read beside them."""
     (root / "calendars").mkdir(parents=True)
     (root / "tools").mkdir()
-    for name in ("schema.json", "tools/registry_meta.json"):
+    for name in ("schema.json", "schema/built.schema.json", "tools/registry_meta.json"):
+        (root / name).parent.mkdir(exist_ok=True)
         shutil.copy(ROOT / name, root / name)
     (root / "VERSION").write_text("0.0.0\n", encoding="utf-8")
     write(root / "tools/prediction_exceptions.json", {"exceptions": []})
     shutil.copy(FIXTURES / "complete.json", root / COMPLETE)
     shutil.copy(FIXTURES / "minimal.json", root / MINIMAL)
-    shutil.copy(FIXTURES / "registry.json", root / "settlement_calendar.json")
+    write(root / BUILT, compact(read(FIXTURES / "registry.json")))
     snapshot(root, "iso4217", "code", {"QAA": "active", "QBB": "active", "QCC": "withdrawn"})
     countries = {"EU": "exceptionally-reserved", "ZW": "withdrawn", "ZZ": "officially-assigned"}
     snapshot(root, "iso3166", "alpha_2", countries)

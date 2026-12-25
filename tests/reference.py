@@ -7,11 +7,12 @@ opening does not open the day (D12), and the answer carries the evidence of its 
 
 from __future__ import annotations
 
-import json
 from datetime import date, timedelta
 from functools import cache
 from pathlib import Path
 from typing import Any, NamedTuple
+
+from built_format import read_full
 
 ROOT = Path(__file__).resolve().parent.parent
 FIRM = ("published", "rule_derived")
@@ -29,7 +30,7 @@ class Answer(NamedTuple):
 
 @cache
 def built_calendars() -> dict[str, dict[str, Any]]:
-    built = json.loads((ROOT / "settlement_calendar.json").read_text(encoding="utf-8"))
+    built = read_full(ROOT)
     return {calendar["calendar_id"]: calendar for calendar in built["calendars"]}
 
 

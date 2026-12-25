@@ -5,8 +5,8 @@ docs/facts.json holds the numbers that the documents may quote. The tables of RE
 between its two markers, <!-- facts:start --> and <!-- facts:end -->: the facts in short, then one
 row per calendar. Nothing between the markers is typed by hand.
 
-The calendars and their entries are counted in the built file, settlement_calendar.json, so that
-the dates tools/build.py generates are counted too. Run the build first.
+The calendars and their entries are counted in the built file, settlement_calendar.json, expanded to
+its full form, so that the dates tools/build.py generates are counted too. Run the build first.
 
 There is no test count, because it would change with every commit.
 
@@ -27,7 +27,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from build import OUTPUT as BUILT
+from built_format import BUILT, FORMAT_VERSION, read_full
 from common import (
     CannotRun,
     Report,
@@ -51,7 +51,7 @@ LISTS = ("weekend", "rules", *DATED, "operating_hours", "cutoffs")
 
 
 def count_facts(root: Path) -> dict[str, Any]:
-    built = load_json(root, BUILT)
+    built = read_full(root)
     try:
         calendars = [(calendar["calendar_id"], calendar) for calendar in built["calendars"]]
     except (KeyError, TypeError) as error:
@@ -106,13 +106,14 @@ def readme_tables(root: Path, facts: dict[str, Any]) -> str:
                 *calendar["generation_range"],
                 last_listed_day(calendar),
             ]
-            for calendar in load_json(root, BUILT)["calendars"]
+            for calendar in read_full(root)["calendars"]
         ]
     except (KeyError, TypeError) as error:
         raise CannotRun(f"the tables of {README}: an input has no {error}") from error
     short = table(["Fact", "Value"], [
         ["Newest release", current_version(root)],
         ["Schema version", schema_version],
+        ["Format of the built file", FORMAT_VERSION],
         ["Calendars", facts["calendars"]],
         ["Closures", facts["entries"]["closures"]],
         ["Gates", len(gates)],

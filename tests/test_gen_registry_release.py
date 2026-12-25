@@ -83,7 +83,7 @@ def test_manifest_of_this_repository_follows_the_schema() -> None:
     assert report.problems == []
     assert sorted(release) == sorted(KEYS)
     layered = {entry["path"] for entry in release["files"] if "layer" in entry}
-    assert layered == {"schema.json", "settlement_calendar.json"}
+    assert layered == {"schema.json", "schema/built.schema.json", "settlement_calendar.json"}
 
 
 @pytest.mark.parametrize(

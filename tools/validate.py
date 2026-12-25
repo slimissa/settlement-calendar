@@ -24,9 +24,13 @@
   V16  operating_hours close after they open, once the day offsets are applied
   V17  a special_openings date is a weekend day under the weekend entry in force that day
 
-Both the files in calendars/ and the calendars in the built file are checked against the schema and
-rules V2 to V17, because the build adds the dates that the rules give. V1 checks the file names, and
-that no id appears twice in either place.
+The built file is checked against schema/built.schema.json, and then its two tables: every key that an
+entry names is in its table, every row is used, and every key is the one of its content (ADR 0006,
+D35). It is then expanded.
+
+Both the files in calendars/ and the expanded calendars are checked against schema.json and rules V2
+to V17, because the build adds the dates that the rules give. V1 checks the file names, and that no
+id appears twice in either place.
 
 A closure on a weekend day is allowed, because authorities list such dates. No text may end
 with a line feed, which Python's "$" would let through the schema's patterns.
@@ -49,22 +53,25 @@ from pathlib import Path
 from typing import Any
 
 import jsonschema
-from build import OUTPUT
+from built_format import BUILT as OUTPUT
+from built_format import expand, table_problems
 from common import CannotRun, Report, argument_parser, calendar_files, load_json
 
 Problem = Callable[[str, str], None]
 DATED = ("closures", "ad_hoc_closures", "special_openings", "early_closes")
 CURRENCY_AREA_SCOPES = ("EU", "INTL")
+BUILT_SCHEMA = "schema/built.schema.json"
 
 
-def load_schema(root: Path) -> dict[str, Any]:
-    schema = load_json(root, "schema.json")
+def load_schema(root: Path, name: str, *entries: str) -> dict[str, Any]:
+    """A schema that has these definitions."""
+    schema = load_json(root, name)
     try:
         jsonschema.Draft7Validator.check_schema(schema)
-        for entry in ("calendar", "registry"):
+        for entry in entries:
             schema["definitions"][entry]
     except (jsonschema.SchemaError, KeyError, TypeError) as error:
-        raise CannotRun(f"schema.json: $: is not a usable schema ({type(error).__name__})") from error
+        raise CannotRun(f"{name}: $: is not a usable schema ({type(error).__name__})") from error
     return schema
 
 
@@ -79,14 +86,18 @@ def texts(node: Any, path: str = "$") -> Iterator[tuple[str, str]]:
             yield from texts(child, f"{path}[{index}]")
 
 
-def check_schema(schema: dict[str, Any], entry: str, file: str, data: Any, report: Report) -> bool:
-    """Check one file against its own entry point, so that each error names the exact field."""
+def entry_point(schema: dict[str, Any], entry: str) -> dict[str, Any]:
+    """The schema of one definition, so that each error names the exact field."""
+    return {
+        "$schema": schema["$schema"],
+        "$ref": f"#/definitions/{entry}",
+        "definitions": schema["definitions"],
+    }
+
+
+def check_schema(schema: dict[str, Any], file: str, data: Any, report: Report) -> bool:
     validator = jsonschema.Draft7Validator(
-        {
-            "$schema": schema["$schema"],
-            "$ref": f"#/definitions/{entry}",
-            "definitions": schema["definitions"],
-        },
+        schema,
         format_checker=jsonschema.Draft7Validator.FORMAT_CHECKER,
     )
     found = [(error.json_path, error.message) for error in validator.iter_errors(data)]
@@ -366,12 +377,14 @@ def main(argv: list[str] | None = None) -> int:
     identities: list[tuple[str, str, str]] = []
     count = 0
     try:
-        schema = load_schema(root)
+        schema = load_schema(root, "schema.json", "calendar", "registry")
+        built_schema = load_schema(root, BUILT_SCHEMA, "calendar")
+        calendar_schema = entry_point(schema, "calendar")
         for file in calendar_files(root):
             count += 1
             try:
                 calendar = load_json(root, file)
-                if not check_schema(schema, "calendar", file, calendar, report):
+                if not check_schema(calendar_schema, file, calendar, report):
                     continue
                 identities.append((file, "$.calendar_id", calendar["calendar_id"]))
 
@@ -384,8 +397,14 @@ def main(argv: list[str] | None = None) -> int:
                 report.failed(error)
         check_unique(identities, report)
 
-        built = load_json(root, OUTPUT)
-        if check_schema(schema, "registry", OUTPUT, built, report):
+        compacted = load_json(root, OUTPUT)
+        usable = check_schema(built_schema, OUTPUT, compacted, report)
+        if usable:
+            for where, what in table_problems(compacted):
+                report.problem(OUTPUT, where, f"{what} (ADR 0006, D35)")
+                usable = False
+        built = expand(compacted) if usable else None
+        if built and check_schema(entry_point(schema, "registry"), OUTPUT, built, report):
             check_unique(
                 [
                     (OUTPUT, f"$.calendars[{index}].calendar_id", calendar["calendar_id"])

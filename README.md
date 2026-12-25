@@ -20,6 +20,7 @@ from. The data is plain JSON that a schema describes: there is no wrapper and no
 | --- | --- |
 | Newest release | 0.1.0 |
 | Schema version | 1.1.0 |
+| Format of the built file | 2.0.0 |
 | Calendars | 11 |
 | Closures | 6639 |
 | Gates | 22 |
@@ -64,6 +65,9 @@ Each calendar is one file, `calendars/<calendar_id>.json`. `settlement_calendar.
 one file, with the dates that the standing rules and the predictions give added. [schema.json](schema.json)
 describes every field.
 
+The built file has a format of its own: each citation and each reason is there once per calendar, and an entry
+names it by a key. [The format of the built file](docs/built_format.md) says how to read it, in any language.
+
 Every date says where it comes from (`source_title`, `source_url`, `checked_on`), and three fields say what
 it is worth:
 
@@ -100,9 +104,10 @@ ones. A city and a payment system in that city are different calendars. A releas
 
 | Path | Content |
 | --- | --- |
-| [schema.json](schema.json) | Schema 1.1.0 |
+| [schema.json](schema.json) | Schema 1.1.0, for the files in `calendars/` |
 | `calendars/` | One file per calendar |
 | `settlement_calendar.json` | The built registry |
+| [schema/built.schema.json](schema/built.schema.json), [docs/built_format.md](docs/built_format.md) | The format of the built registry, for a program and for a person |
 | [registry_release.json](registry_release.json) | The manifest of the newest release: its files, with their SHA-256 |
 | `tools/` | The build, the checks and the vendored code lists |
 | `scripts/release.sh` | The release |
@@ -122,7 +127,7 @@ The codes in a calendar are checked against 3 registry snapshots (currencies, co
 
 | Check | What it protects |
 | --- | --- |
-| `build.py`, `validate.py` | The built file is what the calendars and their rules give. A rule and an authority's list that disagree fail the build |
+| `build.py`, `validate.py` | The built file is what the calendars and their rules give, and nothing is lost in its format. A rule and an authority's list that disagree fail the build |
 | `vendor_snapshots.py`, `vendor_fpml.py`, `check_snapshot_freshness.py` | The vendored code lists equal their pinned sources, and none is used past its review date |
 | `check_currency_codes.py`, `check_country_codes.py`, `check_mic_codes.py`, `check_business_centers.py` | Every code in a calendar exists |
 | `check_recheck_dates.py`, `check_expiring_sources.py` | A date held on doubt is looked at again when that was promised, and no calendar outlives its sources |

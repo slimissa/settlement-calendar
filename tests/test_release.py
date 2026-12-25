@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 AUTHOR = "Le P'tit"
 VERSION = "1.2.3"
 BODY = "First line of the release.\n\n- A point with `code`.\n#5 starts like a git comment.\n\nLast."
-COPIED = ("README.md", "CONTRIBUTING.md", "scripts", "tools", "calendars", "docs", "schema.json",
+COPIED = ("README.md", "CONTRIBUTING.md", "scripts", "tools", "calendars", "docs", "schema.json", "schema",
           "registry_release.schema.json",
           "settlement_calendar.json", "LICENSE", "NOTICE", ".gitignore", ".gitattributes")
 COMMANDS = ("bash", "cat", "cmp", "date", "dirname", "env", "git", "grep", "mkdir", "sed", "sh")

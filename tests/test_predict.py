@@ -32,7 +32,7 @@ from predict import (
     tokyo,
 )
 from reference import ask
-from repo_tree import MINIMAL, read, write
+from repo_tree import MINIMAL, built_calendar, read, write
 from schema_rules import validator
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -361,7 +361,7 @@ def change(tree: Path, edit: Any) -> int:
 
 
 def built(tree: Path) -> dict[str, Any]:
-    (found,) = [c for c in read(tree / OUTPUT)["calendars"] if c["calendar_id"] == "JPTO"]
+    found = built_calendar(tree, "JPTO")
     return dict(found)
 
 
@@ -417,7 +417,7 @@ def test_a_calendar_without_a_predictor_gets_nothing(tree: Path) -> None:
     (tree / "calendars/JPTO.json").unlink()
     write(tree / "calendars/ZZAA.json", {**data, "calendar_id": "ZZAA"})
     assert main(["--root", str(tree)]) == 0
-    (found,) = [c for c in read(tree / OUTPUT)["calendars"] if c["calendar_id"] == "ZZAA"]
+    found = built_calendar(tree, "ZZAA")
     assert found["closures"] == []
 
 
@@ -448,7 +448,7 @@ def london_2022(root: Path, exceptions: list[dict[str, Any]], added: tuple[str, 
 
 
 def answers(root: Path, *days: str) -> list[bool]:
-    (found,) = [c for c in read(root / OUTPUT)["calendars"] if c["calendar_id"] == "GBLO"]
+    found = built_calendar(root, "GBLO")
     return [ask(found, day).is_open for day in days]
 
 
@@ -458,8 +458,7 @@ def test_a_moved_day_opens_and_its_new_date_closes(tmp_path: Path) -> None:
     assert answers(tmp_path / "before", *moved) == [False, True]
     assert london_2022(tmp_path / "after", [MOVED]) == 0
     assert answers(tmp_path / "after", *moved) == [True, False]
-    closures = read(tmp_path / "after" / OUTPUT)["calendars"]
-    (found,) = [c["closures"] for c in closures if c["calendar_id"] == "GBLO"]
+    found = built_calendar(tmp_path / "after", "GBLO")["closures"]
     assert [c["date"][5:] for c in found] == GOV_UK[2022].split()
 
 

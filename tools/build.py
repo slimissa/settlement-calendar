@@ -5,6 +5,9 @@ The built file holds "meta" (tools/registry_meta.json, with version read from VE
 "calendars", sorted by calendar_id. The build reads no clock, so the same input always gives
 the same bytes.
 
+The last step writes each citation and each reason once per calendar (tools/built_format.py, ADR
+0006). The build expands the result again and compares it with the full form, so nothing is lost.
+
 A file in calendars/ holds the rules, and the dates read in the authority's documents. The build
 applies the rules span by span (ADR 0003, D15), by the evidence of each span in
 verification.coverage:
@@ -28,9 +31,10 @@ ad_hoc_closures and special_openings never are, because no rule produces them.
 
 Exits 1 when the committed file differs from the rebuilt one, when a calendar has no
 calendar_id, when an id appears twice, when the rules or the predictions of a calendar and its
-dates disagree, or when an exception matches no predicted date.
-Exits 2 when a file is missing or is not JSON, when a calendar with rules does not follow
-schema.json, or when tools/prediction_exceptions.json has another shape. tools/validate.py checks everything else, in calendars/ and in the built file.
+dates disagree, when an exception matches no predicted date, and when a calendar is larger than
+the limit in tools/built_format.py (D36). Exits 2 when a file is missing or is not JSON, when a
+calendar cannot be read as schema.json says, or when tools/prediction_exceptions.json has
+another shape. tools/validate.py checks everything else, in calendars/ and in the built file.
 
 Usage:
   python3 tools/build.py
@@ -44,6 +48,9 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+from built_format import BUILT as OUTPUT
+from built_format import MAX_CALENDAR_BYTES, compact, size
+from built_format import expand as full_form
 from common import (
     CannotRun,
     Report,
@@ -57,7 +64,6 @@ from common import (
 from predict import EXCEPTIONS, PREDICTORS, Withdrawals, predicted_closures, read_withdrawals
 from recurrence import rule_dates
 
-OUTPUT = "settlement_calendar.json"
 META = "tools/registry_meta.json"
 LIST_OF = {"closed": "closures", "early_close": "early_closes"}  # by the status of a rule
 Key = tuple[str, ...]
@@ -175,8 +181,8 @@ def expand(file: str, calendar: dict[str, Any], report: Report,
 
 def assemble(
     meta: dict[str, Any], calendars: Iterable[tuple[str, Any]], report: Report
-) -> bytes:
-    """The built file, from (file name, content) pairs in any order."""
+) -> dict[str, Any]:
+    """The full form of the registry, from (file name, content) pairs in any order."""
     by_id: dict[str, tuple[str, Any]] = {}
     for file, calendar in sorted(calendars, key=lambda pair: pair[0]):
         identity = calendar.get("calendar_id") if isinstance(calendar, dict) else None
@@ -186,9 +192,22 @@ def assemble(
             report.problem(file, "$.calendar_id", f"{identity} is already in {by_id[identity][0]}")
         else:
             by_id[identity] = (file, calendar)
-    return generated_json(
-        {"meta": meta, "calendars": [by_id[identity][1] for identity in sorted(by_id)]}
-    )
+    return {"meta": meta, "calendars": [by_id[identity][1] for identity in sorted(by_id)]}
+
+
+def built_file(full: dict[str, Any], report: Report) -> bytes:
+    """The bytes of settlement_calendar.json. Reports a loss, and a calendar over the limit."""
+    built = compact(full)
+    for index, calendar in enumerate(built["calendars"]):
+        if size(calendar) > MAX_CALENDAR_BYTES:
+            report.problem(
+                OUTPUT, f"$.calendars[{index}]",
+                f"{calendar['calendar_id']} has {size(calendar)} bytes, more than the limit of "
+                f"{MAX_CALENDAR_BYTES} (ADR 0006, D36)",
+            )
+    if full_form(built) != full:
+        report.problem(OUTPUT, "$", "does not expand to the full form (ADR 0006, D35)")
+    return generated_json(built)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -217,7 +236,8 @@ def main(argv: list[str] | None = None) -> int:
                     EXCEPTIONS, f"$.exceptions[{index}]",
                     f"{identity} {day} matches no predicted date; remove it, or correct it",
                 )
-        built = assemble(read_meta(root), calendars, report)
+        full = assemble(read_meta(root), calendars, report)
+        built = b"" if report.problems or report.blockers else built_file(full, report)
         if not report.problems and not report.blockers:
             if not args.check:
                 write_file(root / OUTPUT, built)

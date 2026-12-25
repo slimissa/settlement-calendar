@@ -98,7 +98,7 @@ every time, and a weekly workflow tries many more, at random.
 
 | Tool | Reads |
 | --- | --- |
-| `tools/validate.py` | both: `calendars/` and the built `settlement_calendar.json` |
-| `tools/update_facts.py` | the built file, so the generated dates are counted |
+| `tools/validate.py` | both: `calendars/` and the built `settlement_calendar.json`, expanded ([format](built_format.md)) |
+| `tools/update_facts.py` | the built file, expanded, so the generated dates are counted |
 | `tools/check_recheck_dates.py` | `calendars/`; a generated date has no `recheck_date`, and a predicted one has that of its span |
 | `tools/gen_sentinel_sources.py` | `calendars/`; a generated date has the citation of its rule, and a predicted one that of a document of its span |

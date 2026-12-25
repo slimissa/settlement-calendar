@@ -11,6 +11,7 @@ from typing import Any
 import build
 import pytest
 import repo_tree
+from built_format import compact
 from repo_tree import COMPLETE, MINIMAL, read, write
 from validate import RULES, main
 
@@ -304,7 +305,8 @@ def test_v1_file_name_and_duplicate_id(tree: Path, capsys: pytest.CaptureFixture
 
 def test_built_file_is_checked(tree: Path, capsys: pytest.CaptureFixture[str]) -> None:
     calendar = read(tree / MINIMAL)
-    edit(tree, "settlement_calendar.json", lambda d: d.update(calendars=[calendar, calendar]))
+    twice = compact({"meta": {}, "calendars": [calendar, calendar]})["calendars"]
+    edit(tree, "settlement_calendar.json", lambda d: d.update(calendars=twice))
     assert run(tree) == 1
     assert "$.calendars[1].calendar_id: V1: ZZAA is already in" in capsys.readouterr().err
     edit(tree, "settlement_calendar.json", lambda d: d["meta"].update(license="Invented"))
@@ -341,7 +343,9 @@ def test_no_time_zone_data_cannot_run(tree: Path, monkeypatch: pytest.MonkeyPatc
     assert run(tree) == 2
 
 
-@pytest.mark.parametrize("name", ["schema.json", "settlement_calendar.json"])
+@pytest.mark.parametrize(
+    "name", ["schema.json", "schema/built.schema.json", "settlement_calendar.json"]
+)
 def test_missing_file_cannot_run(tree: Path, name: str) -> None:
     (tree / name).unlink()
     assert run(tree) == 2

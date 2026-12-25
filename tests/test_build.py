@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 import shutil
 from collections.abc import Callable
 from pathlib import Path
@@ -11,6 +10,7 @@ from typing import Any
 import pytest
 import repo_tree
 from build import OUTPUT, assemble, main
+from built_format import read_full
 from common import Report
 from repo_tree import COMPLETE, FIXTURES, MINIMAL, read, write
 
@@ -34,7 +34,7 @@ def test_build_then_check(tree: Path, capsys: pytest.CaptureFixture[str]) -> Non
     built = (tree / OUTPUT).read_bytes()
     assert run(tree, "--check") == 0
     assert (tree / OUTPUT).read_bytes() == built, "--check must not write"
-    data = json.loads(built)
+    data = read_full(tree)
     assert [c["calendar_id"] for c in data["calendars"]] == ["ZZ-INVENTED-SYSTEM", "ZZAA"]
     without_rules = data["calendars"][1]
     assert without_rules == read(tree / MINIMAL)
@@ -51,7 +51,7 @@ GENERATED = {
 def test_rules_fill_the_rule_derived_span_only(tree: Path) -> None:
     """complete.json has a published, a rule_derived, a predicted and an unpublished span."""
     assert run(tree) == 0
-    built = read(tree / OUTPUT)["calendars"][0]
+    built = read_full(tree)["calendars"][0]
     typed = read(tree / COMPLETE)
     for field, days in GENERATED.items():
         added = [entry for entry in built[field] if entry not in typed[field]]
@@ -148,13 +148,13 @@ def test_rules_and_dates_that_agree(
 
 def test_shuffled_entries_give_the_same_dates(tree: Path) -> None:
     run(tree)
-    first = read(tree / OUTPUT)["calendars"][0]
+    first = read_full(tree)["calendars"][0]
     data = read(tree / COMPLETE)
     data["closures"].reverse()
     data["rules"].reverse()
     write(tree / COMPLETE, data)
     assert run(tree) == 0
-    second = read(tree / OUTPUT)["calendars"][0]
+    second = read_full(tree)["calendars"][0]
     for field in GENERATED:
         assert second[field] == first[field]
 
@@ -175,7 +175,7 @@ def test_input_order_does_not_change_the_bytes() -> None:
     first = assemble({"version": "0.0.0"}, calendars, report)
     second = assemble({"version": "0.0.0"}, reversed(calendars), report)
     assert first == second and report.problems == []
-    assert [c["calendar_id"] for c in json.loads(first)["calendars"]] == list("ABCD")
+    assert [c["calendar_id"] for c in first["calendars"]] == list("ABCD")
 
 
 def test_folder_order_does_not_change_the_bytes(

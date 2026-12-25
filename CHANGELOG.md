@@ -51,10 +51,14 @@ The first data.
   exception that matches nothing fails the build. The file starts empty.
 - The closed weekdays of London, New York and Tokyo in 2026 and 2027, typed by hand from the authorities'
   pages before the calendars were written, so that a test can compare them.
+- The built file has a format of its own, 2.0.0, with its schema and a page for whoever writes a reader. Each
+  citation and each reason is written once per calendar, so the file has 2.2 MB instead of 3.9. The gate expands
+  it on every push and compares it with the full form (ADR 0006).
 - ADR 0005: what a city calendar rests on, how later years are predicted and marked, and a horizon of 2099.
 
 ### Changed
 
+- `settlement_calendar.json` no longer has the shape of `schema.json`. A reader checks `meta.format_version` first.
 - Rules V2 to V17 also run on the built file, because it holds more dates than the files in `calendars/`.
 - `docs/facts.json` counts the built file.
 - Every document has the one public author name.
