@@ -22,6 +22,35 @@ def test_the_reserve_banks_calendars_agree() -> None:
 
 def test_the_two_long_ones_agree_to_the_end() -> None:
     long_ones = ("NYFD", "US-FEDWIRE-SECURITIES")
-    assert shared_days(long_ones)[-1] == "2060-12-31"
+    assert shared_days(long_ones)[-1] == "2099-12-31"
     first, second = (built_calendars()[identity] for identity in long_ones)
     assert [c["date"] for c in first["closures"]] == [c["date"] for c in second["closures"]]
+
+
+# Typed from paragraph 60.52 of the Federal Reserve's Financial Accounting Manual, January 2026.
+MANUAL = "https://www.federalreserve.gov/aboutthefed/chapter-6-reporting-requirements.htm"
+PATTERN = [
+    {"month": 1, "day": 1},
+    {"month": 1, "weekday": "monday", "n": 3},
+    {"month": 2, "weekday": "monday", "n": 3},
+    {"month": 5, "weekday": "monday"},  # the last one
+    {"month": 6, "day": 19},
+    {"month": 7, "day": 4},
+    {"month": 9, "weekday": "monday", "n": 1},
+    {"month": 10, "weekday": "monday", "n": 2},
+    {"month": 11, "day": 11},
+    {"month": 11, "weekday": "thursday", "n": 4},
+    {"month": 12, "day": 25},
+]
+
+
+def test_the_reserve_banks_rules_are_those_of_the_manual() -> None:
+    for identity in RESERVE_BANKS:
+        rules = built_calendars()[identity]["rules"]
+        assert [{f: r[f] for f in ("month", "day", "weekday", "n") if f in r}
+                for r in rules] == PATTERN, identity
+        assert {r["source_url"] for r in rules} == {MANUAL}
+        for rule in rules:  # Open on the Friday before a Saturday, closed on the Monday after a Sunday.
+            wanted = "fixed_with_sunday_observance" if "day" in rule else (
+                "nth_weekday" if "n" in rule else "last_weekday")
+            assert rule["rule"] == wanted, (identity, rule["name"])

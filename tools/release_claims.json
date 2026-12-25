@@ -1,9 +1,9 @@
 {
   "0.2.0": [
-    {"file": "calendars/EUTA.json", "contains": "\"2060-12-31\""},
-    {"file": "calendars/NYFD.json", "contains": "\"2060-12-31\""},
+    {"file": "calendars/EUTA.json", "contains": "\"2099-12-31\""},
+    {"file": "calendars/NYFD.json", "contains": "\"2099-12-31\""},
     {"file": "calendars/US-FEDWIRE-FUNDS.json", "contains": "\"recheck_date\": \"2027-06-30\""},
-    {"file": "calendars/US-FEDWIRE-SECURITIES.json", "contains": "\"2060-12-31\""},
+    {"file": "calendars/US-FEDWIRE-SECURITIES.json", "contains": "\"2099-12-31\""},
     {"file": "calendars/USGS.json", "contains": "\"early_close_time\": \"12:00\""},
     {"file": "calendars/US-SIFMA-SETTLEMENT.json", "contains": "\"unconfirmed\""},
     {"file": "tools/recurrence.py", "contains": "def easter_sunday"},
@@ -21,6 +21,9 @@
     {"file": "tools/gen_registry_release.py", "contains": "--check-newest-tag"},
     {"file": "docs/decisions/0004-shared-structure.md", "contains": "### D24"},
     {"file": "tools/check_release_claims.py", "contains": "checked for form only"},
+    {"file": "calendars/NYFD.json", "contains": "chapter-6-reporting-requirements.htm"},
+    {"file": "calendars/US-FEDWIRE-FUNDS.json", "contains": "chapter-6-reporting-requirements.htm"},
+    {"file": "docs/source-notes.md", "contains": "## The Reserve Banks' pattern"},
     {"file": "schema.json", "contains": "\"benchmark_publication\""},
     {"file": "tools/registry_meta.json", "contains": "\"schema_version\": \"1.1.0\""},
     {"file": "docs/decisions/0005-city-calendars-and-predictions.md", "contains": "### D31"},

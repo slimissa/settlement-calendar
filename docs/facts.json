@@ -2,7 +2,7 @@
   "calendars": 6,
   "entries": {
     "ad_hoc_closures": 1,
-    "closures": 1076,
+    "closures": 2114,
     "cutoffs": 0,
     "early_closes": 22,
     "operating_hours": 0,
@@ -13,7 +13,7 @@
   "evidence": {
     "predicted": 0,
     "published": 278,
-    "rule_derived": 814,
+    "rule_derived": 1852,
     "tentative": 1,
     "unconfirmed": 6
   },

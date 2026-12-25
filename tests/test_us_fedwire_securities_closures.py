@@ -42,6 +42,7 @@ def test_no_closure_on_a_weekend() -> None:
         ("2030-10-14", "published"),
         ("2032-07-05", "rule_derived"),  # Independence Day falls on a Sunday
         ("2060-09-06", "rule_derived"),  # Labor Day
+        ("2099-12-25", "rule_derived"),  # the last closed day of the range
     ],
 )
 def test_evidence(day: str, evidence: str) -> None:
@@ -50,7 +51,7 @@ def test_evidence(day: str, evidence: str) -> None:
 
 
 def test_range() -> None:
-    assert CALENDAR["generation_range"] == ["2025-01-01", "2060-12-31"]
+    assert CALENDAR["generation_range"] == ["2025-01-01", "2099-12-31"]
     assert is_business_day(CALENDAR, "2028-01-03")
     with pytest.raises(OutOfRange):
         ask(CALENDAR, "2024-12-31")

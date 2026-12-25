@@ -46,7 +46,9 @@ def test_no_closure_on_a_weekend() -> None:
         ("2031-05-26", "rule_derived"),  # last Monday of May
         ("2031-11-27", "rule_derived"),  # fourth Thursday of November
         ("2032-07-05", "rule_derived"),  # Independence Day falls on a Sunday
-        ("2060-11-25", "rule_derived"),  # the last closed day of the range
+        ("2060-11-25", "rule_derived"),
+        ("2076-05-25", "rule_derived"),  # Memorial Day, 50 years on
+        ("2099-12-25", "rule_derived"),  # the last closed day of the range
     ],
 )
 def test_evidence(day: str, evidence: str) -> None:
@@ -57,12 +59,12 @@ def test_each_year_cites_the_page_that_lists_it() -> None:
         archived = closure["source_url"].startswith("https://web.archive.org/")
         assert archived == closure["date"].startswith("2025-")
 def test_range() -> None:
-    assert CALENDAR["generation_range"] == ["2025-01-01", "2060-12-31"]
+    assert CALENDAR["generation_range"] == ["2025-01-01", "2099-12-31"]
     with pytest.raises(OutOfRange):
-        ask(CALENDAR, "2061-01-03")
+        ask(CALENDAR, "2100-01-04")
     spans = CALENDAR["verification"]["coverage"]["sources"]
     assert [(s["to"], s["evidence"], s["recheck_date"]) for s in spans] == [
         ("2025-12-31", "published", None),
         ("2030-12-31", "published", "2027-12-15"),
-        ("2060-12-31", "rule_derived", None),
+        ("2099-12-31", "rule_derived", None),
     ]

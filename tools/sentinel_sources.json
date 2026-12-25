@@ -43,6 +43,16 @@
       ]
     },
     {
+      "id": "authority-4341db078d37",
+      "kind": "authority",
+      "url": "https://www.federalreserve.gov/aboutthefed/chapter-6-reporting-requirements.htm",
+      "used_by": [
+        "calendars/NYFD.json",
+        "calendars/US-FEDWIRE-FUNDS.json",
+        "calendars/US-FEDWIRE-SECURITIES.json"
+      ]
+    },
+    {
       "id": "authority-52805c3bc0e0",
       "kind": "authority",
       "url": "https://www.frbservices.org/about/holiday-schedules/",

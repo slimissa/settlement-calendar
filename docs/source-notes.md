@@ -42,11 +42,35 @@ On six days, SIFMA recommends a full close and the Reserve Banks do not list a h
 | 2027-12-24 | Christmas Day | SIFMA's schedule | The Reserve Banks' schedule |
 | 2028-04-14 | Good Friday | SIFMA's schedule | The Reserve Banks' schedule |
 
-These pages do not say whether bonds settle on those days. A full close for trading does not prove that nothing
+SIFMA's and the Reserve Banks' pages do not say whether bonds settle on those days. A full close for trading does not prove that nothing
 settles, and an open Fedwire does not prove that the market settles.
 
 **`USGS` is closed on all six, as `published`.** `US-SIFMA-SETTLEMENT` is closed too, as `unconfirmed`: the
 answer carries a flag, and each date has a `recheck_date` by which it must be looked at again (D6, D17).
+
+## 2026-07-03: what DTC and NSCC say
+
+Two other documents speak about one of those six days. Both were read on 2026-12-25.
+
+| Source | What it says about 2026-07-03 |
+| --- | --- |
+| [DTC's schedule for 2026](https://www.dtcc.com/-/media/Files/pdf/2025/10/15/23036-25.pdf), a plan of 15 October 2025 | Open for limited settlement services, with the same mark as Good Friday, 2026-04-03 |
+| [NSCC's notice of 5 June 2026](https://www.dtcc.com/Globals/PDFs/2026/June/05/a9778) | Closed. Nothing settles in its netting service. DTC takes a limited set of delivery orders |
+
+**The day stays `unconfirmed`.** It looks like Good Friday, on which SIFMA said that settlement was not good, but
+neither text is SIFMA's advice on settlement.
+
+## The Reserve Banks' pattern
+
+The Reserve Banks' schedule lists dates, year by year. It does not say that a holiday is the third Monday of
+January. The Federal Reserve's own
+[accounting manual](https://www.federalreserve.gov/aboutthefed/chapter-6-reporting-requirements.htm), paragraph
+60.52, read on 2026-12-24, does. It gives the pattern of the eleven holidays and what happens on a Saturday and on a
+Sunday, and it names Fedwire Funds and Fedwire Securities among the services that stop.
+
+**The dates cite the schedule, and the rules cite the manual.** The rules give every date that the schedule lists
+from 2025 to 2030. The manual does not say since when a rule applies, so each rule starts with the calendar's
+range.
 
 ## Presidents Day 2028: a mark that names another country
 

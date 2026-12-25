@@ -10,15 +10,15 @@ The first data.
 
 ### Added
 
-- `EUTA`: TARGET closing days, 2025 to 2060. The European Central Bank lists 2026 to 2028; the other years follow
+- `EUTA`: TARGET closing days, 2025 to 2099. The European Central Bank lists 2026 to 2028; the other years follow
   its decision of 14 December 2000.
-- `NYFD` and `US-FEDWIRE-SECURITIES`, 2025 to 2060. The Reserve Banks list the years to 2030; the later ones follow
-  the same pattern.
+- `NYFD` and `US-FEDWIRE-SECURITIES`, 2025 to 2099. The Reserve Banks list the years to 2030; the later ones follow
+  the pattern in the Federal Reserve's own accounting manual. Every rule of the three Reserve Banks calendars cites it.
 - `US-FEDWIRE-FUNDS`, 2025 to 2027 only. The service is due to open on Sundays and weekday holidays in 2028 or
   2029, on a date not yet published.
 - `USGS`, 2025 to 2028: SIFMA's recommendations for trading, with their early closes.
 - `US-SIFMA-SETTLEMENT`, 2025 to 2028: the days on which U.S. dollar bonds settle. On 6 days SIFMA advises a full
-  trading close, the Reserve Banks are open, and no document read speaks about settlement. They are `unconfirmed`,
+  trading close, the Reserve Banks are open, and no document read gives its advice on settlement. They are `unconfirmed`,
   and count as closed with a flag.
 - Standing rules generate dates: `tools/recurrence.py`, with the seven rule types of the schema. In years the
   authority has not listed, the rules fill the calendar. In years it has, they check its list, and a

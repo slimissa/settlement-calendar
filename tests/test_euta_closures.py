@@ -28,7 +28,8 @@ EUTA = built_calendars()["EUTA"]
         ("2025-12-25", "rule_derived"),
         ("2025-12-26", "rule_derived"),
         ("2038-04-23", "rule_derived"),  # Good Friday in the year of the latest possible Easter
-        ("2060-12-26", "rule_derived"),  # a Sunday, the last closing day of the range
+        ("2060-12-26", "rule_derived"),  # a Sunday
+        ("2099-12-26", "rule_derived"),  # a Saturday, the last closing day of the range
     ],
 )
 def test_closing_days(day: str, evidence: str) -> None:
@@ -57,9 +58,9 @@ def test_open_days(day: str) -> None:
 
 def test_six_closing_days_every_year() -> None:
     dates = [closure["date"] for closure in EUTA["closures"]]
-    for year in range(2025, 2061):
+    for year in range(2025, 2100):
         assert sum(day.startswith(f"{year}-") for day in dates) == 6, year
-    assert len(dates) == 6 * 36
+    assert len(dates) == 6 * 75
 
 
 def test_closed_weekdays_are_exactly_the_closures() -> None:
@@ -70,8 +71,8 @@ def test_closed_weekdays_are_exactly_the_closures() -> None:
 
 
 def test_range() -> None:
-    assert EUTA["generation_range"] == ["2025-01-01", "2060-12-31"]
-    for day in ("2024-12-31", "2061-01-01"):
+    assert EUTA["generation_range"] == ["2025-01-01", "2099-12-31"]
+    for day in ("2024-12-31", "2100-01-01"):
         with pytest.raises(OutOfRange):
             ask(EUTA, day)
 
@@ -81,5 +82,5 @@ def test_the_list_is_read_again_before_it_ends() -> None:
     assert [(s["to"], s["evidence"], s["recheck_date"]) for s in spans] == [
         ("2025-12-31", "rule_derived", None),
         ("2028-12-31", "published", "2027-12-15"),
-        ("2060-12-31", "rule_derived", None),
+        ("2099-12-31", "rule_derived", None),
     ]

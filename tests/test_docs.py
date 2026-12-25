@@ -115,13 +115,14 @@ def built() -> dict[str, dict[str, Any]]:
 
 
 def test_source_notes_use_only_recorded_sources() -> None:
-    """Every link is a citation of the data, or the notice that ADR 0003 cites."""
+    """Every link is a citation or a note of the data, or the notice that ADR 0003 cites."""
     cited = {(entry["source_url"], entry["checked_on"])
              for _, entry in walk(built()) if "source_url" in entry}
     links = re.findall(r"\]\((https://[^)]+)\)", NOTES)
-    assert len(links) == 7
+    assert len(links) == 10
+    noted = " ".join(calendar["note"] for calendar in built().values())
     for link in links:
-        assert link in {url for url, _ in cited} or link in ADR3, link
+        assert link in {url for url, _ in cited} or link in ADR3 or link in noted, link
     table = rows(NOTES.split("\n## ")[0])
     assert len(table) == 5
     for _, document, read_on in table:

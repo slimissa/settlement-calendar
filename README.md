@@ -21,16 +21,16 @@ JSON that a schema describes: there is no wrapper and no export yet.
 | Newest release | 0.1.0 |
 | Schema version | 1.1.0 |
 | Calendars | 6 |
-| Closures | 1076 |
+| Closures | 2114 |
 | Gates | 22 |
 | Vendored sources | FpML 9.4.0, iso10383 1.2.0, iso3166 1.15.8, iso4217 1.9.7, qlf-sentinel 0.0.0 |
 
 | Calendar | Name | Authority | First day | Last day | Listed by the authority up to |
 | --- | --- | --- | --- | --- | --- |
-| [`EUTA`](calendars/EUTA.json) | TARGET closing days | European Central Bank | 2025-01-01 | 2060-12-31 | 2028-12-31 |
-| [`NYFD`](calendars/NYFD.json) | Federal Reserve Banks holiday schedule | Federal Reserve Bank of New York | 2025-01-01 | 2060-12-31 | 2030-12-31 |
+| [`EUTA`](calendars/EUTA.json) | TARGET closing days | European Central Bank | 2025-01-01 | 2099-12-31 | 2028-12-31 |
+| [`NYFD`](calendars/NYFD.json) | Federal Reserve Banks holiday schedule | Federal Reserve Bank of New York | 2025-01-01 | 2099-12-31 | 2030-12-31 |
 | [`US-FEDWIRE-FUNDS`](calendars/US-FEDWIRE-FUNDS.json) | Fedwire Funds Service operating days | Federal Reserve Banks | 2025-01-01 | 2027-12-31 | 2027-12-31 |
-| [`US-FEDWIRE-SECURITIES`](calendars/US-FEDWIRE-SECURITIES.json) | Fedwire Securities Service operating days | Federal Reserve Banks | 2025-01-01 | 2060-12-31 | 2030-12-31 |
+| [`US-FEDWIRE-SECURITIES`](calendars/US-FEDWIRE-SECURITIES.json) | Fedwire Securities Service operating days | Federal Reserve Banks | 2025-01-01 | 2099-12-31 | 2030-12-31 |
 | [`US-SIFMA-SETTLEMENT`](calendars/US-SIFMA-SETTLEMENT.json) | SIFMA U.S. settlement days | Securities Industry and Financial Markets Association | 2025-01-01 | 2028-12-31 | 2028-12-31 |
 | [`USGS`](calendars/USGS.json) | SIFMA U.S. trading recommendations | Securities Industry and Financial Markets Association | 2025-01-01 | 2028-12-31 | 2028-12-31 |
 
