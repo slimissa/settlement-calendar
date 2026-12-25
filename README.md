@@ -5,10 +5,10 @@
 ## What it is
 
 A registry of the days on which money and securities can move: the dated operating calendars of payment
-systems, securities settlement systems and market associations.
+systems, securities settlement systems and market associations, and the bank holidays of a city.
 
-It covers the euro area and the United States, and every date names the document it comes from. The data is plain
-JSON that a schema describes: there is no wrapper and no export yet.
+It covers the euro area, Japan and the United States, and every date names the document it comes from. The data
+is plain JSON that a schema describes: there is no wrapper and no export yet.
 
 ## At a glance
 
@@ -20,14 +20,16 @@ JSON that a schema describes: there is no wrapper and no export yet.
 | --- | --- |
 | Newest release | 0.1.0 |
 | Schema version | 1.1.0 |
-| Calendars | 6 |
-| Closures | 2114 |
+| Calendars | 8 |
+| Closures | 5182 |
 | Gates | 22 |
 | Vendored sources | FpML 9.4.0, iso10383 1.2.0, iso3166 1.15.8, iso4217 1.9.7, qlf-sentinel 0.0.0 |
 
 | Calendar | Name | Authority | First day | Last day | Listed by the authority up to |
 | --- | --- | --- | --- | --- | --- |
 | [`EUTA`](calendars/EUTA.json) | TARGET closing days | European Central Bank | 2025-01-01 | 2099-12-31 | 2028-12-31 |
+| [`JP-BOJNET`](calendars/JP-BOJNET.json) | BOJ-NET operating days | Bank of Japan | 2026-01-01 | 2099-12-31 | 2027-12-31 |
+| [`JPTO`](calendars/JPTO.json) | Tokyo bank holidays | Government of Japan | 2026-01-01 | 2099-12-31 | 2027-12-31 |
 | [`NYFD`](calendars/NYFD.json) | Federal Reserve Banks holiday schedule | Federal Reserve Bank of New York | 2025-01-01 | 2099-12-31 | 2030-12-31 |
 | [`US-FEDWIRE-FUNDS`](calendars/US-FEDWIRE-FUNDS.json) | Fedwire Funds Service operating days | Federal Reserve Banks | 2025-01-01 | 2027-12-31 | 2027-12-31 |
 | [`US-FEDWIRE-SECURITIES`](calendars/US-FEDWIRE-SECURITIES.json) | Fedwire Securities Service operating days | Federal Reserve Banks | 2025-01-01 | 2099-12-31 | 2030-12-31 |
@@ -36,8 +38,9 @@ JSON that a schema describes: there is no wrapper and no export yet.
 
 <!-- facts:end -->
 
-After the last column's date, a calendar follows the authority's standing rules, if it goes further. A question
-about a day outside a calendar's range must raise an error, never answer "open" or "closed".
+After the last column's date, a calendar that goes further follows the authority's standing rules, or holds
+predicted dates that are marked as such. A question about a day outside a calendar's range must raise an error,
+never answer "open" or "closed".
 
 ## Why a trading day is not a settlement day
 
@@ -55,7 +58,8 @@ Settlement days belong here.
 ## How to read a record
 
 Each calendar is one file, `calendars/<calendar_id>.json`. `settlement_calendar.json` is all of them, built into
-one file, with the dates that the standing rules give added. [schema.json](schema.json) describes every field.
+one file, with the dates that the standing rules and the predictions give added. [schema.json](schema.json)
+describes every field.
 
 Every date says where it comes from (`source_title`, `source_url`, `checked_on`), and three fields say what
 it is worth:
@@ -143,11 +147,14 @@ One check compares the snapshots with their pinned tags and needs the network. T
 
 ## Known limitations
 
-- Only the euro area and the United States are covered.
+- Only the euro area, Japan and the United States are covered.
 - There is no wrapper and no export. [Query semantics](docs/query_semantics.md) is a specification.
 - There are no operating hours and no cut-offs, only days.
-- Each calendar rests on one authority. No second source has been compared with it.
+- No calendar has been compared with a second source yet, such as another registry of calendars.
 - The years after an authority's list come from its standing rules. A rule cannot know a holiday created later.
+- The years of Tokyo after its list are predicted, which is weaker still: the days of the two equinoxes are
+  announced one year ahead, and a law can move a holiday.
+- For BOJ-NET, no document read says that funds transfers stop on the Bank of Japan's holidays. For bonds, one does.
 - Some dates are doubtful, because an authority calls them provisional or its documents do not settle the point.
   They are in the data, and flagged. [Source notes](docs/source-notes.md) says which, and why.
 - Fedwire Funds stops early on purpose: its operating days are due to change, on a date that is not published yet.

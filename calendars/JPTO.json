@@ -1,0 +1,511 @@
+{
+  "calendar_id": "JPTO",
+  "name": "Tokyo bank holidays",
+  "fpml_business_center": "JPTO",
+  "kind": "banking_day",
+  "authority": {
+    "name": "Government of Japan",
+    "mic": null,
+    "lei": null
+  },
+  "currencies": [
+    "JPY"
+  ],
+  "country_code": "JP",
+  "timezone": "Asia/Tokyo",
+  "generation_range": [
+    "2026-01-01",
+    "2099-12-31"
+  ],
+  "weekend": [
+    {
+      "effective_from": "2026-01-01",
+      "weekend_days": [
+        5,
+        6
+      ],
+      "source_title": "Holiday Schedule of the Bank",
+      "source_url": "https://www.boj.or.jp/en/about/outline/holi.htm",
+      "checked_on": "2026-12-24"
+    }
+  ],
+  "rules": [],
+  "closures": [
+    {
+      "date": "2026-01-01",
+      "name": "New Year's Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "「国民の祝日」について (About the national holidays)",
+      "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2026-01-02",
+      "name": "Bank holiday, 31 December to 3 January",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Order for Enforcement of the Banking Act (translation)",
+      "source_url": "https://www.japaneselawtranslation.go.jp/en/laws/view/3602/en",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2026-01-03",
+      "name": "Bank holiday, 31 December to 3 January",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Order for Enforcement of the Banking Act (translation)",
+      "source_url": "https://www.japaneselawtranslation.go.jp/en/laws/view/3602/en",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2026-01-12",
+      "name": "Coming of Age Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "「国民の祝日」について (About the national holidays)",
+      "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2026-02-11",
+      "name": "National Foundation Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "「国民の祝日」について (About the national holidays)",
+      "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2026-02-23",
+      "name": "The Emperor's Birthday",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "「国民の祝日」について (About the national holidays)",
+      "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2026-03-20",
+      "name": "Vernal Equinox Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "「国民の祝日」について (About the national holidays)",
+      "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2026-04-29",
+      "name": "Showa Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "「国民の祝日」について (About the national holidays)",
+      "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2026-05-03",
+      "name": "Constitution Memorial Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "「国民の祝日」について (About the national holidays)",
+      "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2026-05-04",
+      "name": "Greenery Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "「国民の祝日」について (About the national holidays)",
+      "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2026-05-05",
+      "name": "Children's Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "「国民の祝日」について (About the national holidays)",
+      "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2026-05-06",
+      "name": "Substitute holiday",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "「国民の祝日」について (About the national holidays)",
+      "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2026-07-20",
+      "name": "Marine Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "「国民の祝日」について (About the national holidays)",
+      "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2026-08-11",
+      "name": "Mountain Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "「国民の祝日」について (About the national holidays)",
+      "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2026-09-21",
+      "name": "Respect for the Aged Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "「国民の祝日」について (About the national holidays)",
+      "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2026-09-22",
+      "name": "Holiday between two national holidays",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "「国民の祝日」について (About the national holidays)",
+      "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2026-09-23",
+      "name": "Autumnal Equinox Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "「国民の祝日」について (About the national holidays)",
+      "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2026-10-12",
+      "name": "Sports Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "「国民の祝日」について (About the national holidays)",
+      "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2026-11-03",
+      "name": "Culture Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "「国民の祝日」について (About the national holidays)",
+      "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2026-11-23",
+      "name": "Labor Thanksgiving Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "「国民の祝日」について (About the national holidays)",
+      "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2026-12-31",
+      "name": "Bank holiday, 31 December to 3 January",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Order for Enforcement of the Banking Act (translation)",
+      "source_url": "https://www.japaneselawtranslation.go.jp/en/laws/view/3602/en",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "「国民の祝日」について (About the national holidays)",
+      "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2027-01-02",
+      "name": "Bank holiday, 31 December to 3 January",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Order for Enforcement of the Banking Act (translation)",
+      "source_url": "https://www.japaneselawtranslation.go.jp/en/laws/view/3602/en",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2027-01-03",
+      "name": "Bank holiday, 31 December to 3 January",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Order for Enforcement of the Banking Act (translation)",
+      "source_url": "https://www.japaneselawtranslation.go.jp/en/laws/view/3602/en",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2027-01-11",
+      "name": "Coming of Age Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "「国民の祝日」について (About the national holidays)",
+      "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2027-02-11",
+      "name": "National Foundation Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "「国民の祝日」について (About the national holidays)",
+      "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2027-02-23",
+      "name": "The Emperor's Birthday",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "「国民の祝日」について (About the national holidays)",
+      "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2027-03-21",
+      "name": "Vernal Equinox Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "「国民の祝日」について (About the national holidays)",
+      "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2027-03-22",
+      "name": "Substitute holiday",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "「国民の祝日」について (About the national holidays)",
+      "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2027-04-29",
+      "name": "Showa Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "「国民の祝日」について (About the national holidays)",
+      "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2027-05-03",
+      "name": "Constitution Memorial Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "「国民の祝日」について (About the national holidays)",
+      "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2027-05-04",
+      "name": "Greenery Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "「国民の祝日」について (About the national holidays)",
+      "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2027-05-05",
+      "name": "Children's Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "「国民の祝日」について (About the national holidays)",
+      "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2027-07-19",
+      "name": "Marine Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "「国民の祝日」について (About the national holidays)",
+      "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2027-08-11",
+      "name": "Mountain Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "「国民の祝日」について (About the national holidays)",
+      "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2027-09-20",
+      "name": "Respect for the Aged Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "「国民の祝日」について (About the national holidays)",
+      "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2027-09-23",
+      "name": "Autumnal Equinox Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "「国民の祝日」について (About the national holidays)",
+      "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2027-10-11",
+      "name": "Sports Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "「国民の祝日」について (About the national holidays)",
+      "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2027-11-03",
+      "name": "Culture Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "「国民の祝日」について (About the national holidays)",
+      "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2027-11-23",
+      "name": "Labor Thanksgiving Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "「国民の祝日」について (About the national holidays)",
+      "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2027-12-31",
+      "name": "Bank holiday, 31 December to 3 January",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "Order for Enforcement of the Banking Act (translation)",
+      "source_url": "https://www.japaneselawtranslation.go.jp/en/laws/view/3602/en",
+      "checked_on": "2026-12-24"
+    }
+  ],
+  "ad_hoc_closures": [],
+  "special_openings": [],
+  "early_closes": [],
+  "operating_hours": [],
+  "cutoffs": [],
+  "fetcher_status": "none",
+  "verification": {
+    "class": "single_source",
+    "basis": "curated",
+    "last_checked": "2026-12-24",
+    "reference_note": "No reference compared yet: the comparison with other calendars comes in session S3. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand.",
+    "coverage": {
+      "from": "2026-01-01",
+      "to": "2099-12-31",
+      "sources": [
+        {
+          "from": "2026-01-01",
+          "to": "2027-12-31",
+          "source": "Cabinet Office list for 2026 and 2027, and the Banking Act order",
+          "evidence": "published",
+          "documents": [
+            {
+              "source_title": "「国民の祝日」について (About the national holidays)",
+              "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+              "checked_on": "2026-12-24",
+              "covers_to": "2027-12-31"
+            },
+            {
+              "source_title": "Order for Enforcement of the Banking Act (translation)",
+              "source_url": "https://www.japaneselawtranslation.go.jp/en/laws/view/3602/en",
+              "checked_on": "2026-12-24",
+              "covers_to": "2099-12-31"
+            }
+          ],
+          "unconfirmed": [],
+          "contradicted_by": [],
+          "recheck_date": "2027-03-15"
+        },
+        {
+          "from": "2028-01-01",
+          "to": "2099-12-31",
+          "source": "The national holiday Act and the Banking Act order, applied to later years",
+          "evidence": "predicted",
+          "documents": [
+            {
+              "source_title": "「国民の祝日」について (About the national holidays)",
+              "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+              "checked_on": "2026-12-24",
+              "covers_to": "2027-12-31"
+            },
+            {
+              "source_title": "Order for Enforcement of the Banking Act (translation)",
+              "source_url": "https://www.japaneselawtranslation.go.jp/en/laws/view/3602/en",
+              "checked_on": "2026-12-24",
+              "covers_to": "2099-12-31"
+            }
+          ],
+          "unconfirmed": [],
+          "contradicted_by": [],
+          "recheck_date": "2027-03-15"
+        }
+      ]
+    },
+    "hours": []
+  },
+  "note": "Article 5 of the Order for Enforcement of the Banking Act closes banks on the holidays of the national holiday Act, from 31 December to 3 January, and on Saturdays (ADR 0005, D26). It does not name Sundays, so the weekend is cited to the Bank of Japan, which is closed on both days. Holidays that fall on a weekend are recorded, as in the authorities' lists. When a day is both a national holiday and a bank holiday, it has the name of the national holiday. Article 5 also lets one office of a bank close on other days, with the regulator's notice or approval; those are not here. The Cabinet Office's page is in Japanese. The English names of the national holidays, and of a day between two of them, are translations made here; \"Substitute holiday\" is the Bank of Japan's own English term. From 2028 the dates are predicted (ADR 0005, D27). The two equinoxes are announced each February for the next year, and a new law can move a holiday, as one did in 2020 and 2021. The range starts in 2026 because the lists that were read hold 2026 and 2027 only (ADR 0005, D29)."
+}

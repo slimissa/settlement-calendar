@@ -27,6 +27,13 @@ def test_the_two_long_ones_agree_to_the_end() -> None:
     assert [c["date"] for c in first["closures"]] == [c["date"] for c in second["closures"]]
 
 
+def test_the_two_tokyo_calendars_agree_to_the_end() -> None:
+    first, second = (built_calendars()[identity] for identity in ("JPTO", "JP-BOJNET"))
+    assert first["generation_range"] == second["generation_range"]
+    for field in ("date", "name", "evidence"):
+        assert [c[field] for c in first["closures"]] == [c[field] for c in second["closures"]]
+
+
 # Typed from paragraph 60.52 of the Federal Reserve's Financial Accounting Manual, January 2026.
 MANUAL = "https://www.federalreserve.gov/aboutthefed/chapter-6-reporting-requirements.htm"
 PATTERN = [

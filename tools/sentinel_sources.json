@@ -53,6 +53,14 @@
       ]
     },
     {
+      "id": "authority-466a992ecc3e",
+      "kind": "authority",
+      "url": "https://www.boj.or.jp/en/paym/bojnet/net_forum/rel140527a.pdf",
+      "used_by": [
+        "calendars/JP-BOJNET.json"
+      ]
+    },
+    {
       "id": "authority-52805c3bc0e0",
       "kind": "authority",
       "url": "https://www.frbservices.org/about/holiday-schedules/",
@@ -71,6 +79,22 @@
         "calendars/NYFD.json",
         "calendars/US-FEDWIRE-FUNDS.json",
         "calendars/US-FEDWIRE-SECURITIES.json"
+      ]
+    },
+    {
+      "id": "authority-783b51dff498",
+      "kind": "authority",
+      "url": "https://www.boj.or.jp/en/paym/jgb_bes/data/fyoryo01.pdf",
+      "used_by": [
+        "calendars/JP-BOJNET.json"
+      ]
+    },
+    {
+      "id": "authority-8b8a7f17173e",
+      "kind": "authority",
+      "url": "https://www.japaneselawtranslation.go.jp/en/laws/view/3602/en",
+      "used_by": [
+        "calendars/JPTO.json"
       ]
     },
     {
@@ -102,6 +126,14 @@
       ]
     },
     {
+      "id": "authority-e71f469eb313",
+      "kind": "authority",
+      "url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "used_by": [
+        "calendars/JPTO.json"
+      ]
+    },
+    {
       "id": "authority-e7da57239e2f",
       "kind": "authority",
       "url": "https://web.archive.org/web/20250527141302/https://www.frbservices.org/about/holiday-schedules",
@@ -110,6 +142,15 @@
         "calendars/US-FEDWIRE-FUNDS.json",
         "calendars/US-FEDWIRE-SECURITIES.json",
         "calendars/US-SIFMA-SETTLEMENT.json"
+      ]
+    },
+    {
+      "id": "authority-f72cd1ee7fb4",
+      "kind": "authority",
+      "url": "https://www.boj.or.jp/en/about/outline/holi.htm",
+      "used_by": [
+        "calendars/JP-BOJNET.json",
+        "calendars/JPTO.json"
       ]
     },
     {

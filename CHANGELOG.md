@@ -37,6 +37,9 @@ The first data.
 - ADR 0004: the outer structure shared with fin-conventions.
 - Schema 1.1.0: `kind` accepts `benchmark_publication`, for the days on which a benchmark has a rate. Rule V13
   checks the id of such a calendar. No calendar uses it yet, and every file valid under 1.0.0 stays valid.
+- `JPTO`, the bank holidays of Tokyo, and `JP-BOJNET`, the days on which the Bank of Japan's system does not run,
+  2026 to 2099. The authorities list 2026 and 2027; the later years are predicted. The list for 2028 is due in
+  February 2027.
 - Predicted dates for Tokyo: `tools/predict.py` computes the years after the authority's list. They are marked
   `predicted`, with a reason and a confidence, because an announcement can change them.
 - The closed weekdays of Tokyo in 2026 and 2027, typed by hand from the authorities' pages before the calendars

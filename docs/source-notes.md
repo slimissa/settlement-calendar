@@ -112,3 +112,31 @@ read on 2026-12-23, says that the Reserve Banks close on all Saturdays and Sunda
 
 **`USGS` and `US-SIFMA-SETTLEMENT` cite that page for their weekend**, and their `note` says so. It is the service
 on which these securities settle, not a statement by SIFMA.
+
+## Tokyo: a holiday law, and a text that closes banks
+
+The [Cabinet Office's page](https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html), read on 2026-12-24 and in
+Japanese, lists the national holidays of 2026 and 2027 and gives the text of the Act. That does not close a bank.
+Article 5 of the
+[Order for Enforcement of the Banking Act](https://www.japaneselawtranslation.go.jp/en/laws/view/3602/en), read the
+same day in translation, does: it names the holidays of the Act, 31 December to 3 January, and Saturdays. It does
+not name Sundays.
+
+- **The dates** cite the page for a national holiday and the Order for the other days.
+- **The weekend** cites the Bank of Japan, which is closed on Saturdays and Sundays.
+- **The names** in English are translations made here, because the page is in Japanese.
+- **From 2028 the dates are predicted.** The page says that the equinoxes are announced each February for the next
+  year. It also shows that a special law moved three holidays in 2020 and in 2021. No prediction can know that.
+
+## BOJ-NET: a tie for bonds, and none for funds
+
+The [Bank of Japan's schedule](https://www.boj.or.jp/en/about/outline/holi.htm), read on 2026-12-24, lists the days
+on which its offices are closed. Two more of its documents, both read on 2026-12-25, speak about its system:
+
+| Document | What it says |
+| --- | --- |
+| [Regulations on the book-entry system](https://www.boj.or.jp/en/paym/jgb_bes/data/fyoryo01.pdf), Article 4 | The holidays for government bonds are the holidays of the Bank. The Bank may close on another day, or open on a holiday |
+| [Notice of 27 May 2014](https://www.boj.or.jp/en/paym/bojnet/net_forum/rel140527a.pdf) | Hours for funds and for bonds on "regular business days", which it does not define |
+
+**`JP-BOJNET` has the holidays of the Bank for both services.** For bonds, a document says so. For funds
+transfers, none that was read does, and the calendar's `note` says that.
