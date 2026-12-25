@@ -35,7 +35,7 @@ it. Letting one of the two win in silence would hide that.
 
 The Federal Reserve plans to open the Fedwire Funds Service on Sundays and on weekday holidays in 2028 or 2029
 ([Board, 9 October 2025](https://www.federalreserve.gov/newsevents/pressreleases/files/other20251009a1.pdf)).
-It has not published the date. The last coverage span carries `recheck_date: 2027-06-30`. When the Reserve
+It has not published the date ([source notes](../source-notes.md#fedwire-funds-after-2027)). The last coverage span carries `recheck_date: 2027-06-30`. When the Reserve
 Banks publish the date, a second dated `weekend` entry is added and the range is extended. No date is invented
 before that.
 
@@ -59,6 +59,10 @@ in three groups:
 SIFMA's early closes are not recorded here, because SIFMA says that they do not move the closing time for
 settlements.
 
+What each document says is in the source notes, for
+[Good Friday 2026](../source-notes.md#good-friday-2026-trading-and-settlement-differ) and for
+[the days of group 3](../source-notes.md#full-closes-on-days-when-the-reserve-banks-are-open).
+
 **Why:** on 2026-04-03 SIFMA recommended an early close for trading and no settlement. One calendar cannot hold
 both answers, because rule V7 refuses an early close on a closed day. Group 3 counts as closed, with a flag
 (D6), until a document settles it.
@@ -68,7 +72,7 @@ both answers, because rule V7 refuses an early close on a closed day. Group 3 co
 A closing day that the authority lists on a weekend is recorded on that date when the authority says that the
 system is closed **that day**, as the European Central Bank does for TARGET. When the authority says that a
 Saturday holiday is not observed, as the Reserve Banks do, there is no entry, and the calendar's `note` says
-so.
+so. [Two dates of 2028](../source-notes.md#a-holiday-on-a-saturday) show the difference.
 
 **Why:** the record follows the authority's own words. The answer to `is_business_day` is the same either way.
 
@@ -89,7 +93,8 @@ old list, so the list has its own recheck date.
 
 A date that the authority marks as tentative is recorded as `tentative`, even when the reason it gives looks
 like a mistake. The case is `USGS` on 2028-02-21: SIFMA's U.S. list makes it subject to confirmation by the
-Bank of Japan. The calendar's `note` says that the Reserve Banks list the same day as a holiday.
+Bank of Japan. The calendar's `note` says that the Reserve Banks list the same day as a holiday
+([source notes](../source-notes.md#presidents-day-2028-a-mark-that-names-another-country)).
 
 **Why:** the registry records what the authority says, and leaves the doubt visible. Correcting an authority
 is guessing.

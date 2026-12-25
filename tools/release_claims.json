@@ -25,7 +25,9 @@
     {"file": "README.md", "contains": "<!-- facts:start -->"},
     {"file": "README.md", "contains": "| [`US-SIFMA-SETTLEMENT`](calendars/US-SIFMA-SETTLEMENT.json) |"},
     {"file": "README.md", "contains": "## Known limitations"},
-    {"file": "README.md", "absent": "not released yet"}
+    {"file": "README.md", "absent": "not released yet"},
+    {"file": "docs/source-notes.md", "contains": "## Good Friday 2026: trading and settlement differ"},
+    {"file": "tools/gen_registry_release.py", "contains": "\"docs/source-notes.md\""}
   ],
   "0.1.0": [
     {"file": "settlement_calendar.json", "contains": "\"calendars\": []"},

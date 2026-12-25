@@ -7,11 +7,14 @@ import re
 from pathlib import Path
 from typing import Any
 
+from common import walk
+
 ROOT = Path(__file__).resolve().parent.parent
 ADR = (ROOT / "docs/decisions/0001-registry-charter.md").read_text(encoding="utf-8")
 ADR2 = (ROOT / "docs/decisions/0002-schema-corrections-before-release.md").read_text("utf-8")
 ADR3 = (ROOT / "docs/decisions/0003-recurrence-and-first-calendars.md").read_text("utf-8")
 ADR4 = (ROOT / "docs/decisions/0004-shared-structure.md").read_text("utf-8")
+NOTES = (ROOT / "docs/source-notes.md").read_text(encoding="utf-8")
 README = (ROOT / "README.md").read_text(encoding="utf-8")
 RECURRENCE = (ROOT / "docs/recurrence_rules.md").read_text(encoding="utf-8")
 SEMANTICS = (ROOT / "docs/query_semantics.md").read_text(encoding="utf-8")
@@ -96,6 +99,32 @@ def test_adr_0004_records_its_decisions_and_the_manifest() -> None:
     keys = json.loads((ROOT / "registry_release.schema.json").read_text("utf-8"))["required"]
     listed = re.search(r"are exactly those of fin-conventions: (.+?)\.\n", parts[0], re.DOTALL)
     assert listed is not None and re.findall(r"`(\w+)`", listed[1]) == keys
+
+
+def built() -> dict[str, dict[str, Any]]:
+    data = json.loads((ROOT / "settlement_calendar.json").read_text(encoding="utf-8"))
+    return {calendar["calendar_id"]: calendar for calendar in data["calendars"]}
+
+
+def test_source_notes_use_only_recorded_sources() -> None:
+    """Every link is a citation of the data, or the notice that ADR 0003 cites."""
+    cited = {(entry["source_url"], entry["checked_on"])
+             for _, entry in walk(built()) if "source_url" in entry}
+    links = re.findall(r"\]\((https://[^)]+)\)", NOTES)
+    assert len(links) == 7
+    for link in links:
+        assert link in {url for url, _ in cited} or link in ADR3, link
+    table = rows(NOTES.split("\n## ")[0])
+    assert len(table) == 5
+    for _, document, read_on in table:
+        assert (re.findall(r"\((https://[^)]+)\)", document)[0], read_on) in cited, document
+
+
+def test_source_notes_list_the_unconfirmed_days() -> None:
+    listed = {row[0] for row in rows(section(
+        NOTES, "## Full closes on days when the Reserve Banks are open"))}
+    closures = built()["US-SIFMA-SETTLEMENT"]["closures"]
+    assert listed == {c["date"] for c in closures if c["evidence"] == "unconfirmed"}
 
 
 def test_readme_names_every_gate() -> None:

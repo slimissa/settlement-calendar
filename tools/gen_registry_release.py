@@ -62,6 +62,7 @@ FILES = {
     "settlement_calendar.json": 1,
     SCHEMA: None,
     "docs/query_semantics.md": None,
+    "docs/source-notes.md": None,
     "LICENSE": None,
     "NOTICE": None,
     "VERSION": None,

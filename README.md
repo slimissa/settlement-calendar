@@ -102,6 +102,7 @@ examples show the form of the ids; these calendars are not in the registry yet.
 | `scripts/release.sh` | The release |
 | [docs/query_semantics.md](docs/query_semantics.md) | What each question means |
 | [docs/recurrence_rules.md](docs/recurrence_rules.md) | How a standing rule becomes dates |
+| [docs/source-notes.md](docs/source-notes.md) | Where sources disagree or leave a gap, and what the registry does |
 | [docs/decisions/](docs/decisions/) | The decisions, with their reasons |
 | [docs/DESIGN.md](docs/DESIGN.md), [docs/ROADMAP.md](docs/ROADMAP.md) | The original design, and the plan |
 | [docs/RELEASE_PATTERN.md](docs/RELEASE_PATTERN.md) | How a release is made |
@@ -147,7 +148,7 @@ One check compares the snapshots with their pinned tags and needs the network. T
 - Each calendar rests on one authority. No second source has been compared with it.
 - The years after an authority's list come from its standing rules. A rule cannot know a holiday created later.
 - Some dates are doubtful, because an authority calls them provisional or its documents do not settle the point.
-  They are in the data, and flagged.
+  They are in the data, and flagged. [Source notes](docs/source-notes.md) says which, and why.
 - Fedwire Funds stops early on purpose: its operating days are due to change, on a date that is not published yet.
 - SIFMA has two calendars, because its advice for trading and for settlement can differ on one day: on Good Friday
   2026-04-03 it advised an early close for trading, and no settlement.

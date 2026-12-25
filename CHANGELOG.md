@@ -30,6 +30,7 @@ The first data.
   only when the codes differ.
 - `gen_registry_release.py --check-tag` and `--check-newest-tag` compare a release with its manifest. A daily job
   runs the second.
+- `docs/source-notes.md`: where the sources disagree or leave a gap, and what the registry does in each case.
 - ADR 0004: the outer structure shared with fin-conventions.
 
 ### Changed
@@ -39,7 +40,7 @@ The first data.
 - Every document has the one public author name.
 - The country and market lists come from iso3166 v1.15.7 and iso10383 v1.2.0. Their codes are the same.
 - `registry_release.json` has the format of fin-conventions. `commit`, `tag_object` and `distribution` are gone,
-  and it also lists the licence, the notices, the query semantics and its own schema (ADR 0004).
+  and it also lists the licence, the notices, the query semantics, the source notes and its own schema (ADR 0004).
 - The README has the structure of fin-conventions. Its numbers and its list of calendars are computed from the
   data, and it states the known limitations.
 - This changelog follows Keep a Changelog. The claims of the next version are checked on every change. Those of
