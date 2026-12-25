@@ -170,3 +170,27 @@ New Year's Day would stay closed. Both pages were read on 2026-12-24.
 
 **`GB-CHAPS` ends on 2028-12-31**, and a question about a later day raises an error (D4, D28). The paper is a proposal,
 so no later day is recorded, open or closed.
+
+## New York: banks may close, and none has to
+
+The Department of Financial Services lists the days on which banks may be closed, one page a year. The pages for
+[2025](https://www.dfs.ny.gov/industry-guidance/bank-holidays-2025) and
+[2026](https://www.dfs.ny.gov/industry-guidance/bank_holidays_2026) were read on 2026-12-25, in translation, and the one
+for [2027](https://www.dfs.ny.gov/industry-guidance/bank_holidays_2027) on 2026-12-23. The days come from
+[section 24](https://www.nysenate.gov/legislation/laws/GCN/24) of the General Construction Law, and
+[section 24-a](https://www.nysenate.gov/legislation/laws/GCN/24-A) speaks about the closing of banks. Both sections were
+read on 2026-12-24. They leave the choice to each bank.
+
+| Day | The State's list | `USNY` |
+| --- | --- | --- |
+| Lincoln's Birthday, 12 February | Listed, and marked as a day on which the Reserve Bank is open | Open |
+| Election Day, in November | Listed, with the same mark | Open |
+| The other eleven | Listed | Closed |
+| Flag Day, a Sunday in June | In the law, and not on the list | No entry |
+
+**`USNY` holds the eleven days** (D31). A holiday on a Saturday is recorded on the Saturday, as the State lists it, and
+one on a Sunday on the Monday. Every weekday that is closed in `USNY` is closed in `NYFD`, and the reverse, in the
+whole range.
+
+**The weekend cites section 24-a.** It lets a bank close on Saturdays. It does not say that banks are closed on Sundays:
+it only keeps a transaction made on a Sunday valid.

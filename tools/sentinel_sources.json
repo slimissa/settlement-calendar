@@ -26,6 +26,14 @@
       ]
     },
     {
+      "id": "authority-2675b26a4b20",
+      "kind": "authority",
+      "url": "https://www.dfs.ny.gov/industry-guidance/bank_holidays_2027",
+      "used_by": [
+        "calendars/USNY.json"
+      ]
+    },
+    {
       "id": "authority-2e3191816c4c",
       "kind": "authority",
       "url": "https://www.sifma.org/resources/guides-playbooks/holiday-schedule",
@@ -91,6 +99,14 @@
       ]
     },
     {
+      "id": "authority-5ace5e5002d7",
+      "kind": "authority",
+      "url": "https://www.nysenate.gov/legislation/laws/GCN/24-A",
+      "used_by": [
+        "calendars/USNY.json"
+      ]
+    },
+    {
       "id": "authority-783b51dff498",
       "kind": "authority",
       "url": "https://www.boj.or.jp/en/paym/jgb_bes/data/fyoryo01.pdf",
@@ -115,6 +131,22 @@
         "calendars/US-FEDWIRE-SECURITIES.json",
         "calendars/US-SIFMA-SETTLEMENT.json",
         "calendars/USGS.json"
+      ]
+    },
+    {
+      "id": "authority-b78af0401148",
+      "kind": "authority",
+      "url": "https://www.dfs.ny.gov/industry-guidance/bank-holidays-2025",
+      "used_by": [
+        "calendars/USNY.json"
+      ]
+    },
+    {
+      "id": "authority-c2fb995d3158",
+      "kind": "authority",
+      "url": "https://www.dfs.ny.gov/industry-guidance/bank_holidays_2026",
+      "used_by": [
+        "calendars/USNY.json"
       ]
     },
     {
@@ -168,6 +200,14 @@
       "used_by": [
         "calendars/JP-BOJNET.json",
         "calendars/JPTO.json"
+      ]
+    },
+    {
+      "id": "authority-f79398326498",
+      "kind": "authority",
+      "url": "https://www.nysenate.gov/legislation/laws/GCN/24",
+      "used_by": [
+        "calendars/USNY.json"
       ]
     },
     {

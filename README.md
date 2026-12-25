@@ -20,8 +20,8 @@ from. The data is plain JSON that a schema describes: there is no wrapper and no
 | --- | --- |
 | Newest release | 0.1.0 |
 | Schema version | 1.1.0 |
-| Calendars | 10 |
-| Closures | 5814 |
+| Calendars | 11 |
+| Closures | 6639 |
 | Gates | 22 |
 | Vendored sources | FpML 9.4.0, iso10383 1.2.0, iso3166 1.15.8, iso4217 1.9.7, qlf-sentinel 0.0.0 |
 
@@ -37,6 +37,7 @@ from. The data is plain JSON that a schema describes: there is no wrapper and no
 | [`US-FEDWIRE-SECURITIES`](calendars/US-FEDWIRE-SECURITIES.json) | Fedwire Securities Service operating days | Federal Reserve Banks | 2025-01-01 | 2099-12-31 | 2030-12-31 |
 | [`US-SIFMA-SETTLEMENT`](calendars/US-SIFMA-SETTLEMENT.json) | SIFMA U.S. settlement days | Securities Industry and Financial Markets Association | 2025-01-01 | 2028-12-31 | 2028-12-31 |
 | [`USGS`](calendars/USGS.json) | SIFMA U.S. trading recommendations | Securities Industry and Financial Markets Association | 2025-01-01 | 2028-12-31 | 2028-12-31 |
+| [`USNY`](calendars/USNY.json) | New York bank holidays | New York State Department of Financial Services | 2025-01-01 | 2099-12-31 | 2027-12-31 |
 
 <!-- facts:end -->
 
@@ -156,6 +157,8 @@ One check compares the snapshots with their pinned tags and needs the network. T
 - The years of a city after its list are predicted, which is weaker still. A proclamation can move a holiday of
   London. For Tokyo, the days of the two equinoxes are announced one year ahead, and a law can move a holiday.
 - For BOJ-NET, no document read says that funds transfers stop on the Bank of Japan's holidays. For bonds, one does.
+- New York law lets banks close, and never makes them. `USNY` says when they may close and the Reserve Bank does, not
+  what one bank decides.
 - Some dates are doubtful, because an authority calls them provisional or its documents do not settle the point.
   They are in the data, and flagged. [Source notes](docs/source-notes.md) says which, and why.
 - Fedwire Funds and CHAPS stop early on purpose: their operating days are due to change, or may change, on a date

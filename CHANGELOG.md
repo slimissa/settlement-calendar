@@ -38,6 +38,8 @@ The first data.
 - Schema 1.1.0: `kind` accepts `benchmark_publication`, for the days on which a benchmark has a rate. Rule V13
   checks the id of such a calendar. No calendar uses it yet, and every file valid under 1.0.0 stays valid.
 - `GBLO`, the bank holidays of London, 2025 to 2099. GOV.UK lists the years to 2029; the later ones are predicted.
+- `USNY`, the bank holidays of New York, 2025 to 2099: the days that the State lists and on which the New York
+  Reserve Bank is closed. The State lists the years to 2027; the later ones are predicted.
 - `GB-CHAPS`, the days on which CHAPS does not run, 2025 to 2028 only. The Bank of England proposes to settle on
   a weekend day and on most bank holidays, from 2029 at the earliest.
 - `JPTO`, the bank holidays of Tokyo, and `JP-BOJNET`, the days on which the Bank of Japan's system does not run,

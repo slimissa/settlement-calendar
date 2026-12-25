@@ -25,6 +25,8 @@
     {"file": "calendars/US-FEDWIRE-FUNDS.json", "contains": "chapter-6-reporting-requirements.htm"},
     {"file": "docs/source-notes.md", "contains": "## The Reserve Banks' pattern"},
     {"file": "calendars/GBLO.json", "contains": "\"2099-12-31\""},
+    {"file": "calendars/USNY.json", "contains": "Columbus Day/Indigenous People's Day"},
+    {"file": "docs/source-notes.md", "contains": "## New York: banks may close, and none has to"},
     {"file": "calendars/GB-CHAPS.json", "contains": "\"recheck_date\": \"2027-06-30\""},
     {"file": "docs/source-notes.md", "contains": "## CHAPS after 2028"},
     {"file": "calendars/JPTO.json", "contains": "\"recheck_date\": \"2027-03-15\""},

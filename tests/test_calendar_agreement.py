@@ -43,6 +43,15 @@ def test_the_two_london_calendars_agree_while_both_run() -> None:
         assert is_business_day(first, day) == is_business_day(second, day), day
 
 
+def test_new_york_banks_close_with_the_reserve_bank() -> None:
+    """USNY also records Saturdays, as the State does, and no answer differs."""
+    pair = ("USNY", "NYFD")
+    compared = shared_days(pair)
+    assert (compared[0], compared[-1]) == ("2025-01-01", "2099-12-31")
+    first, second = (built_calendars()[identity] for identity in pair)
+    assert [d for d in compared if is_business_day(first, d) != is_business_day(second, d)] == []
+
+
 # Typed from paragraph 60.52 of the Federal Reserve's Financial Accounting Manual, January 2026.
 MANUAL = "https://www.federalreserve.gov/aboutthefed/chapter-6-reporting-requirements.htm"
 PATTERN = [
