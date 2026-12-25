@@ -50,6 +50,10 @@ The weekend is Saturday and Sunday in this table.
 - **No rule adjusts for another weekend,** such as Friday and Saturday. A calendar that needs it must first
   extend the engine.
 
+`tests/test_properties.py` checks what must hold for any rule: for example, a span cut in two gives the same dates
+as the whole span, and no rule moves a holiday further than this table says. The gate tries the same examples
+every time, and a weekly workflow tries many more, at random.
+
 ## The edges
 
 - `effective_from` and `effective_to` are both inclusive. They apply to the date the rule gives, after it has

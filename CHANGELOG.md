@@ -30,6 +30,8 @@ The first data.
   only when the codes differ.
 - `gen_registry_release.py --check-tag` and `--check-newest-tag` compare a release with its manifest. A daily job
   runs the second.
+- Property tests of every recurrence rule. The gate tries the same examples on every push, and a weekly workflow
+  tries many more, at random. They need one new development dependency, `hypothesis`.
 - `docs/source-notes.md`: where the sources disagree or leave a gap, and what the registry does in each case.
 - ADR 0004: the outer structure shared with fin-conventions.
 

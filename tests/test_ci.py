@@ -13,6 +13,7 @@ FOLDER = ROOT / ".github/workflows"
 WORKFLOWS = {path.name: path.read_text(encoding="utf-8") for path in sorted(FOLDER.iterdir())}
 VALIDATE = WORKFLOWS["validate.yml"]
 SCHEDULED = WORKFLOWS["scheduled-checks.yml"]
+WEEKLY = WORKFLOWS["property-tests.yml"]
 MAKEFILE = (ROOT / "Makefile").read_text(encoding="utf-8")
 INSTALL = "python3 -m pip install -r requirements-dev.txt -c constraints.txt"
 AUDIT = [
@@ -99,6 +100,16 @@ def test_the_schedule_runs_every_date_driven_check() -> None:
     assert len(driven) == 3
     assert set(commands(jobs(SCHEDULED)["dates"])) == driven
     assert '  schedule:\n    - cron: "17 4 * * *"\n  workflow_dispatch:\n' in SCHEDULED
+
+
+def test_the_weekly_workflow_runs_the_property_tests() -> None:
+    assert set(jobs(WEEKLY)) == {"properties"}
+    assert commands(jobs(WEEKLY)["properties"]) == [
+        INSTALL, "python3 -m pytest -q tests/test_properties.py",
+    ]
+    assert "\n          HYPOTHESIS_PROFILE: weekly\n" in WEEKLY
+    assert all("HYPOTHESIS_PROFILE" not in text for text in (VALIDATE, SCHEDULED, MAKEFILE))
+    assert '\non:\n  schedule:\n    - cron: "41 4 * * 2"\n  workflow_dispatch:\n\n' in WEEKLY
 
 
 def test_only_validate_runs_on_a_push() -> None:

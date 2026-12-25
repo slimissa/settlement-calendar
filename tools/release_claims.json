@@ -27,7 +27,10 @@
     {"file": "README.md", "contains": "## Known limitations"},
     {"file": "README.md", "absent": "not released yet"},
     {"file": "docs/source-notes.md", "contains": "## Good Friday 2026: trading and settlement differ"},
-    {"file": "tools/gen_registry_release.py", "contains": "\"docs/source-notes.md\""}
+    {"file": "tools/gen_registry_release.py", "contains": "\"docs/source-notes.md\""},
+    {"file": "tests/test_properties.py", "contains": "def test_a_span_cut_in_two_gives_the_same_dates"},
+    {"file": ".github/workflows/property-tests.yml", "contains": "HYPOTHESIS_PROFILE: weekly"},
+    {"file": "constraints.txt", "contains": "hypothesis==6.177.3"}
   ],
   "0.1.0": [
     {"file": "settlement_calendar.json", "contains": "\"calendars\": []"},

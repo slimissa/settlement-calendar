@@ -124,11 +124,11 @@ The codes in a calendar are checked against 3 registry snapshots (currencies, co
 | `check_mojibake.py`, `check_author_name.py`, `check_doc_links.py`, `check_rules_refs.py` | The documents are readable, and what they point to exists |
 | `check_changelog_order.py`, `check_release_claims.py`, `check_version_consistency.py` | The version is the same everywhere, and what a release claims is true of its files |
 | `gen_sentinel_sources.py` | The list of sources to watch is complete |
-| `pytest` | Closed days typed by hand from the authorities' pages agree with the calendars, and every check can fail |
+| `pytest` | Closed days typed by hand from the authorities' pages agree with the calendars, every recurrence rule keeps its properties, and every check can fail |
 
 Some things change on days when nobody pushes. Every day, a workflow repeats the checks that depend on the date,
 audits the dependencies, looks for a sibling registry whose newer release has different codes, and compares the
-newest release with its manifest.
+newest release with its manifest. Every week, another one tries the recurrence rules on many random examples.
 
 To run the gate, with Python 3.12:
 

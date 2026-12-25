@@ -1,0 +1,35 @@
+name: property-tests
+
+# The gate tries the same examples on every push. This tries many more, and other ones each week, so
+# that a random seed can never turn a push red.
+on:
+  schedule:
+    - cron: "41 4 * * 2"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  properties:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+
+      - name: Install the pinned dependencies
+        run: python3 -m pip install -r requirements-dev.txt -c constraints.txt
+
+      # A failing example is printed with what is needed to repeat it.
+      - name: Run the property tests on many random rules
+        run: python3 -m pytest -q tests/test_properties.py
+        env:
+          HYPOTHESIS_PROFILE: weekly
