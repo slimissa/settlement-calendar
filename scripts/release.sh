@@ -9,7 +9,8 @@
 #   1  preconditions   E1, E2   nothing is written before they all hold
 #   2  version sites   E3
 #   3  regenerate      E4       several generators, then the gate compares the results
-#   4  gate            E5       every gate in tools/sentinel_gates.json, and the release claims
+#   4  gate            E5       every gate in tools/sentinel_gates.json, the release claims, and the
+#                               manifest, which nothing else writes or compares (D22)
 #   5  commit, push
 #   6  poll CI         E6, E7   validate.yml is the only workflow that runs on a push
 #   7  tag, push       E8

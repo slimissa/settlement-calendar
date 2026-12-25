@@ -1,4 +1,7 @@
-"""qlf-sentinel's client contract: the release manifest, the gates, the sources, the consumers."""
+"""qlf-sentinel's client contract: the gates, the sources and the consumers.
+
+The release manifest, CC-1, is in test_gen_registry_release.py.
+"""
 
 from __future__ import annotations
 
@@ -6,105 +9,23 @@ import re
 from pathlib import Path
 from typing import Any
 
-import gen_registry_release
 import gen_sentinel_sources
 import jsonschema
 import pytest
 import repo_tree
-import update_facts
-from common import sha256
 from repo_tree import COMPLETE, MINIMAL, read, write
 
 ROOT = Path(__file__).resolve().parent.parent
-Capture = pytest.CaptureFixture[str]
 
 
 @pytest.fixture
 def tree(tmp_path: Path) -> Path:
-    """The small repository, with one vendored file, a changelog and its facts."""
+    """The small repository, with one vendored file."""
     root = repo_tree.build(tmp_path / "repo")
-    schema = (ROOT / "registry_release.schema.json").read_text(encoding="utf-8")
-    (root / "registry_release.schema.json").write_text(schema, encoding="utf-8")
-    vendored = (root / "tools/iso4217_snapshot.json").read_bytes()
     write(root / "tools/iso4217_snapshot.meta.json", {"meta": {
-        "source": "iso4217", "source_version": "1.0.0", "vendored_at": "2050-01-02",
-        "review_by": "2050-03-01", "source_url": "https://example.org/iso4217.json",
-        "snapshot_sha256": sha256(vendored),
+        "source": "iso4217", "source_url": "https://example.org/iso4217.json",
     }})
-    changelog(root, "[0.1.0] - unreleased")
-    assert update_facts.main(["--root", str(root)]) == 0
     return root
-
-
-def changelog(root: Path, heading: str) -> None:
-    (root / "CHANGELOG.md").write_text(f"## {heading}\n\n- Text.\n", encoding="utf-8")
-
-
-# --- CC-1: gen_registry_release.py ----------------------------------------------------------
-
-
-def release(root: Path, *args: str) -> int:
-    return gen_registry_release.main(["--root", str(root), *args])
-
-
-def test_release_manifest_describes_the_files(tree: Path) -> None:
-    assert release(tree) == 0
-    assert release(tree, "--check") == 0
-    data = read(tree / "registry_release.json")
-    assert (data["version"], data["tag"], data["released"]) == ("0.0.0", "v0.0.0", None)
-    assert data["commit"] is None and data["tag_object"] is None
-    for entry in data["files"]:
-        content = (tree / entry["path"]).read_bytes()
-        assert (entry["bytes"], entry["sha256"]) == (len(content), sha256(content))
-    assert [entry["file"] for entry in data["vendors"]] == ["tools/iso4217_snapshot.json"]
-    assert data["counts"] == read(tree / "docs/facts.json")
-
-
-@pytest.mark.parametrize(
-    ("heading", "released"),
-    [("[0.1.0] - 2050-01-02", "2050-01-02"), ("[0.1.0] - unreleased", None),
-     ("[0.2.0] - 2050-01-02", None)],
-)
-def test_released_is_the_date_of_this_version(
-    tree: Path, heading: str, released: str | None
-) -> None:
-    (tree / "VERSION").write_text("0.1.0\n", encoding="utf-8")
-    changelog(tree, heading)
-    assert release(tree) == 0
-    assert read(tree / "registry_release.json")["released"] == released
-
-
-def test_stale_release_manifest_exits_1(tree: Path, capsys: Capture) -> None:
-    assert release(tree) == 0
-    (tree / "schema.json").write_bytes((tree / "schema.json").read_bytes() + b"\n")
-    assert release(tree, "--check") == 1
-    assert "registry_release.json: $: is not current" in capsys.readouterr().err
-
-
-def test_changed_vendored_file_exits_1(tree: Path, capsys: Capture) -> None:
-    (tree / "tools/iso4217_snapshot.json").write_text("{}\n", encoding="utf-8")
-    assert release(tree) == 1
-    assert "which is not the one in tools/iso4217_snapshot.meta.json" in capsys.readouterr().err
-    assert not (tree / "registry_release.json").exists()
-
-
-def test_manifest_that_breaks_its_schema_exits_1(tree: Path) -> None:
-    (tree / "VERSION").write_text("one\n", encoding="utf-8")
-    assert release(tree) == 1
-
-
-@pytest.mark.parametrize(
-    "name", ["schema.json", "settlement_calendar.json", "VERSION", "CHANGELOG.md",
-             "docs/facts.json", "registry_release.schema.json",
-             "tools/iso4217_snapshot.meta.json"],
-)
-def test_release_manifest_cannot_run(tree: Path, name: str) -> None:
-    (tree / name).unlink()
-    assert release(tree) == 2
-
-
-def test_release_manifest_check_needs_the_file(tree: Path) -> None:
-    assert release(tree, "--check") == 2
 
 
 # --- CC-3: tools/sentinel_gates.json --------------------------------------------------------
@@ -202,4 +123,3 @@ def test_consumers_have_the_shape_of_the_contract() -> None:
 
 def test_repository_files_are_current() -> None:
     assert gen_sentinel_sources.main(["--check"]) == 0
-    assert gen_registry_release.main(["--check"]) == 0

@@ -2,31 +2,28 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://github.com/slimissa/settlement-calendar/registry_release.schema.json",
   "title": "registry_release.json",
-  "description": "Description of one release, written by tools/gen_registry_release.py. commit and tag_object are null because the file is inside the release commit; docs/v<version>-verification.md records both.",
+  "description": "What one release of settlement-calendar holds, written by tools/gen_registry_release.py. This format applies from version 0.2.0; v0.1.0 has its own schema, in its tag. The manifest does not name its commit, because it is part of that commit: docs/v<version>-verification.md does.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["registry", "version", "schema_version", "tag", "released", "commit", "tag_object", "distribution", "files", "counts", "vendors"],
+  "required": ["registry", "version", "schema_version", "released", "tag", "files", "counts", "vendors"],
   "properties": {
     "registry": {"const": "settlement-calendar"},
     "version": {"$ref": "#/definitions/semver"},
     "schema_version": {"$ref": "#/definitions/semver"},
+    "released": {"type": "string", "format": "date"},
     "tag": {"type": "string", "pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+$"},
-    "released": {"type": ["string", "null"], "format": "date"},
-    "commit": {"type": "null"},
-    "tag_object": {"type": "null"},
-    "distribution": {"const": "source-only"},
     "files": {
       "type": "array",
       "minItems": 1,
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["path", "layer", "bytes", "sha256"],
+        "required": ["path", "bytes", "sha256"],
         "properties": {
           "path": {"type": "string", "minLength": 1},
-          "layer": {"enum": [1, 2, 3]},
           "bytes": {"type": "integer", "minimum": 0},
-          "sha256": {"$ref": "#/definitions/sha256"}
+          "sha256": {"$ref": "#/definitions/sha256"},
+          "layer": {"description": "1 for the source of truth and its schema, 2 for an export, 3 for a copy in a wrapper. Absent for the documents and terms that go with them.", "enum": [1, 2, 3]}
         }
       }
     },

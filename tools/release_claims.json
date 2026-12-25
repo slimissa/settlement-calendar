@@ -16,7 +16,10 @@
     {"file": "tools/check_author_name.py"},
     {"file": "tools/check_siblings_current.py", "contains": "def differences"},
     {"file": ".github/workflows/scheduled-checks.yml", "contains": "tools/check_siblings_current.py"},
-    {"file": "tools/iso10383_snapshot.meta.json", "contains": "\"source_version\": \"1.2.0\""}
+    {"file": "tools/iso10383_snapshot.meta.json", "contains": "\"source_version\": \"1.2.0\""},
+    {"file": "registry_release.schema.json", "absent": "\"tag_object\""},
+    {"file": "tools/gen_registry_release.py", "contains": "--check-newest-tag"},
+    {"file": "docs/decisions/0004-shared-structure.md", "contains": "### D24"}
   ],
   "0.1.0": [
     {"file": "settlement_calendar.json", "contains": "\"calendars\": []"},

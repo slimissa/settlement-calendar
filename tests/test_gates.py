@@ -56,8 +56,6 @@ PROOFS: dict[str, tuple[str, str]] = {
                          f"{TEXTS}::test_rules_index_missing_or_empty_cannot_run"),
     "gen_sentinel_sources": (f"{CONTRACT}::test_stale_sources_exit_1",
                              f"{CONTRACT}::test_sources_cannot_run"),
-    "gen_registry_release": (f"{CONTRACT}::test_stale_release_manifest_exits_1",
-                             f"{CONTRACT}::test_release_manifest_cannot_run"),
     "check_version_consistency": (
         "test_check_version_consistency.py::test_disagreement_exits_1",
         "test_check_version_consistency.py::test_missing_file_cannot_run"),

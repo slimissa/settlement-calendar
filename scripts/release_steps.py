@@ -4,7 +4,8 @@
   interpreter                             the running python3 has the pinned modules
   ready <version>                         VERSION and CHANGELOG.md allow this release
   bump <version> <date>                   write the version sites that no generator writes
-  gates <version> <log>                   run every gate, and record each exit code in <log>
+  gates <version> <log>                   run every gate, then the checks of the release itself, and
+                                          record each exit code in <log>
   ci-state <commit> <runs>                print none, running, red or green for one commit
   message <version> <file>                write the tag message
   report <version> <date> <commit> <tag object> <log>
@@ -132,12 +133,19 @@ def gates(version: str, log: str) -> None:
     listed = load_json(ROOT, GATES)["gates"]
     if not listed:
         raise CannotRun(f"{GATES}: $.gates: is empty")
-    claims = {
-        "argv": ["python3", "tools/check_release_claims.py", version],
-        "timeout_s": 60,
-        "ok_exit_codes": [0],
-    }
-    done = [run_gate(gate) for gate in [*listed, claims]]
+    release_only = [["python3", "tools/check_release_claims.py", version]]
+    current = read_text(ROOT, "VERSION").strip()
+    if current == version:
+        release_only.append(["python3", "tools/gen_registry_release.py", "--check"])
+    else:  # A dry run: no file was bumped, so the manifest is still the one of the last release.
+        print(f"dry run: VERSION is {current}, so the manifest of {version} is not compared")
+    done = [
+        run_gate(gate)
+        for gate in [
+            *listed,
+            *({"argv": argv, "timeout_s": 60, "ok_exit_codes": [0]} for argv in release_only),
+        ]
+    ]
     Path(log).write_text(json.dumps(done), encoding="utf-8")
     bad = [gate for gate in done if gate["result"] != "passed"]
     print(f"gate: {len(done) - len(bad)} of {len(done)} passed", flush=True)

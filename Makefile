@@ -33,6 +33,5 @@ gate:
 	$(PYTHON) tools/check_release_claims.py
 	$(PYTHON) tools/check_rules_refs.py
 	$(PYTHON) tools/gen_sentinel_sources.py --check
-	$(PYTHON) tools/gen_registry_release.py --check
 	$(PYTHON) tools/check_version_consistency.py
 	$(PYTHON) -m pytest -q

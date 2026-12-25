@@ -20,7 +20,6 @@
     {"id": "check_release_claims", "argv": ["python3", "tools/check_release_claims.py"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
     {"id": "check_rules_refs", "argv": ["python3", "tools/check_rules_refs.py"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
     {"id": "gen_sentinel_sources", "argv": ["python3", "tools/gen_sentinel_sources.py", "--check"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
-    {"id": "gen_registry_release", "argv": ["python3", "tools/gen_registry_release.py", "--check"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
     {"id": "check_version_consistency", "argv": ["python3", "tools/check_version_consistency.py"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
     {"id": "tests", "argv": ["python3", "-m", "pytest", "-q"], "network": false, "timeout_s": 600, "ok_exit_codes": [0]}
   ]

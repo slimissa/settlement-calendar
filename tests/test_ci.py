@@ -22,7 +22,7 @@ AUDIT = [
 # Programs in tools/ that are imported and never run.
 LIBRARIES = {"common.py", "recurrence.py"}
 # Programs that must not turn a push red.
-SCHEDULE_ONLY = {"check_siblings_current.py"}
+SCHEDULE_ONLY = {"check_siblings_current.py", "gen_registry_release.py"}
 
 
 def jobs(text: str) -> dict[str, str]:
@@ -72,10 +72,13 @@ def test_the_daily_job_on_sibling_registries() -> None:
         INSTALL,
         "python3 tools/vendor_snapshots.py --check",
         "python3 tools/check_siblings_current.py",
+        "python3 tools/gen_registry_release.py --check-newest-tag",
     ]
+    # Without the tags, a repository with releases would look like one without.
+    assert "          fetch-depth: 0\n" in jobs(SCHEDULED)["siblings"]
 
 
-@pytest.mark.parametrize(("job", "count"), [("dates", 2), ("siblings", 2)])
+@pytest.mark.parametrize(("job", "count"), [("dates", 2), ("siblings", 3)])
 def test_later_checks_run_after_a_failure(job: str, count: int) -> None:
     assert jobs(SCHEDULED)[job].count("        if: ${{ !cancelled() }}\n") == count
 

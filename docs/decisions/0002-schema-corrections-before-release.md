@@ -54,6 +54,8 @@ not.
 `registry_release.json` lists the SHA-256 and the size of every shipped file. There is no
 `checksums.json`.
 
+**Amended by D21 and D22 in [ADR 0004](0004-shared-structure.md):** the format, and who writes it.
+
 **Why:** a second list of the same hashes could disagree with the first, and a reader could not tell
 which one is right.
 

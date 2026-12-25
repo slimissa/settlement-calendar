@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ADR = (ROOT / "docs/decisions/0001-registry-charter.md").read_text(encoding="utf-8")
 ADR2 = (ROOT / "docs/decisions/0002-schema-corrections-before-release.md").read_text("utf-8")
 ADR3 = (ROOT / "docs/decisions/0003-recurrence-and-first-calendars.md").read_text("utf-8")
+ADR4 = (ROOT / "docs/decisions/0004-shared-structure.md").read_text("utf-8")
 RECURRENCE = (ROOT / "docs/recurrence_rules.md").read_text(encoding="utf-8")
 SEMANTICS = (ROOT / "docs/query_semantics.md").read_text(encoding="utf-8")
 SCHEMA: dict[str, Any] = json.loads((ROOT / "schema.json").read_text(encoding="utf-8"))
@@ -84,6 +85,16 @@ def test_adr_0003_records_its_decisions() -> None:
     assert found == [f"D{n}" for n in range(15, 21)]
     parts = re.split(r"^### D\d+:", section(ADR3, "## Decisions"), flags=re.MULTILINE)[1:]
     assert all("**Why:**" in part for part in parts)
+
+
+def test_adr_0004_records_its_decisions_and_the_manifest() -> None:
+    found = re.findall(r"^### (D\d+):", ADR4, flags=re.MULTILINE)
+    assert found == ["D21", "D22", "D23", "D24"]
+    parts = re.split(r"^### D\d+:", section(ADR4, "## Decisions"), flags=re.MULTILINE)[1:]
+    assert all("**Why:**" in part for part in parts)
+    keys = json.loads((ROOT / "registry_release.schema.json").read_text("utf-8"))["required"]
+    listed = re.search(r"are exactly those of fin-conventions: (.+?)\.\n", parts[0], re.DOTALL)
+    assert listed is not None and re.findall(r"`(\w+)`", listed[1]) == keys
 
 
 def test_recurrence_document_has_every_rule_type() -> None:

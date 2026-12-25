@@ -25,7 +25,7 @@ AUTHOR = "Le P'tit"
 VERSION = "1.2.3"
 BODY = "First line of the release.\n\n- A point with `code`.\n#5 starts like a git comment.\n\nLast."
 COPIED = ("scripts", "tools", "calendars", "docs", "schema.json", "registry_release.schema.json",
-          "settlement_calendar.json", ".gitignore", ".gitattributes")
+          "settlement_calendar.json", "LICENSE", "NOTICE", ".gitignore", ".gitattributes")
 COMMANDS = ("bash", "cat", "cmp", "date", "dirname", "env", "git", "grep", "mkdir", "sed", "sh")
 
 FAKE_GATE = """import os, sys
@@ -125,14 +125,17 @@ def template(tmp_path_factory: pytest.TempPathFactory) -> Path:
     )
     (root / "fake_gate.py").write_text(FAKE_GATE, encoding="utf-8")
     repo_tree.write(root / "tools/release_claims.json", {VERSION: [{"file": "schema.json"}]})
-    commands = [["tools/build.py", "--check"], ["tools/gen_registry_release.py", "--check"],
-                ["tools/check_version_consistency.py"], ["fake_gate.py"]]
+    commands = [["tools/build.py", "--check"], ["tools/check_version_consistency.py"],
+                ["fake_gate.py"]]
     repo_tree.write(root / "tools/sentinel_gates.json", {"gates": [
         {"id": f"gate{index}", "argv": ["python3", *argv], "network": False, "timeout_s": 60,
          "ok_exit_codes": [0]}
         for index, argv in enumerate(commands)
     ]})
-    for tool in ("build", "update_facts", "gen_sentinel_sources", "gen_registry_release"):
+    # Nothing is released yet, so there is no manifest to generate.
+    repo_tree.write(root / "registry_release.json",
+                    {"version": "0.0.0", "tag": "v0.0.0", "released": None})
+    for tool in ("build", "update_facts", "gen_sentinel_sources"):
         subprocess.run([sys.executable, f"tools/{tool}.py"], cwd=root, check=True,
                        capture_output=True)
     repo_tree.git(base, "init", "--quiet", "--bare", "--initial-branch=main", str(origin))
@@ -284,6 +287,17 @@ def test_false_release_claim_restores_the_tree(clone: Clone) -> None:
     assert clone.state() == before
 
 
+def test_manifest_that_does_not_match_restores_the_tree(clone: Clone) -> None:
+    """The gates run after the generators, so a gate that writes makes the manifest wrong."""
+    clone.edit("fake_gate.py", 'print("fake gate")', 'open("NOTICE", "a").write("More.\\n")')
+    clone.commit("A gate that writes")
+    before = clone.state()
+    done = clone.release()
+    assert done.returncode == 1
+    assert "gen_registry_release.py --check: failed (exit 1)" in done.stderr
+    assert clone.state() == before
+
+
 def test_failing_generator_restores_the_tree(clone: Clone) -> None:
     (clone.root / "calendars/ZZAA.json").write_text("{", encoding="utf-8")
     clone.commit("Bad calendar")
@@ -377,6 +391,12 @@ def test_full_release(clone: Clone) -> None:
     assert heading is not None
     release = json.loads(read("registry_release.json").read_bytes())
     assert (release["version"], release["released"]) == (VERSION, heading[1])
+    schema = json.loads(read("registry_release.schema.json").read_bytes())
+    assert sorted(release) == sorted(schema["required"])
+    checked = subprocess.run([sys.executable, "tools/gen_registry_release.py", "--check-newest-tag"],
+                             cwd=clone.root, capture_output=True, text=True, check=False)
+    assert checked.returncode == 0, checked.stderr
+    assert f"OK ({tag}, {len(release['files'])} files" in checked.stdout
     built = json.loads(read("settlement_calendar.json").read_bytes())
     assert (built["meta"]["version"], built["meta"]["updated"]) == (VERSION, heading[1])
 
@@ -387,6 +407,7 @@ def test_full_release(clone: Clone) -> None:
     assert f"- Tag object: `{clone.git('rev-parse', tag)}`" in lines
     assert lines.count(" | 0 |") == 5
     assert f"| `python3 tools/check_release_claims.py {VERSION}` | 0 |" in lines
+    assert "| `python3 tools/gen_registry_release.py --check` | 0 |" in lines
     recorded = read(f"docs/{tag}-verification.md.sha256").read_text("utf-8")
     assert recorded == f"{hashlib.sha256(report).hexdigest()}  docs/{tag}-verification.md\n"
 
@@ -401,7 +422,8 @@ def test_dry_run_changes_nothing(clone: Clone) -> None:
     assert done.returncode == 0, done.stdout + done.stderr
     assert clone.state() == before
     assert clone.git("status", "--porcelain") == ""
-    assert "gate: 5 of 5 passed" in done.stdout, "the gate runs for real"
+    assert "gate: 4 of 4 passed" in done.stdout, "the gate runs for real"
+    assert f"so the manifest of {VERSION} is not compared" in done.stdout
     for number in range(1, 9):
         assert f"== {number}. " in done.stdout
     assert f"  | Release v{VERSION}" in done.stdout

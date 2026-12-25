@@ -38,15 +38,20 @@ changelog heading (today, in UTC), and every "as of" version in `README.md`. The
 
 This repository has several generators, so it uses that shape of the rule: regenerate everything, then let
 the gate compare. The generators are `build.py`, `update_facts.py`, `gen_sentinel_sources.py` and
-`gen_registry_release.py`, in that order, because the last one hashes what the others write. Each has a
-`--check` in the gate.
+`gen_registry_release.py`, in that order, because the last one hashes what the others write. The first three
+have a `--check` in the gate. The last one writes the manifest of a release, so only the release runs it, and
+its `--check` is a step of the release (D22, in [ADR 0004](decisions/0004-shared-structure.md)).
 
 **Why:** a generator that fails in silence leaves an old file in the release.
 
 ### E5. Run the gate before the commit
 
-The script runs every gate in `tools/sentinel_gates.json`, then `check_release_claims.py <version>`. A gate
-that exits 2 is reported as "could not run", not as "failed". If one does not pass, the files go back to
+The script runs every gate in `tools/sentinel_gates.json`, then two checks of the release itself:
+`check_release_claims.py <version>` and `gen_registry_release.py --check`. All of them are in the verification
+report. A dry run bumps nothing, so it leaves the second one out and says so. After the release, a daily job
+compares the newest tag with its own manifest.
+
+A gate that exits 2 is reported as "could not run", not as "failed". If one does not pass, the files go back to
 what they were and nothing is committed.
 
 The list exists once. Tests compare it with `make gate` and with the `validate` job.

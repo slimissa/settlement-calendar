@@ -81,7 +81,7 @@ examples show the form of the ids; these calendars are not in the registry yet.
 | [schema.json](schema.json) | Schema 1.0.0 |
 | `calendars/` | One file per calendar |
 | `settlement_calendar.json` | The built registry |
-| `registry_release.json` | The files of the release, with their SHA-256 |
+| `registry_release.json` | The files of the newest release, with their SHA-256 |
 | `tools/` | The build, the checks and the vendored code lists |
 | `scripts/release.sh` | The release |
 | [docs/query_semantics.md](docs/query_semantics.md) | What each question means |

@@ -25,6 +25,15 @@ The first data.
 - Rules V2 to V17 also run on the built file, because it holds more dates than the files in `calendars/`.
 - `docs/facts.json` counts the built file.
 
+### The releases
+
+- `registry_release.json` has the format of fin-conventions. `commit`, `tag_object` and `distribution` are gone,
+  and it also lists the licence, the notices, the query semantics and its own schema (ADR 0004).
+- Only a release writes that file. Until now every change on `main` rewrote it, so between releases it was named
+  v0.1.0 and held the hash of data that was never released. The tag v0.1.0 was never affected.
+- `gen_registry_release.py --check-tag` and `--check-newest-tag` compare a release with its manifest. A daily job
+  runs the second.
+
 ### The documents
 
 - ADR 0003: how rules and lists work together, how far each calendar reaches, and why SIFMA has two calendars.
