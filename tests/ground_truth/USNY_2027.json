@@ -1,0 +1,10 @@
+{
+  "source": [
+    {"document": "Q15", "file": "e16.pdf", "url": "https://www.dfs.ny.gov/industry-guidance/bank_holidays_2027"}
+  ],
+  "closed_weekdays": [
+    "2027-01-01", "2027-01-18", "2027-02-15", "2027-05-31", "2027-07-05", "2027-09-06", "2027-10-11",
+    "2027-11-11", "2027-11-25"
+  ],
+  "early_closes": []
+}

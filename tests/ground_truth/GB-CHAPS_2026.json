@@ -1,0 +1,11 @@
+{
+  "source": [
+    {"document": "Q3", "file": "e23.pdf", "url": "https://www.gov.uk/bank-holidays"},
+    {"document": "Q4", "file": "e24.pdf", "url": "https://www.bankofengland.co.uk/payments/chaps"}
+  ],
+  "closed_weekdays": [
+    "2026-01-01", "2026-04-03", "2026-04-06", "2026-05-04", "2026-05-25", "2026-08-31", "2026-12-25",
+    "2026-12-28"
+  ],
+  "early_closes": []
+}

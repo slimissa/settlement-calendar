@@ -42,8 +42,8 @@ The first data.
   February 2027.
 - Predicted dates for Tokyo: `tools/predict.py` computes the years after the authority's list. They are marked
   `predicted`, with a reason and a confidence, because an announcement can change them.
-- The closed weekdays of Tokyo in 2026 and 2027, typed by hand from the authorities' pages before the calendars
-  were written, so that a test can compare them.
+- The closed weekdays of London, New York and Tokyo in 2026 and 2027, typed by hand from the authorities'
+  pages before the calendars were written, so that a test can compare them.
 - ADR 0005: what a city calendar rests on, how later years are predicted and marked, and a horizon of 2099.
 
 ### Changed
