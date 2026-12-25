@@ -24,7 +24,7 @@ AUDIT = [
     "python3 -m pip_audit --strict -r requirements-dev.txt -r constraints.txt",
 ]
 # Programs in tools/ that are imported and never run.
-LIBRARIES = {"common.py", "recurrence.py"}
+LIBRARIES = {"common.py", "predict.py", "recurrence.py"}
 # Programs that must not turn a push red.
 SCHEDULE_ONLY = {"check_siblings_current.py", "gen_registry_release.py"}
 
@@ -110,7 +110,7 @@ def test_the_schedule_runs_every_date_driven_check() -> None:
 def test_the_weekly_workflow_runs_the_property_tests() -> None:
     assert set(jobs(WEEKLY)) == {"properties", "report"}
     assert commands(jobs(WEEKLY)["properties"]) == [
-        INSTALL, "python3 -m pytest -q tests/test_properties.py",
+        INSTALL, "python3 -m pytest -q tests/test_properties.py tests/test_predict.py",
     ]
     assert "\n          HYPOTHESIS_PROFILE: weekly\n" in WEEKLY
     assert all("HYPOTHESIS_PROFILE" not in text for text in (VALIDATE, SCHEDULED, MAKEFILE))

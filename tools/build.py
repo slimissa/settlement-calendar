@@ -13,7 +13,10 @@ verification.coverage:
                          predicted true and the citation of the rule
   published              the rules check the authority's list: every date a rule gives must be
                          listed, and every listed closure must be a date a rule gives
-  predicted, unpublished nothing is generated and nothing is checked
+  predicted              tools/predict.py gives the dates, if it has a predictor for the calendar
+                         (ADR 0005, D27). They are never typed. Without a predictor, nothing is
+                         generated
+  unpublished            nothing is generated and nothing is checked
 
 A rule with status closed is compared with closures, and one with status early_close with
 early_closes: date, scope and time. A list that no rule of the calendar produces is not checked.
@@ -23,7 +26,8 @@ ad_hoc_closures and special_openings never are, because no rule produces them.
   --check      rebuild in memory and compare byte for byte; writes nothing
 
 Exits 1 when the committed file differs from the rebuilt one, when a calendar has no
-calendar_id, when an id appears twice, or when the rules and the dates of a calendar disagree.
+calendar_id, when an id appears twice, or when the rules or the predictions of a calendar and its
+dates disagree.
 Exits 2 when a file is missing or is not JSON, or when a calendar with rules does not follow
 schema.json. tools/validate.py checks everything else, in calendars/ and in the built file.
 
@@ -49,6 +53,7 @@ from common import (
     read_bytes,
     write_file,
 )
+from predict import PREDICTORS, predicted_closures
 from recurrence import rule_dates
 
 OUTPUT = "settlement_calendar.json"
@@ -83,14 +88,33 @@ def generated_entry(rule: dict[str, Any], day: date) -> dict[str, Any]:
     }
 
 
+def add_predictions(file: str, calendar: dict[str, Any], span: dict[str, Any],
+                    built: dict[str, Any], report: Report) -> None:
+    """Add the predicted closures of one span. A predicted date that is typed is reported."""
+    predicted = predicted_closures(calendar["calendar_id"], span)
+    days = {entry["date"] for entry in predicted}
+    for index, entry in enumerate(calendar["closures"]):
+        if span["from"] <= entry["date"] <= span["to"] and (
+            entry["date"] in days or entry["evidence"] == "predicted"
+        ):
+            report.problem(
+                file, f"$.closures[{index}]",
+                f"{entry['date']} is typed, but tools/predict.py gives the dates of a predicted span",
+            )
+    built["closures"].extend(predicted)
+
+
 def expand(file: str, calendar: dict[str, Any], report: Report) -> dict[str, Any]:
-    """The calendar with the dates its rules give. Every disagreement is reported."""
-    rules = calendar.get("rules")
-    if not rules:
+    """The calendar with the dates its rules and its predictor give. Reports each disagreement."""
+    rules = calendar.get("rules") or []
+    has_predictor = calendar.get("calendar_id") in PREDICTORS
+    if not rules and not has_predictor:
         return calendar
     built = {**calendar, **{field: list(calendar[field]) for field in LIST_OF.values()}}
     ruled = {LIST_OF[rule["status"]] for rule in rules}
     for span in calendar["verification"]["coverage"]["sources"]:
+        if span["evidence"] == "predicted" and has_predictor:
+            add_predictions(file, calendar, span, built, report)
         if span["evidence"] not in ("published", "rule_derived"):
             continue
         first, last = date.fromisoformat(span["from"]), date.fromisoformat(span["to"])
@@ -141,7 +165,7 @@ def expand(file: str, calendar: dict[str, Any], report: Report) -> dict[str, Any
                     f"is {listed.get('early_close_time')}, but $.rules[{index}] gives "
                     f"{entry.get('early_close_time')}",
                 )
-    for field in ruled:
+    for field in ruled | ({"closures"} if has_predictor else set()):
         built[field].sort(key=entry_key)
     return built
 

@@ -24,7 +24,8 @@ the generated dates to `settlement_calendar.json`.
   `predicted: true` and the citation of the rule.
 - In a `published` span, the rules check the list. A generated date missing from the list, or a listed closure
   that no rule generates, fails the build. The check applies only to calendars that have rules.
-- In a `predicted` or `unpublished` span, nothing is generated.
+- In a `predicted` or `unpublished` span, nothing is generated. **Amended by D27 in
+  [ADR 0005](0005-city-calendars-and-predictions.md)** for `predicted` spans.
 
 [Recurrence rules](../recurrence_rules.md) describes the engine.
 

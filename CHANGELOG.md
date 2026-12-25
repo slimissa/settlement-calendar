@@ -37,6 +37,8 @@ The first data.
 - ADR 0004: the outer structure shared with fin-conventions.
 - Schema 1.1.0: `kind` accepts `benchmark_publication`, for the days on which a benchmark has a rate. Rule V13
   checks the id of such a calendar. No calendar uses it yet, and every file valid under 1.0.0 stays valid.
+- Predicted dates for Tokyo: `tools/predict.py` computes the years after the authority's list. They are marked
+  `predicted`, with a reason and a confidence, because an announcement can change them.
 - ADR 0005: what a city calendar rests on, how later years are predicted and marked, and a horizon of 2099.
 
 ### Changed

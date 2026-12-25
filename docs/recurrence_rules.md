@@ -13,7 +13,8 @@ The `evidence` of each span in `verification.coverage` decides:
 | --- | --- |
 | `rule_derived` | adds each date the rules give, with `evidence: rule_derived`, `predicted: true` and the citation of the rule |
 | `published` | compares the rules with the authority's list, and adds nothing |
-| `predicted`, `unpublished` | does nothing |
+| `predicted` | adds the dates that `tools/predict.py` gives, if it has a predictor for the calendar. See below |
+| `unpublished` | does nothing |
 
 The build fails, and names the entry, when:
 
@@ -21,6 +22,7 @@ The build fails, and names the entry, when:
 - a `published` span lists a closure that no rule gives
 - a date is typed in a `rule_derived` span, and a rule gives it too
 - two rules of one calendar give the same date
+- a date is typed in a `predicted` span, and it is the predictor that gives the dates of that span
 
 This differs from exchange-calendar, where an explicit date silently wins over a rule. Here a disagreement
 means that the authority changed something, or that somebody misread it. Both need a person.
@@ -29,6 +31,26 @@ A calendar with no rules is not compared with anything. In a calendar with rules
 if a rule has `status: closed`, and `early_closes` only if a rule has `status: early_close`.
 `ad_hoc_closures` and `special_openings` are never compared: no rule produces them. A doubtful closure that the
 rules do not give can be typed in a `rule_derived` span, and is kept.
+
+## Predicted dates are not rules
+
+Some calendars have a list for a year or two and no standing rule that is certain to hold after it. Their later
+dates come from `tools/predict.py`, which has its own predictor for each city (D27, in
+[ADR 0005](decisions/0005-city-calendars-and-predictions.md)). A predicted entry says so: `evidence: predicted`, a
+reason, a confidence, the day of the prediction and a `recheck_date`.
+
+The only city so far is Tokyo, for `JPTO` and `JP-BOJNET`:
+
+| Date | `prediction_confidence` |
+| --- | --- |
+| A day that the national holiday Act fixes, and 31 December to 3 January | `high` |
+| An equinox, and a date that depends on one | `medium` |
+| The same, when the computed equinox is less than 30 minutes from midnight in Japan | `low` |
+
+The equinoxes are computed in whole numbers, for 1980 to 2099. `tests/test_predict.py` computes them again with an
+astronomical method, and both give the same day every time.
+
+A date that the authority has announced for a predicted year can be typed, if the predictor does not give it.
 
 ## The seven rule types
 
@@ -67,5 +89,5 @@ every time, and a weekly workflow tries many more, at random.
 | --- | --- |
 | `tools/validate.py` | both: `calendars/` and the built `settlement_calendar.json` |
 | `tools/update_facts.py` | the built file, so the generated dates are counted |
-| `tools/check_recheck_dates.py` | `calendars/`; a generated date carries no `recheck_date` |
-| `tools/gen_sentinel_sources.py` | `calendars/`; a generated date carries the citation of its rule |
+| `tools/check_recheck_dates.py` | `calendars/`; a generated date has no `recheck_date`, and a predicted one has that of its span |
+| `tools/gen_sentinel_sources.py` | `calendars/`; a generated date has the citation of its rule, and a predicted one that of a document of its span |
