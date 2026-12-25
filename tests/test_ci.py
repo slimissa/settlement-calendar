@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 import json
+import os
 import re
+import subprocess
+import textwrap
 from pathlib import Path
 
 import pytest
@@ -34,6 +37,8 @@ def jobs(text: str) -> dict[str, str]:
 
 
 def commands(text: str) -> list[str]:
+    """The commands of every job but report, whose one step is a script with its own tests."""
+    text = text.split("\n  report:\n")[0]
     return re.findall(r"^\s+(?:- )?run: (.+)$", text, flags=re.MULTILINE)
 
 
@@ -86,7 +91,7 @@ def test_later_checks_run_after_a_failure(job: str, count: int) -> None:
 
 def test_the_audit_is_the_same_on_push_and_every_day() -> None:
     assert set(jobs(VALIDATE)) == {"validate", "audit"}
-    assert set(jobs(SCHEDULED)) == {"dates", "siblings", "audit"}
+    assert set(jobs(SCHEDULED)) == {"dates", "siblings", "audit", "report"}
     assert commands(jobs(VALIDATE)["audit"]) == commands(jobs(SCHEDULED)["audit"]) == AUDIT
 
 
@@ -103,7 +108,7 @@ def test_the_schedule_runs_every_date_driven_check() -> None:
 
 
 def test_the_weekly_workflow_runs_the_property_tests() -> None:
-    assert set(jobs(WEEKLY)) == {"properties"}
+    assert set(jobs(WEEKLY)) == {"properties", "report"}
     assert commands(jobs(WEEKLY)["properties"]) == [
         INSTALL, "python3 -m pytest -q tests/test_properties.py",
     ]
@@ -132,6 +137,8 @@ def test_every_make_target_is_phony_and_points_to_existing_files() -> None:
 @pytest.mark.parametrize("name", WORKFLOWS)
 def test_workflow_is_named_pinned_and_read_only(name: str) -> None:
     text = WORKFLOWS[name]
+    assert "\npermissions:\n  contents: read\n\njobs:\n" in text
+    text = text.split("\n  report:\n")[0]  # the report job has its own tests
     steps = re.findall(r"^      - (.+)$", text, flags=re.MULTILINE)
     assert steps and all(step.startswith("name: ") for step in steps)
     uses = re.findall(r"uses: (.+)$", text, flags=re.MULTILINE)
@@ -139,7 +146,6 @@ def test_workflow_is_named_pinned_and_read_only(name: str) -> None:
     for action in uses:
         assert re.fullmatch(r"[\w./-]+@[0-9a-f]{40} # v\d+\.\d+\.\d+", action), action
     assert set(uses) == set(re.findall(r"uses: (.+)$", VALIDATE, flags=re.MULTILINE))
-    assert "\npermissions:\n  contents: read\n\njobs:\n" in text
     assert text.count("permissions:") == 1
     for job in jobs(text).values():
         for setting in ("runs-on: ubuntu-24.04", "timeout-minutes: 15",
@@ -152,9 +158,104 @@ def test_nothing_hides_an_exit_code() -> None:
     for name, text in WORKFLOWS.items():
         assert "continue-on-error" not in text, name
         # A later step may still run after a failure. The job stays red.
-        conditions = set(re.findall(r"^\s+if: (.+)$", text, flags=re.MULTILINE))
+        checks = text.split("\n  report:\n")[0]
+        conditions = set(re.findall(r"^\s+if: (.+)$", checks, flags=re.MULTILINE))
         assert conditions <= {"${{ !cancelled() }}"}, name
         found += commands(text)
     for command in found:
         assert not re.search(r"[|;&]", command), command
         assert not command.startswith("-"), command
+
+
+# --- the report job -------------------------------------------------------------------------
+
+REPORTS = {
+    "scheduled-checks.yml": ("Scheduled checks failing", "The daily checks"),
+    "property-tests.yml": ("Property tests failing", "The weekly property tests"),
+}
+RUN_URL = "https://example.org/run/1"
+FAKE_GH = """#!/usr/bin/env bash
+printf '%s\\n' "$*" >> "$LOG"
+if [ "$2" = list ]; then
+  printf '%b' "$ISSUES"
+  exit "$LIST_EXIT"
+fi
+"""
+
+
+def test_every_scheduled_workflow_reports() -> None:
+    scheduled = {name for name, text in WORKFLOWS.items() if "\n  schedule:\n" in text}
+    assert scheduled == set(REPORTS)
+    assert "report" not in jobs(VALIDATE)
+
+
+@pytest.mark.parametrize("name", REPORTS)
+def test_report_runs_after_a_scheduled_failure_and_writes_issues_only(name: str) -> None:
+    parts = jobs(WORKFLOWS[name])
+    report = parts.pop("report")
+    assert report.startswith(
+        f"    needs: [{', '.join(parts)}]\n"
+        "    if: ${{ failure() && github.event_name == 'schedule' }}\n"
+        "    runs-on: ubuntu-24.04\n    timeout-minutes: 15\n"
+        "    permissions:\n      issues: write\n    steps:\n"
+    )
+    assert re.findall(r"[\w-]+: write", WORKFLOWS[name]) == ["issues: write"]
+    assert "uses:" not in report and report.count("      - name: ") == 1
+    assert "        shell: bash\n" in report
+    title, subject = REPORTS[name]
+    assert f"          TITLE: {title}\n          SUBJECT: {subject}\n" in report
+
+
+def test_the_report_jobs_differ_only_in_their_words() -> None:
+    first, second = (jobs(WORKFLOWS[name])["report"].split("\n", 1)[1] for name in REPORTS)
+    for old, new in zip(*REPORTS.values(), strict=True):
+        first = first.replace(old, new)
+    assert first == second
+
+
+def run_report(folder: Path, name: str, issues: str, list_exit: int = 0) -> tuple[int, list[str]]:
+    """Run the script of the workflow with a fake gh. Return its exit code and the calls of gh."""
+    script = textwrap.dedent(jobs(WORKFLOWS[name])["report"].split("        run: |\n")[1])
+    fake = folder / "gh"
+    fake.write_text(FAKE_GH, encoding="utf-8")
+    fake.chmod(0o755)
+    title, subject = REPORTS[name]
+    environment = {
+        "PATH": f"{folder}{os.pathsep}{os.environ['PATH']}", "RUNNER_TEMP": str(folder),
+        "LOG": str(folder / "calls"), "ISSUES": issues, "LIST_EXIT": str(list_exit),
+        "TITLE": title, "SUBJECT": subject, "RUN_URL": RUN_URL,
+    }
+    # The options GitHub uses for `shell: bash`.
+    command = ["bash", "--noprofile", "--norc", "-e", "-o", "pipefail", "-c", script]
+    done = subprocess.run(command, env=environment, capture_output=True, check=False)
+    calls = (folder / "calls").read_text(encoding="utf-8").splitlines()
+    assert calls[0].startswith("issue list --state open --limit 1000 --json number,title --jq ")
+    return done.returncode, calls[1:]
+
+
+@pytest.mark.parametrize("name", REPORTS)
+def test_report_opens_an_issue(tmp_path: Path, name: str) -> None:
+    title, subject = REPORTS[name]
+    created = [f"issue create --title {title} --body {subject} failed: {RUN_URL}"]
+    assert run_report(tmp_path, name, "") == (0, created)
+
+
+@pytest.mark.parametrize("name", REPORTS)
+def test_report_does_not_take_a_similar_title(tmp_path: Path, name: str) -> None:
+    title, subject = REPORTS[name]
+    similar = f"9\\t{title} again\\n8\\tRe: {title}\\n7\\t{title.lower()}\\n6\\t{title[:-1]}\\n"
+    created = [f"issue create --title {title} --body {subject} failed: {RUN_URL}"]
+    assert run_report(tmp_path, name, similar) == (0, created)
+
+
+@pytest.mark.parametrize("name", REPORTS)
+def test_report_comments_on_the_open_issue(tmp_path: Path, name: str) -> None:
+    title, subject = REPORTS[name]
+    issues = f"9\\t{title} again\\n7\\t{title}\\n5\\tAnother one\\n"
+    comment = [f"issue comment 7 --body {subject} failed again: {RUN_URL}"]
+    assert run_report(tmp_path, name, issues) == (0, comment)
+
+
+@pytest.mark.parametrize("name", REPORTS)
+def test_report_fails_when_the_issues_cannot_be_listed(tmp_path: Path, name: str) -> None:
+    assert run_report(tmp_path, name, "", list_exit=4) == (4, [])

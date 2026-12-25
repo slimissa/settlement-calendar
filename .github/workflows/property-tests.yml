@@ -33,3 +33,33 @@ jobs:
         run: python3 -m pytest -q tests/test_properties.py
         env:
           HYPOTHESIS_PROFILE: weekly
+
+  report:
+    needs: [properties]
+    if: ${{ failure() && github.event_name == 'schedule' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      issues: write
+    steps:
+      - name: Open an issue, or comment on the open one
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: Property tests failing
+          SUBJECT: The weekly property tests
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          # Newest first, one "number<tab>title" per line. Only an equal title counts.
+          gh issue list --state open --limit 1000 --json number,title \
+            --jq '.[] | "\(.number)\t\(.title)"' > "$RUNNER_TEMP/issues"
+          number=""
+          while IFS=$'\t' read -r found title; do
+            if [ "$title" = "$TITLE" ]; then number="$found"; fi
+          done < "$RUNNER_TEMP/issues"
+          if [ -z "$number" ]; then
+            gh issue create --title "$TITLE" --body "$SUBJECT failed: $RUN_URL"
+          else
+            gh issue comment "$number" --body "$SUBJECT failed again: $RUN_URL"
+          fi

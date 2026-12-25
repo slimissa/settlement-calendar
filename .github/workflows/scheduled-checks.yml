@@ -1,7 +1,8 @@
 name: scheduled-checks
 
 # A date can pass, a sibling registry can release, and a vulnerability can be published, on a day when
-# nobody pushes. A failure is a red run, which GitHub reports to the maintainer. Nothing here writes to the repository.
+# nobody pushes. A scheduled run that fails opens an issue, or comments on the one that is open. That
+# is all this workflow can write: no job can change the code, a tag or a release.
 on:
   schedule:
     - cron: "17 4 * * *"
@@ -87,3 +88,33 @@ jobs:
 
       - name: Audit the pinned dependencies
         run: python3 -m pip_audit --strict -r requirements-dev.txt -r constraints.txt
+
+  report:
+    needs: [dates, siblings, audit]
+    if: ${{ failure() && github.event_name == 'schedule' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      issues: write
+    steps:
+      - name: Open an issue, or comment on the open one
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: Scheduled checks failing
+          SUBJECT: The daily checks
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          # Newest first, one "number<tab>title" per line. Only an equal title counts.
+          gh issue list --state open --limit 1000 --json number,title \
+            --jq '.[] | "\(.number)\t\(.title)"' > "$RUNNER_TEMP/issues"
+          number=""
+          while IFS=$'\t' read -r found title; do
+            if [ "$title" = "$TITLE" ]; then number="$found"; fi
+          done < "$RUNNER_TEMP/issues"
+          if [ -z "$number" ]; then
+            gh issue create --title "$TITLE" --body "$SUBJECT failed: $RUN_URL"
+          else
+            gh issue comment "$number" --body "$SUBJECT failed again: $RUN_URL"
+          fi

@@ -128,7 +128,8 @@ The codes in a calendar are checked against 3 registry snapshots (currencies, co
 
 Some things change on days when nobody pushes. Every day, a workflow repeats the checks that depend on the date,
 audits the dependencies, looks for a sibling registry whose newer release has different codes, and compares the
-newest release with its manifest. Every week, another one tries the recurrence rules on many random examples.
+newest release with its manifest. Every week, another one tries the recurrence rules on many random examples. When a
+scheduled check fails, it opens an issue.
 
 To run the gate, with Python 3.12:
 
