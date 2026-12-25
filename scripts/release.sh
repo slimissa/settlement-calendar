@@ -23,6 +23,9 @@
 # regenerates and runs the whole gate, on the very files a release would hold, and says what it
 # would commit, tag and push. The clone is deleted at the end, also after a failure. This repository
 # and its origin do not change.
+#
+# When CI stopped a release, the release commit is on main and nothing is tagged. The same command
+# then continues it (ADR 0007, D42): it skips steps 2, 3 and 5, and runs the whole gate again.
 
 set -euo pipefail
 
@@ -110,10 +113,17 @@ git fetch --quiet origin main || stop "cannot fetch origin/main"
 [ -z "$(git tag --list "$tag")" ] || stop "the tag $tag exists here"
 remote_tag="$(git ls-remote --tags origin "refs/tags/$tag")" || stop "cannot list the tags of origin"
 [ -z "$remote_tag" ] || stop "the tag $tag exists on origin"
-steps ready "$version" || stop "VERSION, CHANGELOG.md or the claims are not ready for $version"
+state="$(steps ready "$version" "$(git log -1 --format=%s)")" \
+  || stop "VERSION, CHANGELOG.md or the claims are not ready for $version"
 command -v gh > /dev/null || stop "the gh command is missing, so CI could not be read"
 gh auth status > /dev/null 2>&1 || stop "gh is not logged in; run: gh auth login"
 echo "all hold for $tag"
+if [ "$state" = "resume" ]; then
+  resume=true
+  echo "resuming $tag: its release commit is on main, and nothing is tagged: $(git rev-parse HEAD)"
+else
+  resume=false
+fi
 
 if "$dry"; then
   git clone --quiet --no-hardlinks "$top" "$temporary/clone" || stop "cannot clone this repository"
@@ -123,32 +133,44 @@ if "$dry"; then
   echo "dry run: steps 2 to 4 run in a temporary clone of $(git rev-parse HEAD)"
 fi
 
-step "2. Version sites"
-today="$(date -u +%F)"
 "$dry" || restore_needed=true
-steps bump "$version" "$today"
+if "$resume"; then
+  today="$(steps released "$version")"
+  step "2 and 3. Skipped: the release commit of $today has the version and every file"
+else
+  step "2. Version sites"
+  today="$(date -u +%F)"
+  steps bump "$version" "$today"
 
-step "3. Regenerate"
-python3 tools/build.py
-python3 tools/sync_wrappers.py
-python3 tools/update_facts.py
-python3 tools/gen_sentinel_sources.py
-python3 tools/gen_registry_release.py
+  step "3. Regenerate"
+  python3 tools/build.py
+  python3 tools/sync_wrappers.py
+  python3 tools/update_facts.py
+  python3 tools/gen_sentinel_sources.py
+  python3 tools/gen_registry_release.py
+fi
 
 step "4. Gate"
 steps gates "$version" "$work/gates.json" || stop "the gate did not pass"
 
-step "5. Commit and push"
-if "$dry"; then echo "dry run: the release commit would hold:"; fi
-git add -- "${RELEASE_PATHS[@]}"
-git --no-pager diff --cached --stat=160  # Wide enough to show every path whole.
-# In the short format, a fully staged file has a space in the second column.
-left="$(git status --porcelain | grep -v '^[MADRC] ' || true)"
-[ -z "$left" ] || stop "files are left unstaged or untracked: $left"
-run git commit --quiet -m "Release $tag"
-restore_needed=false
-run git push --quiet origin main \
-  || stop "cannot push. The release commit exists only here; to undo it: git reset --hard origin/main"
+if "$resume"; then
+  step "5. Skipped: the release commit is on main"
+  left="$(git status --porcelain)"
+  [ -z "$left" ] || stop "the gate changed files: $left"
+  restore_needed=false
+else
+  step "5. Commit and push"
+  if "$dry"; then echo "dry run: the release commit would hold:"; fi
+  git add -- "${RELEASE_PATHS[@]}"
+  git --no-pager diff --cached --stat=160  # Wide enough to show every path whole.
+  # In the short format, a fully staged file has a space in the second column.
+  left="$(git status --porcelain | grep -v '^[MADRC] ' || true)"
+  [ -z "$left" ] || stop "files are left unstaged or untracked: $left"
+  run git commit --quiet -m "Release $tag"
+  restore_needed=false
+  run git push --quiet origin main \
+    || stop "cannot push. The release commit exists only here; to undo it: git reset --hard origin/main"
+fi
 
 step "6. Poll CI"
 commit="$(git rev-parse HEAD)"
@@ -159,16 +181,18 @@ else
   while true; do
     # A failed call gives no run, and no run means wait.
     gh run list --workflow validate.yml --event push --commit "$commit" \
-      --json headSha,event,status,conclusion,workflowName > "$work/runs.json" \
+      --json databaseId,headSha,event,status,conclusion,workflowName > "$work/runs.json" \
       || echo "[]" > "$work/runs.json"
     state="$(steps ci-state "$commit" "$work/runs.json")"
     echo "after ${waited}s: $state"
     case "$state" in
       green) break ;;
-      red) stop "CI is red on $commit; nothing is tagged. See docs/RELEASE_PATTERN.md, Recovery" ;;
+      red*) stop "CI is red on $commit; nothing is tagged. If only the network failed, run:
+  gh run rerun ${state#red } --failed
+and then this command again: it will continue. If the commit is wrong, see docs/RELEASE_PATTERN.md, Recovery" ;;
     esac
     [ "$waited" -lt "$CI_TIMEOUT_SECONDS" ] \
-      || stop "CI is not green after ${waited}s; nothing is tagged. See docs/RELEASE_PATTERN.md, Recovery"
+      || stop "CI is not green after ${waited}s; nothing is tagged. Run this command again: it will continue"
     sleep "$CI_INTERVAL_SECONDS"
     waited=$((waited + CI_INTERVAL_SECONDS))
   done

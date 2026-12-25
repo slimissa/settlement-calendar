@@ -2,11 +2,14 @@
 """The steps of scripts/release.sh that are more than a line of shell.
 
   interpreter                             the running python3 has the pinned modules
-  ready <version>                         VERSION, CHANGELOG.md and the claims allow this release
+  ready <version> <subject>               VERSION, CHANGELOG.md and the claims allow this release.
+                                          Prints new, or resume when HEAD, whose subject is given,
+                                          is the release commit
+  released <version>                      print the date of the version in CHANGELOG.md
   bump <version> <date>                   write the version sites that no generator writes
   gates <version> <log>                   run every gate, then the checks of the release itself, and
                                           record each exit code in <log>
-  ci-state <commit> <runs>                print none, running, red or green for one commit
+  ci-state <commit> <runs>                print none, running, green, or red and the id of a failed run
   message <version> <file>                write the tag message
   report <version> <date> <commit> <tag object> <log>
                                           write the verification report and its hash
@@ -93,11 +96,19 @@ def interpreter() -> None:
         raise Refused(f"{sys.executable}: " + "; ".join(problems))
 
 
-def ready(version: str) -> None:
+def ready(version: str, subject: str) -> None:
     current = current_version(ROOT)
+    unreleased, sections = changelog_sections(ROOT)
+    if current == version and sections and sections[0].version == version:
+        if subject == f"Release v{version}":
+            print("resume")
+            return
+        raise Refused(
+            f"VERSION is {current}, and HEAD is {subject!r}, not 'Release v{version}': a release only "
+            "continues from its own commit"
+        )
     if (parse_version(version) or ()) <= (parse_version(current) or ()):
         raise Refused(f"VERSION is {current}, and {version} is not above it")
-    unreleased, sections = changelog_sections(ROOT)
     if version in (section.version for section in sections):
         raise Refused(f"{CHANGELOG} already has a section for {version}")
     if not unreleased.has_text:
@@ -107,6 +118,11 @@ def ready(version: str) -> None:
         raise Refused(f"{CHANGELOG}: [{UNRELEASED}] holds {', '.join(sorted(set(placeholders)))}")
     if not load_json(ROOT, CLAIMS).get(version):
         raise Refused(f"{CLAIMS} has no claim for {version}")
+    print("new")
+
+
+def released(version: str) -> None:
+    print(section_of(version).state)
 
 
 def bump(version: str, day: str) -> None:
@@ -176,7 +192,8 @@ def ci_state(commit: str, runs: str) -> None:
     elif any(run.get("status") != "completed" for run in ours):
         print("running")
     else:
-        print("green" if all(run.get("conclusion") == "success" for run in ours) else "red")
+        failed = [run for run in ours if run.get("conclusion") != "success"]
+        print(f"red {failed[0].get('databaseId', '<run id>')}" if failed else "green")
 
 
 def message(version: str, file: str) -> None:
@@ -209,7 +226,8 @@ release.
 
 STEPS = {
     "interpreter": (interpreter, 0),
-    "ready": (ready, 1),
+    "ready": (ready, 2),
+    "released": (released, 1),
     "bump": (bump, 2),
     "gates": (gates, 2),
     "ci-state": (ci_state, 2),

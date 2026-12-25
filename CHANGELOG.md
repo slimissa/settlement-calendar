@@ -67,6 +67,7 @@ The first data.
 
 ### Changed
 
+- A release that CI stopped can continue: run the failed jobs again, then the same command.
 - A dry run of the release bumps, regenerates and runs the whole gate on a temporary clone. It now finds a manifest or a
   README that only the next version would break.
 - `settlement_calendar.json` no longer has the shape of `schema.json`. A reader checks `meta.format_version` first.

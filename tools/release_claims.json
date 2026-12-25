@@ -59,6 +59,7 @@
     {"file": "tests/fixtures/queries/steps.json", "contains": "Golden Week 2026"},
     {"file": "scripts/release.sh", "contains": "git clone --quiet --no-hardlinks"},
     {"file": "docs/RELEASE_PATTERN.md", "contains": "could not reach the network"},
+    {"file": "scripts/release.sh", "contains": "resuming $tag"},
     {"file": "settlement_calendar.json", "contains": "\"format_version\": \"2.0.0\""},
     {"file": "schema/built.schema.json", "contains": "\"reason_key\""},
     {"file": "tools/built_format.py", "contains": "MAX_CALENDAR_BYTES = 750_000"},

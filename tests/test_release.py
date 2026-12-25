@@ -50,7 +50,7 @@ answer = answers[min(calls, len(answers)) - 1]
 if answer == "error":
     sys.exit(1)
 head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
-run = {"headSha": head, "event": "push", "workflowName": "validate", "status": "completed",
+run = {"databaseId": 4242, "headSha": head, "event": "push", "workflowName": "validate", "status": "completed",
        "conclusion": "success"}
 if answer == "red":
     run["conclusion"] = "failure"
@@ -526,6 +526,132 @@ def test_dry_run_then_release_give_the_same_files(clone: Clone) -> None:
     assert clone.release().returncode == 0
     committed = clone.git("show", "--name-only", "--format=", f"v{VERSION}^{{commit}}")
     assert pattern.findall(shown) == committed.splitlines()
+
+
+# --- a release that CI stopped --------------------------------------------------------------
+
+
+def stopped(clone: Clone, answer: str = "red") -> str:
+    """A release that CI stopped, with its log emptied. Returns the release commit."""
+    done = clone.release(FAKE_CI=answer)
+    assert done.returncode == 1 and clone.git("tag", "--list") == ""
+    Path(clone.environment["FAKE_LOG"]).unlink()
+    return clone.git("rev-parse", "HEAD")
+
+
+def test_red_ci_says_how_to_continue(clone: Clone) -> None:
+    done = clone.release(FAKE_CI="red")
+    assert "\n  gh run rerun 4242 --failed\nand then this command again" in done.stderr
+
+
+@pytest.mark.parametrize("answer", ["red", "running"])
+def test_a_stopped_release_resumes(clone: Clone, answer: str) -> None:
+    commit = stopped(clone, answer)
+    done = clone.release(FAKE_CI="running,green")
+    assert done.returncode == 0, done.stdout + done.stderr
+    tag = f"v{VERSION}"
+    assert f"resuming {tag}: its release commit is on main, and nothing is tagged: {commit}\n" in (
+        done.stdout)
+    assert "gate: 8 of 8 passed" in done.stdout, "the whole gate runs again"
+    for skipped in ("== 2. ", "== 3. ", "== 5. Commit"):
+        assert skipped not in done.stdout
+    assert clone.git("log", "--format=%s").splitlines() == [
+        f"docs: {tag} verification", f"Release {tag}", "Start",
+    ]
+    assert clone.git("tag", "--list") == tag
+    assert clone.git("rev-parse", f"{tag}^{{commit}}") == commit
+    assert repo_tree.git(clone.origin, "rev-parse", f"{tag}^{{commit}}").strip() == commit
+    assert clone.git("status", "--porcelain") == ""
+    report = (clone.root / f"docs/{tag}-verification.md").read_text(encoding="utf-8")
+    assert f"- Commit: `{commit}`" in report and report.count(" | 0 |") == 8
+
+
+def test_a_resumed_release_can_stop_again(clone: Clone) -> None:
+    stopped(clone)
+    before = clone.state()
+    done = clone.release(FAKE_CI="red")
+    assert done.returncode == 1 and "gh run rerun 4242 --failed" in done.stderr
+    assert clone.state() == before
+    assert clone.release().returncode == 0
+
+
+def test_a_resumed_release_has_the_date_of_its_commit(clone: Clone) -> None:
+    """It can continue on another day."""
+    stopped(clone)
+    day = clone.git("show", "HEAD:CHANGELOG.md").split(f"## [{VERSION}] - ")[1][:10]
+    script(clone.bin / "date2", "#!/bin/sh\necho 2050-01-02\n")
+    (clone.bin / "date").unlink()
+    (clone.bin / "date2").rename(clone.bin / "date")
+    assert clone.release().returncode == 0
+    report = (clone.root / f"docs/v{VERSION}-verification.md").read_text(encoding="utf-8")
+    assert f"- Released: {day}\n" in report
+
+
+def commit_on_top(clone: Clone) -> None:
+    clone.commit("A fix on top")
+
+
+def dirty(clone: Clone) -> None:
+    clone.edit("README.md", "# settlement", "# changed")
+
+
+DOES_NOT_RESUME: list[tuple[str, Callable[[Clone], object], str]] = [
+    ("a commit on top", commit_on_top,
+     f"HEAD is 'A fix on top', not 'Release v{VERSION}': a release only continues from its own"),
+    ("a commit on top, here only", lambda c: c.commit("Local", push=False),
+     "HEAD is not origin/main"),
+    ("a tag here only", lambda c: c.git("tag", f"v{VERSION}"), f"the tag v{VERSION} exists here"),
+    ("a tag on origin", tag_on_origin_only, f"the tag v{VERSION} exists on origin"),
+    ("a changed file", dirty, "the working tree is not clean"),
+]
+
+
+@pytest.mark.parametrize(("act", "message"), [d[1:] for d in DOES_NOT_RESUME],
+                         ids=[d[0] for d in DOES_NOT_RESUME])
+@pytest.mark.parametrize("dry", ["", "1"], ids=["release", "dry run"])
+def test_what_does_not_resume(
+    clone: Clone, act: Callable[[Clone], object], message: str, dry: str
+) -> None:
+    stopped(clone)
+    act(clone)
+    before = clone.state()
+    done = clone.release(DRY_RUN=dry)
+    assert done.returncode == 1 and message in done.stderr, done.stderr
+    assert "== 4." not in done.stdout and "resuming" not in done.stdout
+    assert clone.state() == before
+
+
+def test_a_failing_gate_stops_a_resumed_release(clone: Clone) -> None:
+    stopped(clone)
+    before = clone.state()
+    done = clone.release(FAKE_GATE_EXIT="1")
+    assert done.returncode == 1 and "the gate did not pass" in done.stderr
+    assert clone.state() == before
+
+
+def test_a_gate_that_writes_stops_a_resumed_release(clone: Clone) -> None:
+    clone.edit("fake_gate.py", 'print("fake gate")',
+               'open(__file__, "a").write("# x" * ("WRITE" in os.environ))')
+    clone.commit("A gate that can write into a file that is not in the manifest")
+    stopped(clone)
+    before = clone.state()
+    done = clone.release(WRITE="1")
+    assert done.returncode == 1 and "the gate changed files:  M fake_gate.py" in done.stderr
+    assert clone.state() == before
+
+
+def test_a_dry_run_says_that_it_would_resume(clone: Clone) -> None:
+    commit = stopped(clone)
+    before = clone.state()
+    done = clone.release(DRY_RUN="1")
+    assert done.returncode == 0, done.stdout + done.stderr
+    assert f"resuming v{VERSION}: its release commit is on main, and nothing is tagged: {commit}" in (
+        done.stdout)
+    assert "gate: 8 of 8 passed" in done.stdout
+    assert "git commit --quiet -m Release" not in done.stdout
+    assert f"dry run: git push --quiet origin refs/tags/v{VERSION}\n" in done.stdout
+    assert clone.state() == before and list(clone.temporary.iterdir()) == []
+    assert log(clone) == ["auth status"]
 
 
 # --- the script itself ----------------------------------------------------------------------

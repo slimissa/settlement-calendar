@@ -22,6 +22,8 @@ The branch is `main`, the tree is clean, and `HEAD` equals a freshly fetched `or
 refuses a git author other than the registry's, a `python3` without the pinned modules, and a `gh` that is
 missing or not logged in, because CI could then not be read.
 
+The same holds when a release resumes: `HEAD` is then the release commit itself, on `origin/main`.
+
 **Why:** a release must be reproducible from what everyone else can see.
 
 ### E2. Refuse a version that collides or has no changelog section
@@ -29,6 +31,11 @@ missing or not logged in, because CI could then not be read.
 The tag is free here and on origin, the target is above `VERSION`, and `CHANGELOG.md` has no section for it.
 `## [Unreleased]` says something, without a placeholder (`TODO`, `TBD`, `XXX`), and
 `tools/release_claims.json` has at least one claim for the target.
+
+**One exception (D42, in [ADR 0007](decisions/0007-answers-and-python-wrapper.md)):** when `VERSION` and the newest
+section of the changelog already are the target, the subject of `HEAD` is `Release v<version>` and the tag is free, the
+script continues that release. It says so, and on which commit. It skips steps 2, 3 and 5 and runs the whole gate again.
+With any other commit on top, it refuses.
 
 **Why:** a release has a description before it has a tag.
 
@@ -100,8 +107,9 @@ tag object, and every gate with its exit code.
 | --- | --- | --- |
 | in steps 1 to 4 | nothing changed | fix the cause and run it again |
 | at the push of step 5 | the release commit exists only here | `git reset --hard origin/main`, pull, run it again |
-| in step 6, CI red or too slow | the release commit is on `main`, with no tag | `git revert` that commit, fix the cause, push, run it again. The revert puts the text back under `## [Unreleased]` |
-| in step 7, before the push of the tag | as above, and the tag may exist here | `git tag --delete` it here, then as above |
+| in step 6, CI too slow, or red only because a check could not reach the network | the release commit is on `main`, with no tag | `gh run rerun <run id> --failed` if it is red, then run the same command again: it continues |
+| in step 6, CI red because something is wrong | the release commit is on `main`, with no tag | `git revert` that commit, fix the cause, push, run it again. The revert puts the text back under `## [Unreleased]` |
+| in step 7, before the push of the tag | as above, and the tag may exist here | `git tag --delete` it here, then run the same command again: it continues |
 | in step 8 | the release is complete; its report is missing or not pushed | write or push the report by hand; do not run the script again |
 
 **When CI is red only because a check could not reach the network,** the log ends with `CANNOT RUN` and three failed
@@ -109,9 +117,9 @@ tries, and nothing in the commit is wrong.
 
 - **On an ordinary push:** run the failed jobs again, with `gh run rerun <run id> --failed` or the button on the page of
   the run. Do not push an empty commit.
-- **On a release commit:** the script has already stopped, and it cannot go on from there. Follow the line for step 6 in
-  the table, once the host answers again. Never make the tag by hand: the check of its message and the report would be
-  missing.
+- **On a release commit:** run the failed jobs again in the same way, then the same command, `bash scripts/release.sh
+  <version>`. The script prints the id of the run when it stops. It continues from the release commit, and nothing is
+  reverted. Never make the tag by hand: the check of its message and the report would be missing.
 
 ## Operator hygiene
 
