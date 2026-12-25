@@ -23,6 +23,7 @@ The build fails, and names the entry, when:
 - a date is typed in a `rule_derived` span, and a rule gives it too
 - two rules of one calendar give the same date
 - a date is typed in a `predicted` span, and it is the predictor that gives the dates of that span
+- an exception withdraws a date that nothing predicts
 
 This differs from exchange-calendar, where an explicit date silently wins over a rule. Here a disagreement
 means that the authority changed something, or that somebody misread it. Both need a person.
@@ -39,18 +40,28 @@ dates come from `tools/predict.py`, which has its own predictor for each city (D
 [ADR 0005](decisions/0005-city-calendars-and-predictions.md)). A predicted entry says so: `evidence: predicted`, a
 reason, a confidence, the day of the prediction and a `recheck_date`.
 
-The only city so far is Tokyo, for `JPTO` and `JP-BOJNET`:
-
-| Date | `prediction_confidence` |
-| --- | --- |
-| A day that the national holiday Act fixes, and 31 December to 3 January | `high` |
-| An equinox, and a date that depends on one | `medium` |
-| The same, when the computed equinox is less than 30 minutes from midnight in Japan | `low` |
+| Calendars | Date | `prediction_confidence` |
+| --- | --- | --- |
+| `GBLO` | The two bank holidays of May, which a proclamation can move | `medium` |
+| `GBLO` | The other six, each on its substitute weekday when it falls on a weekend | `high` |
+| `USNY` | The eleven days that the State lists and on which the Reserve Bank is closed | `high` |
+| `JPTO`, `JP-BOJNET` | A day that the national holiday Act fixes, and 31 December to 3 January | `high` |
+| `JPTO`, `JP-BOJNET` | An equinox, and a date that depends on one | `medium` |
+| `JPTO`, `JP-BOJNET` | The same, when the computed equinox is less than 30 minutes from midnight in Japan | `low` |
 
 The equinoxes are computed in whole numbers, for 1980 to 2099. `tests/test_predict.py` computes them again with an
 astronomical method, and both give the same day every time.
 
-A date that the authority has announced for a predicted year can be typed, if the predictor does not give it.
+### When the authority changes a predicted year
+
+- **It adds a day.** Type the date in `calendars/`, with the authority's citation.
+- **It moves a day.** Type the new date, and withdraw the old one in `tools/prediction_exceptions.json`, with
+  `calendar_id`, `date`, `reason`, `source_title`, `source_url` and `checked_on` (D32).
+- **It publishes the whole year.** Type the list, move the year to the `published` span, and remove its exceptions.
+  The build fails until they are gone, because an exception must match a predicted date.
+
+An exception is about one date of one calendar. A change to a Tokyo holiday needs one for `JPTO` and one for
+`JP-BOJNET`, and one more for each substitute that depended on it.
 
 ## The seven rule types
 

@@ -38,6 +38,7 @@ def build(root: Path) -> Path:
     for name in ("schema.json", "tools/registry_meta.json"):
         shutil.copy(ROOT / name, root / name)
     (root / "VERSION").write_text("0.0.0\n", encoding="utf-8")
+    write(root / "tools/prediction_exceptions.json", {"exceptions": []})
     shutil.copy(FIXTURES / "complete.json", root / COMPLETE)
     shutil.copy(FIXTURES / "minimal.json", root / MINIMAL)
     shutil.copy(FIXTURES / "registry.json", root / "settlement_calendar.json")

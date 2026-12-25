@@ -2,12 +2,13 @@
 """Write tools/sentinel_sources.json: every address this registry is built from.
 
 This is item CC-4 of qlf-sentinel's client contract. The file has one entry per distinct URL in
-the vendored .meta.json files and in the citations of calendars/:
+the vendored .meta.json files, in the citations of calendars/ and in the sources of the withdrawn
+predictions:
 
   id       a stable name: the vendored source, or "authority-" and a short hash of the URL
   url      the address
   kind     registry (a sibling registry), coding_scheme (FpML), contract (a schema this
-           registry must satisfy) or authority (a document a calendar cites)
+           registry must satisfy) or authority (a document a calendar or an exception cites)
   used_by  the files that cite it
 
 The files of calendars/ are read, not the built file: a date that tools/build.py generates
@@ -41,6 +42,7 @@ from common import (
     walk,
     write_file,
 )
+from predict import EXCEPTIONS
 
 OUTPUT = "tools/sentinel_sources.json"
 
@@ -65,7 +67,7 @@ def build_sources(root: Path) -> list[dict[str, Any]]:
         if not isinstance(meta.get("source"), str):
             raise CannotRun(f"{meta_file}: $.meta.source: is not a string")
         add(meta.get("source_url"), meta["source"].lower(), vendored_kind(file), file)
-    for file in calendar_files(root):
+    for file in [*calendar_files(root), EXCEPTIONS]:
         for _, node in walk(load_json(root, file)):
             if "source_url" in node:
                 url = node["source_url"]

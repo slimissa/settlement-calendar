@@ -10,6 +10,7 @@ from build import LIST_OF, expand, generated_entry
 from common import Report
 from hypothesis import assume, given, settings
 from hypothesis import strategies as st
+from predict import Withdrawals
 from recurrence import WEEKDAYS, rule_date, rule_dates
 
 Rule = dict[str, Any]
@@ -199,14 +200,14 @@ def test_a_published_list_must_be_exactly_what_the_rules_give(
     calendar: dict[str, Any], data: st.DataObject
 ) -> None:
     report = Report("test")
-    assert expand("a.json", calendar, report) == calendar
+    assert expand("a.json", calendar, report, Withdrawals([])) == calendar
     assert report.problems == []
     listed = [(field, index) for field in LIST_OF.values() for index in range(len(calendar[field]))]
     assume(listed)
     field, index = data.draw(st.sampled_from(listed))
     gone = calendar[field][index]["date"]
     shorter = [entry for place, entry in enumerate(calendar[field]) if place != index]
-    expand("a.json", {**calendar, field: shorter}, report)
+    expand("a.json", {**calendar, field: shorter}, report, Withdrawals([]))
     assert len(report.problems) == 1 and f"gives {gone}" in report.problems[0]
 
 

@@ -1,6 +1,6 @@
 """tools/predict.py, against the lists that were read and against a second method.
 
-The lists of 2026 and 2027 are typed here from the two authorities' pages. The equinoxes are
+The published lists are typed here from the authorities' pages. The equinoxes are
 computed again with an astronomical method that shares nothing with the formula of the build.
 """
 
@@ -12,6 +12,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+import gen_sentinel_sources
 import pytest
 import repo_tree
 from build import OUTPUT, main
@@ -19,14 +20,18 @@ from hypothesis import given
 from hypothesis import strategies as st
 from predict import (
     EQUINOX_YEARS,
+    EXCEPTIONS,
     NEAR_MIDNIGHT,
     PREDICTED_AS_OF,
     PREDICTORS,
     equinox,
+    london,
     national_holidays,
+    new_york,
     predicted_closures,
     tokyo,
 )
+from reference import ask
 from repo_tree import MINIMAL, read, write
 from schema_rules import validator
 
@@ -75,6 +80,66 @@ def test_the_two_examples_of_the_cabinet_office() -> None:
     names = {p.day: p.name for year in (2015, 2019) for p in tokyo(year)}
     assert names[date(2019, 5, 6)] == "Substitute holiday"
     assert names[date(2015, 9, 22)] == "Holiday between two national holidays"
+
+
+# GOV.UK, England and Wales: the two tables of each year, in date order.
+GOV_UK = {
+    2021: "01-01 04-02 04-05 05-03 05-31 08-30 12-27 12-28",
+    2022: "01-03 04-15 04-18 05-02 06-02 06-03 08-29 09-19 12-26 12-27",
+    2023: "01-02 04-07 04-10 05-01 05-08 05-29 08-28 12-25 12-26",
+    2024: "01-01 03-29 04-01 05-06 05-27 08-26 12-25 12-26",
+    2025: "01-01 04-18 04-21 05-05 05-26 08-25 12-25 12-26",
+    2026: "01-01 04-03 04-06 05-04 05-25 08-31 12-25 12-28",
+    2027: "01-01 03-26 03-29 05-03 05-31 08-30 12-27 12-28",
+    2028: "01-03 04-14 04-17 05-01 05-29 08-28 12-25 12-26",
+    2029: "01-01 03-30 04-02 05-07 05-28 08-27 12-25 12-26",
+}
+# The only differences allowed, each with its reason.
+LISTED_ONLY = {
+    "2022-06-02": "the Spring bank holiday, moved from 30 May",
+    "2022-06-03": "a day added for the Platinum Jubilee",
+    "2022-09-19": "a day added for a State Funeral",
+    "2023-05-08": "a day added for a coronation",
+}
+PREDICTED_ONLY = {"2022-05-30": "the Spring bank holiday, moved to 2 June"}
+
+
+def test_london_gives_the_published_list_but_for_five_days() -> None:
+    listed = {f"{year}-{day}" for year, days in GOV_UK.items() for day in days.split()}
+    predicted = {p.day.isoformat() for year in GOV_UK for p in london(year)}
+    assert listed - predicted == set(LISTED_ONLY)
+    assert predicted - listed == set(PREDICTED_ONLY)
+
+
+@pytest.mark.parametrize(
+    ("year", "names"),
+    [
+        (2026, {"12-25": "Christmas Day", "12-28": "Boxing Day (substitute day)"}),
+        (2021, {"12-27": "Christmas Day (substitute day)", "12-28": "Boxing Day (substitute day)"}),
+        (2022, {"12-26": "Boxing Day", "12-27": "Christmas Day (substitute day)",
+                "01-03": "New Year's Day (substitute day)"}),
+        (2023, {"01-02": "New Year's Day (substitute day)", "05-01": "Early May bank holiday",
+                "05-29": "Spring bank holiday", "08-28": "Summer bank holiday"}),
+    ],
+)
+def test_london_uses_the_names_of_the_list(year: int, names: dict[str, str]) -> None:
+    found = {p.day.isoformat()[5:]: p.name for p in london(year)}
+    assert {day: found[day] for day in names} == names
+
+
+# The State of New York, without the two days marked as days on which the Reserve Bank is open.
+NEW_YORK = {
+    2025: "01-01 01-20 02-17 05-26 06-19 07-04 09-01 10-13 11-11 11-27 12-25",
+    2026: "01-01 01-19 02-16 05-25 06-19 07-04 09-07 10-12 11-11 11-26 12-25",
+    2027: "01-01 01-18 02-15 05-31 06-19 07-05 09-06 10-11 11-11 11-25 12-25",
+}
+MARKED = ("2025-02-12", "2025-11-04", "2026-02-12", "2026-11-03", "2027-02-12", "2027-11-02")
+
+
+def test_new_york_gives_the_lists_of_the_state() -> None:
+    predicted = [p.day.isoformat() for year in NEW_YORK for p in new_york(year)]
+    assert predicted == [f"{year}-{day}" for year, days in NEW_YORK.items() for day in days.split()]
+    assert not set(MARKED) & set(predicted)
 
 
 # The equinoxes by a second method: Meeus, Astronomical Algorithms, chapter 27.
@@ -173,6 +238,25 @@ def test_sixteen_national_holidays_and_no_day_twice(year: int) -> None:
     assert days == sorted(set(days))
     assert {day.year for day in days} == {year}
     assert {date(year, 1, 1), date(year, 1, 2), date(year, 1, 3), date(year, 12, 31)} <= set(days)
+
+
+@given(years)
+def test_london_has_eight_weekdays_a_year(year: int) -> None:
+    days = [prediction.day for prediction in london(year)]
+    assert len(days) == 8 and days == sorted(set(days))
+    assert all(day.year == year and day.weekday() < 5 for day in days)
+    assert [p.confidence for p in london(year)].count("medium") == 2
+    assert {p.day.month for p in london(year) if p.confidence == "medium"} == {5}
+
+
+@given(years)
+def test_new_york_has_eleven_days_a_year_and_no_sunday(year: int) -> None:
+    days = [prediction.day for prediction in new_york(year)]
+    assert len(days) == 11 and days == sorted(set(days))
+    assert all(day.year == year and day.weekday() != SUNDAY for day in days)
+    assert {p.confidence for p in new_york(year)} == {"high"}
+    (thanksgiving,) = [p.day for p in new_york(year) if p.name == "Thanksgiving Day"]
+    assert 22 <= thanksgiving.day <= 28, "the fourth Thursday, and not always the last"
 
 
 @given(years)
@@ -335,3 +419,102 @@ def test_a_calendar_without_a_predictor_gets_nothing(tree: Path) -> None:
     assert main(["--root", str(tree)]) == 0
     (found,) = [c for c in read(tree / OUTPUT)["calendars"] if c["calendar_id"] == "ZZAA"]
     assert found["closures"] == []
+
+
+# Withdrawn predictions (D32), on the London year 2022.
+
+MOVED = {"calendar_id": "GBLO", "date": "2022-05-30", "reason": "Moved to 2 June by proclamation.",
+         "source_title": "Invented proclamation", "source_url": "https://example.org/proclamation",
+         "checked_on": "2050-01-02"}
+ADDED = ("2022-06-02", "2022-06-03", "2022-09-19")
+
+
+def london_2022(root: Path, exceptions: list[dict[str, Any]], added: tuple[str, ...] = ADDED) -> int:
+    """Build an invented repository where the London year 2022 is predicted."""
+    tree = repo_tree.build(root)
+    data = read(tree / MINIMAL)
+    (tree / MINIMAL).unlink()
+    data.update(calendar_id="GBLO", fpml_business_center="GBLO",
+                generation_range=["2022-01-01", "2022-12-31"],
+                closures=[typed(day) for day in added])
+    data["weekend"][0]["effective_from"] = "2022-01-01"
+    data["verification"]["coverage"].update({
+        "from": "2022-01-01", "to": "2022-12-31",
+        "sources": [span(date(2022, 1, 1), date(2022, 12, 31))],
+    })
+    write(tree / "calendars/GBLO.json", data)
+    write(tree / EXCEPTIONS, {"exceptions": exceptions})
+    return main(["--root", str(tree)])
+
+
+def answers(root: Path, *days: str) -> list[bool]:
+    (found,) = [c for c in read(root / OUTPUT)["calendars"] if c["calendar_id"] == "GBLO"]
+    return [ask(found, day).is_open for day in days]
+
+
+def test_a_moved_day_opens_and_its_new_date_closes(tmp_path: Path) -> None:
+    moved = ("2022-05-30", "2022-06-02")
+    assert london_2022(tmp_path / "before", [], ()) == 0
+    assert answers(tmp_path / "before", *moved) == [False, True]
+    assert london_2022(tmp_path / "after", [MOVED]) == 0
+    assert answers(tmp_path / "after", *moved) == [True, False]
+    closures = read(tmp_path / "after" / OUTPUT)["calendars"]
+    (found,) = [c["closures"] for c in closures if c["calendar_id"] == "GBLO"]
+    assert [c["date"][5:] for c in found] == GOV_UK[2022].split()
+
+
+def test_an_authority_can_confirm_a_predicted_day(tmp_path: Path) -> None:
+    """The prediction is withdrawn, and the same day is typed with the authority's citation."""
+    confirmed = {**MOVED, "date": "2022-05-02", "reason": "Confirmed."}
+    assert london_2022(tmp_path / "typed", [], ("2022-05-02",)) == 1
+    assert london_2022(tmp_path / "both", [confirmed], ("2022-05-02",)) == 0
+    assert answers(tmp_path / "both", "2022-05-02") == [False]
+
+
+@pytest.mark.parametrize(
+    "change",
+    [{"date": "2022-05-31"}, {"date": "2023-05-29"}, {"calendar_id": "ZZZZ"},
+     {"calendar_id": "JPTO"}],
+    ids=["not predicted", "outside the span", "unknown calendar", "calendar not in the tree"],
+)
+def test_an_exception_that_matches_nothing_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], change: dict[str, str]
+) -> None:
+    entry = {**MOVED, **change}
+    assert london_2022(tmp_path / "repo", [MOVED, entry]) == 1
+    assert capsys.readouterr().err.splitlines() == [
+        f"{EXCEPTIONS}: $.exceptions[1]: {entry['calendar_id']} {entry['date']} matches no "
+        "predicted date; remove it, or correct it"
+    ]
+    assert not answers_exist(tmp_path / "repo")
+
+
+def answers_exist(root: Path) -> bool:
+    return any(c["calendar_id"] == "GBLO" for c in read(root / OUTPUT)["calendars"])
+
+
+@pytest.mark.parametrize(
+    ("exceptions", "message"),
+    [
+        ([MOVED, MOVED], "GBLO 2022-05-30 is there twice"),
+        ([{**MOVED, "note": "x"}], "needs text in calendar_id, date, reason"),
+        ([{k: v for k, v in MOVED.items() if k != "reason"}], "needs text in calendar_id"),
+        ([{**MOVED, "reason": " "}], "needs text in calendar_id"),
+        ([{**MOVED, "date": "2022-05-32"}], ".date: is not a YYYY-MM-DD date"),
+        ([{**MOVED, "source_url": "http://example.org"}], ".source_url: is not an https address"),
+        ("none", 'is not {"exceptions": [...]}'),
+    ],
+)
+def test_a_malformed_exception_cannot_run(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], exceptions: Any, message: str
+) -> None:
+    assert london_2022(tmp_path / "repo", exceptions) == 2
+    assert message in capsys.readouterr().err
+
+
+def test_the_source_of_an_exception_is_watched(tmp_path: Path) -> None:
+    root = tmp_path / "repo"
+    assert london_2022(root, [MOVED]) == 0
+    assert gen_sentinel_sources.main(["--root", str(root)]) == 0
+    listed = {e["url"]: e["used_by"] for e in read(root / "tools/sentinel_sources.json")["sources"]}
+    assert listed["https://example.org/proclamation"] == [EXCEPTIONS]

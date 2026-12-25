@@ -104,7 +104,7 @@ def test_adr_0004_records_its_decisions_and_the_manifest() -> None:
 
 def test_adr_0005_records_its_decisions() -> None:
     found = re.findall(r"^### (D\d+):", ADR5, flags=re.MULTILINE)
-    assert found == [f"D{n}" for n in range(25, 32)]
+    assert found == [f"D{n}" for n in range(25, 33)]
     parts = re.split(r"^### D\d+:", section(ADR5, "## Decisions"), flags=re.MULTILINE)[1:]
     assert all("**Why:**" in part for part in parts)
 

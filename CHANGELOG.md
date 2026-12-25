@@ -40,8 +40,10 @@ The first data.
 - `JPTO`, the bank holidays of Tokyo, and `JP-BOJNET`, the days on which the Bank of Japan's system does not run,
   2026 to 2099. The authorities list 2026 and 2027; the later years are predicted. The list for 2028 is due in
   February 2027.
-- Predicted dates for Tokyo: `tools/predict.py` computes the years after the authority's list. They are marked
-  `predicted`, with a reason and a confidence, because an announcement can change them.
+- Predicted dates for London, New York and Tokyo: `tools/predict.py` computes the years after the authority's list.
+  They are marked `predicted`, with a reason and a confidence, because an announcement can change them.
+- `tools/prediction_exceptions.json` withdraws a predicted date that an authority has moved, with the source. An
+  exception that matches nothing fails the build. The file starts empty.
 - The closed weekdays of London, New York and Tokyo in 2026 and 2027, typed by hand from the authorities'
   pages before the calendars were written, so that a test can compare them.
 - ADR 0005: what a city calendar rests on, how later years are predicted and marked, and a horizon of 2099.

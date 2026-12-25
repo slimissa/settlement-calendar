@@ -2,7 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-12-25
-- **Decided by:** Le P'tit, with control for D25, D28 and D30
+- **Decided by:** Le P'tit, with control for D25, D28, D30 and D31
 
 ## Context
 
@@ -43,7 +43,8 @@ A public-holiday law alone is not enough.
 
 They are computed, and have `evidence: predicted`, never `rule_derived`.
 
-- `tools/predict.py` is a library with one predictor for London and one for Tokyo, in a table by `calendar_id`.
+- `tools/predict.py` is a library with one predictor for London, one for New York and one for Tokyo, in a table by
+  `calendar_id`.
 - In a `predicted` span, `tools/build.py` asks the calendar's predictor. With no predictor, nothing is generated.
   This amends the third point of D15.
 - Each entry has `predicted: true`, `predicted_reason`, `predicted_as_of`, `prediction_confidence`, the citation of
@@ -83,11 +84,28 @@ banking one.
 
 ### D31: `USNY` holds the days that two sources share
 
-The calendar, due in session S1c, will hold the days that are on the State of New York's list **and** on which the
-New York Reserve Bank is closed. It waits for the State's lists of 2025 and 2026.
+The calendar holds the days that are on the State of New York's list **and** on which the New York Reserve Bank does
+not operate. Lincoln's Birthday and Election Day are therefore not in it.
 
-**Why:** New York law lets banks close, and never makes them. The State's list also names Lincoln's Birthday and
-Election Day, when the Reserve Bank is open.
+- In the years that the State has listed, 2025 to 2027, `evidence` is `published`: the State names the date, and
+  marks the two days on which the Reserve Bank is open.
+- After the list, dates are `predicted`.
+
+**Why:** New York law lets banks close, and never makes them. The State's list alone would close Lincoln's Birthday
+and Election Day, when the Reserve Bank is open.
+
+### D32: a predicted date can be withdrawn
+
+An authority can move a predicted date, as in London in 2022. Then:
+
+- The new date is typed in `calendars/`, with the authority's citation.
+- The old date goes into `tools/prediction_exceptions.json`, with `calendar_id`, `date`, `reason`, `source_title`,
+  `source_url` and `checked_on`. The predictor no longer gives it.
+- An exception that matches no predicted date fails the build, so it has to go when the year moves to the published
+  list.
+
+**Why:** without it, the old date would stay closed, and nobody could correct it before the authority lists the whole
+year.
 
 ## Consequences
 

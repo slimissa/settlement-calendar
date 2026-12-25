@@ -15,7 +15,8 @@ verification.coverage:
                          listed, and every listed closure must be a date a rule gives
   predicted              tools/predict.py gives the dates, if it has a predictor for the calendar
                          (ADR 0005, D27). They are never typed. Without a predictor, nothing is
-                         generated
+                         generated. tools/prediction_exceptions.json withdraws the dates that an
+                         authority moved, and each exception must match a predicted date (D32)
   unpublished            nothing is generated and nothing is checked
 
 A rule with status closed is compared with closures, and one with status early_close with
@@ -26,10 +27,10 @@ ad_hoc_closures and special_openings never are, because no rule produces them.
   --check      rebuild in memory and compare byte for byte; writes nothing
 
 Exits 1 when the committed file differs from the rebuilt one, when a calendar has no
-calendar_id, when an id appears twice, or when the rules or the predictions of a calendar and its
-dates disagree.
-Exits 2 when a file is missing or is not JSON, or when a calendar with rules does not follow
-schema.json. tools/validate.py checks everything else, in calendars/ and in the built file.
+calendar_id, when an id appears twice, when the rules or the predictions of a calendar and its
+dates disagree, or when an exception matches no predicted date.
+Exits 2 when a file is missing or is not JSON, when a calendar with rules does not follow
+schema.json, or when tools/prediction_exceptions.json has another shape. tools/validate.py checks everything else, in calendars/ and in the built file.
 
 Usage:
   python3 tools/build.py
@@ -53,7 +54,7 @@ from common import (
     read_bytes,
     write_file,
 )
-from predict import PREDICTORS, predicted_closures
+from predict import EXCEPTIONS, PREDICTORS, Withdrawals, predicted_closures, read_withdrawals
 from recurrence import rule_dates
 
 OUTPUT = "settlement_calendar.json"
@@ -89,9 +90,10 @@ def generated_entry(rule: dict[str, Any], day: date) -> dict[str, Any]:
 
 
 def add_predictions(file: str, calendar: dict[str, Any], span: dict[str, Any],
-                    built: dict[str, Any], report: Report) -> None:
+                    built: dict[str, Any], report: Report, withdrawals: Withdrawals) -> None:
     """Add the predicted closures of one span. A predicted date that is typed is reported."""
-    predicted = predicted_closures(calendar["calendar_id"], span)
+    identity = calendar["calendar_id"]
+    predicted = withdrawals.keep(identity, predicted_closures(identity, span))
     days = {entry["date"] for entry in predicted}
     for index, entry in enumerate(calendar["closures"]):
         if span["from"] <= entry["date"] <= span["to"] and (
@@ -104,7 +106,8 @@ def add_predictions(file: str, calendar: dict[str, Any], span: dict[str, Any],
     built["closures"].extend(predicted)
 
 
-def expand(file: str, calendar: dict[str, Any], report: Report) -> dict[str, Any]:
+def expand(file: str, calendar: dict[str, Any], report: Report,
+           withdrawals: Withdrawals) -> dict[str, Any]:
     """The calendar with the dates its rules and its predictor give. Reports each disagreement."""
     rules = calendar.get("rules") or []
     has_predictor = calendar.get("calendar_id") in PREDICTORS
@@ -114,7 +117,7 @@ def expand(file: str, calendar: dict[str, Any], report: Report) -> dict[str, Any
     ruled = {LIST_OF[rule["status"]] for rule in rules}
     for span in calendar["verification"]["coverage"]["sources"]:
         if span["evidence"] == "predicted" and has_predictor:
-            add_predictions(file, calendar, span, built, report)
+            add_predictions(file, calendar, span, built, report, withdrawals)
         if span["evidence"] not in ("published", "rule_derived"):
             continue
         first, last = date.fromisoformat(span["from"]), date.fromisoformat(span["to"])
@@ -197,16 +200,23 @@ def main(argv: list[str] | None = None) -> int:
     report = Report("build")
     calendars: list[tuple[str, Any]] = []
     try:
+        withdrawals = read_withdrawals(root)
         for file in calendar_files(root):
             try:
                 calendar = load_json(root, file)
                 if isinstance(calendar, dict):
-                    calendar = expand(file, calendar, report)
+                    calendar = expand(file, calendar, report, withdrawals)
                 calendars.append((file, calendar))
             except CannotRun as error:
                 report.failed(error)
             except (KeyError, TypeError, ValueError, AttributeError) as error:
                 report.blocked(f"{file}: $: does not follow schema.json ({error!r})")
+        if not report.blockers:
+            for index, identity, day in withdrawals.unused():
+                report.problem(
+                    EXCEPTIONS, f"$.exceptions[{index}]",
+                    f"{identity} {day} matches no predicted date; remove it, or correct it",
+                )
         built = assemble(read_meta(root), calendars, report)
         if not report.problems and not report.blockers:
             if not args.check:
