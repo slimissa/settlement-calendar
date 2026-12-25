@@ -43,6 +43,15 @@
       ]
     },
     {
+      "id": "authority-393e202715d9",
+      "kind": "authority",
+      "url": "https://www.gov.uk/bank-holidays",
+      "used_by": [
+        "calendars/GB-CHAPS.json",
+        "calendars/GBLO.json"
+      ]
+    },
+    {
       "id": "authority-4341db078d37",
       "kind": "authority",
       "url": "https://www.federalreserve.gov/aboutthefed/chapter-6-reporting-requirements.htm",
@@ -126,6 +135,14 @@
       ]
     },
     {
+      "id": "authority-e552a84c6ab0",
+      "kind": "authority",
+      "url": "https://www.bankofengland.co.uk/payments/chaps",
+      "used_by": [
+        "calendars/GB-CHAPS.json"
+      ]
+    },
+    {
       "id": "authority-e71f469eb313",
       "kind": "authority",
       "url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
@@ -151,6 +168,14 @@
       "used_by": [
         "calendars/JP-BOJNET.json",
         "calendars/JPTO.json"
+      ]
+    },
+    {
+      "id": "authority-fe77d423bf5d",
+      "kind": "authority",
+      "url": "https://www.legislation.gov.uk/ukpga/1971/80",
+      "used_by": [
+        "calendars/GBLO.json"
       ]
     },
     {

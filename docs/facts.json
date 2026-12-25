@@ -1,18 +1,18 @@
 {
-  "calendars": 8,
+  "calendars": 10,
   "entries": {
     "ad_hoc_closures": 1,
-    "closures": 5182,
+    "closures": 5814,
     "cutoffs": 0,
     "early_closes": 22,
     "operating_hours": 0,
     "rules": 39,
     "special_openings": 0,
-    "weekend": 8
+    "weekend": 10
   },
   "evidence": {
-    "predicted": 2986,
-    "published": 360,
+    "predicted": 3546,
+    "published": 432,
     "rule_derived": 1852,
     "tentative": 1,
     "unconfirmed": 6

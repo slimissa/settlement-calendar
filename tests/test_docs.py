@@ -119,7 +119,7 @@ def test_source_notes_use_only_recorded_sources() -> None:
     cited = {(entry["source_url"], entry["checked_on"])
              for _, entry in walk(built()) if "source_url" in entry}
     links = re.findall(r"\]\((https://[^)]+)\)", NOTES)
-    assert len(links) == 15
+    assert len(links) == 19
     noted = " ".join(calendar["note"] for calendar in built().values())
     for link in links:
         assert link in {url for url, _ in cited} or link in ADR3 or link in noted, link

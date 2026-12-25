@@ -37,6 +37,9 @@ The first data.
 - ADR 0004: the outer structure shared with fin-conventions.
 - Schema 1.1.0: `kind` accepts `benchmark_publication`, for the days on which a benchmark has a rate. Rule V13
   checks the id of such a calendar. No calendar uses it yet, and every file valid under 1.0.0 stays valid.
+- `GBLO`, the bank holidays of London, 2025 to 2099. GOV.UK lists the years to 2029; the later ones are predicted.
+- `GB-CHAPS`, the days on which CHAPS does not run, 2025 to 2028 only. The Bank of England proposes to settle on
+  a weekend day and on most bank holidays, from 2029 at the earliest.
 - `JPTO`, the bank holidays of Tokyo, and `JP-BOJNET`, the days on which the Bank of Japan's system does not run,
   2026 to 2099. The authorities list 2026 and 2027; the later years are predicted. The list for 2028 is due in
   February 2027.

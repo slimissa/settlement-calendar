@@ -1,0 +1,501 @@
+{
+  "calendar_id": "GBLO",
+  "name": "London bank holidays",
+  "fpml_business_center": "GBLO",
+  "kind": "banking_day",
+  "authority": {
+    "name": "UK Government",
+    "mic": null,
+    "lei": null
+  },
+  "currencies": [
+    "GBP"
+  ],
+  "country_code": "GB",
+  "timezone": "Europe/London",
+  "generation_range": [
+    "2025-01-01",
+    "2099-12-31"
+  ],
+  "weekend": [
+    {
+      "effective_from": "2025-01-01",
+      "weekend_days": [
+        5,
+        6
+      ],
+      "source_title": "Banking and Financial Dealings Act 1971",
+      "source_url": "https://www.legislation.gov.uk/ukpga/1971/80",
+      "checked_on": "2026-12-24"
+    }
+  ],
+  "rules": [],
+  "closures": [
+    {
+      "date": "2025-01-01",
+      "name": "New Year's Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2025-04-18",
+      "name": "Good Friday",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2025-04-21",
+      "name": "Easter Monday",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2025-05-05",
+      "name": "Early May bank holiday",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2025-05-26",
+      "name": "Spring bank holiday",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2025-08-25",
+      "name": "Summer bank holiday",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2025-12-25",
+      "name": "Christmas Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2025-12-26",
+      "name": "Boxing Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2026-01-01",
+      "name": "New Year's Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2026-04-03",
+      "name": "Good Friday",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2026-04-06",
+      "name": "Easter Monday",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2026-05-04",
+      "name": "Early May bank holiday",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2026-05-25",
+      "name": "Spring bank holiday",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2026-08-31",
+      "name": "Summer bank holiday",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2026-12-25",
+      "name": "Christmas Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2026-12-28",
+      "name": "Boxing Day (substitute day)",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2027-03-26",
+      "name": "Good Friday",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2027-03-29",
+      "name": "Easter Monday",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2027-05-03",
+      "name": "Early May bank holiday",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2027-05-31",
+      "name": "Spring bank holiday",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2027-08-30",
+      "name": "Summer bank holiday",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2027-12-27",
+      "name": "Christmas Day (substitute day)",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2027-12-28",
+      "name": "Boxing Day (substitute day)",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2028-01-03",
+      "name": "New Year's Day (substitute day)",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2028-04-14",
+      "name": "Good Friday",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2028-04-17",
+      "name": "Easter Monday",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2028-05-01",
+      "name": "Early May bank holiday",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2028-05-29",
+      "name": "Spring bank holiday",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2028-08-28",
+      "name": "Summer bank holiday",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2028-12-25",
+      "name": "Christmas Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2028-12-26",
+      "name": "Boxing Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2029-01-01",
+      "name": "New Year's Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2029-03-30",
+      "name": "Good Friday",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2029-04-02",
+      "name": "Easter Monday",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2029-05-07",
+      "name": "Early May bank holiday",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2029-05-28",
+      "name": "Spring bank holiday",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2029-08-27",
+      "name": "Summer bank holiday",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2029-12-25",
+      "name": "Christmas Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    },
+    {
+      "date": "2029-12-26",
+      "name": "Boxing Day",
+      "status": "closed",
+      "predicted": false,
+      "evidence": "published",
+      "source_title": "UK bank holidays",
+      "source_url": "https://www.gov.uk/bank-holidays",
+      "checked_on": "2026-12-24"
+    }
+  ],
+  "ad_hoc_closures": [],
+  "special_openings": [],
+  "early_closes": [],
+  "operating_hours": [],
+  "cutoffs": [],
+  "fetcher_status": "none",
+  "verification": {
+    "class": "single_source",
+    "basis": "curated",
+    "last_checked": "2026-12-24",
+    "reference_note": "No reference compared yet: the comparison with other calendars comes in session S3. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand.",
+    "coverage": {
+      "from": "2025-01-01",
+      "to": "2099-12-31",
+      "sources": [
+        {
+          "from": "2025-01-01",
+          "to": "2029-12-31",
+          "source": "GOV.UK list of bank holidays, England and Wales",
+          "evidence": "published",
+          "documents": [
+            {
+              "source_title": "UK bank holidays",
+              "source_url": "https://www.gov.uk/bank-holidays",
+              "checked_on": "2026-12-24",
+              "covers_to": "2029-12-31"
+            },
+            {
+              "source_title": "Banking and Financial Dealings Act 1971",
+              "source_url": "https://www.legislation.gov.uk/ukpga/1971/80",
+              "checked_on": "2026-12-24",
+              "covers_to": "2099-12-31"
+            }
+          ],
+          "unconfirmed": [],
+          "contradicted_by": [],
+          "recheck_date": "2027-12-15"
+        },
+        {
+          "from": "2030-01-01",
+          "to": "2099-12-31",
+          "source": "The pattern of the GOV.UK list, applied to later years",
+          "evidence": "predicted",
+          "documents": [
+            {
+              "source_title": "UK bank holidays",
+              "source_url": "https://www.gov.uk/bank-holidays",
+              "checked_on": "2026-12-24",
+              "covers_to": "2029-12-31"
+            },
+            {
+              "source_title": "Banking and Financial Dealings Act 1971",
+              "source_url": "https://www.legislation.gov.uk/ukpga/1971/80",
+              "checked_on": "2026-12-24",
+              "covers_to": "2099-12-31"
+            }
+          ],
+          "unconfirmed": [],
+          "contradicted_by": [],
+          "recheck_date": "2027-12-15"
+        }
+      ]
+    },
+    "hours": []
+  },
+  "note": "The list is that of England and Wales; Scotland and Northern Ireland have their own. Under the Banking and Financial Dealings Act 1971, nobody can be made to pay on a bank holiday (section 1(4)), and Saturday and Sunday are non-business days for bills of exchange (section 3(1)), which is what the weekend cites (ADR 0005, D26). Schedule 1 of the Act names only part of the list for England and Wales: it has neither New Year's Day, nor Good Friday, nor the first Monday of May, nor Christmas Day, nor 28 December. When 26 December is a Saturday, as in 2026, it names that Saturday, and the list names Monday 28 December. The calendar follows the list. A bank holiday that falls on a weekend has no entry: the list names its substitute weekday only. From 2030 the dates are predicted (ADR 0005, D27). A royal proclamation can replace a day of the Act by another one, or add a day (section 1(2) and (3)): in 2022 the Spring bank holiday moved to 2 June, and days were added in 2022 and 2023."
+}

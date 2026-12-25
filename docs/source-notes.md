@@ -140,3 +140,33 @@ on which its offices are closed. Two more of its documents, both read on 2026-12
 
 **`JP-BOJNET` has the holidays of the Bank for both services.** For bonds, a document says so. For funds
 transfers, none that was read does, and the calendar's `note` says that.
+
+## London: the Act and the list
+
+The [Banking and Financial Dealings Act 1971](https://www.legislation.gov.uk/ukpga/1971/80) says what a bank holiday
+is: a day on which nobody can be made to pay. [GOV.UK](https://www.gov.uk/bank-holidays) lists the days. Both were
+read on 2026-12-24, for England and Wales, and they do not name the same days.
+
+| Day | Schedule 1 of the Act | GOV.UK's list |
+| --- | --- | --- |
+| New Year's Day, Good Friday, the first Monday of May, Christmas Day | Not named | Listed |
+| Easter Monday, the last Mondays of May and August | Named | Listed |
+| 26 December 2026, a Saturday | Named | Not listed. Monday 28 December is, as the substitute day |
+
+**`GBLO` follows the list.** The Act explains part of the gap. It takes Good Friday and Christmas Day as its measure
+of a day on which nobody has to pay, and a proclamation can add a day or replace one.
+
+**From 2030 the dates are predicted.** The pattern gives every date listed from 2021 to 2029 but four, and one date
+that is not listed. All five come from events: in 2022 the Spring bank holiday moved to 2 June, two days were added
+that year, and one was added in 2023.
+
+## CHAPS after 2028
+
+[The Bank of England](https://www.bankofengland.co.uk/payments/chaps) says that CHAPS runs from Monday to Friday, except
+on bank or public holidays in England and Wales. Its
+[paper of May 2026](https://www.bankofengland.co.uk/paper/2026/cp/extending-rtgs-and-chaps-settlement-hours-next-steps)
+proposes to settle on one weekend day, most likely Sunday, and on most bank holidays, not before 2029. Christmas Day and
+New Year's Day would stay closed. Both pages were read on 2026-12-24.
+
+**`GB-CHAPS` ends on 2028-12-31**, and a question about a later day raises an error (D4, D28). The paper is a proposal,
+so no later day is recorded, open or closed.

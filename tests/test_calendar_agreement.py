@@ -34,6 +34,15 @@ def test_the_two_tokyo_calendars_agree_to_the_end() -> None:
         assert [c[field] for c in first["closures"]] == [c[field] for c in second["closures"]]
 
 
+def test_the_two_london_calendars_agree_while_both_run() -> None:
+    pair = ("GBLO", "GB-CHAPS")
+    compared = shared_days(pair)
+    assert (compared[0], compared[-1]) == ("2025-01-01", "2028-12-31")
+    first, second = (built_calendars()[identity] for identity in pair)
+    for day in compared:
+        assert is_business_day(first, day) == is_business_day(second, day), day
+
+
 # Typed from paragraph 60.52 of the Federal Reserve's Financial Accounting Manual, January 2026.
 MANUAL = "https://www.federalreserve.gov/aboutthefed/chapter-6-reporting-requirements.htm"
 PATTERN = [
