@@ -18,7 +18,7 @@ comes from. The data is plain JSON that a schema describes: a package for Python
 
 | Fact | Value |
 | --- | --- |
-| Newest release | 0.1.0 |
+| Newest release | 0.2.0 |
 | Schema version | 1.1.0 |
 | Format of the built file | 2.0.0 |
 | Calendars | 11 |

@@ -1,48 +1,136 @@
 {
-  "commit": null,
   "counts": {
-    "calendars": 0,
+    "calendars": 11,
     "entries": {
-      "ad_hoc_closures": 0,
-      "closures": 0,
+      "ad_hoc_closures": 1,
+      "closures": 6639,
       "cutoffs": 0,
-      "early_closes": 0,
+      "early_closes": 22,
       "operating_hours": 0,
-      "rules": 0,
+      "rules": 39,
       "special_openings": 0,
-      "weekend": 0
+      "weekend": 11
     },
     "evidence": {
-      "predicted": 0,
-      "published": 0,
-      "rule_derived": 0,
-      "tentative": 0,
-      "unconfirmed": 0
+      "predicted": 4338,
+      "published": 465,
+      "rule_derived": 1852,
+      "tentative": 1,
+      "unconfirmed": 6
     },
     "fpml_codes": 212,
     "registry_snapshots": 3,
     "validation_rules": 17
   },
-  "distribution": "source-only",
   "files": [
     {
-      "bytes": 49165,
-      "layer": 1,
-      "path": "schema.json",
-      "sha256": "91eb5b20157a7e6b2f2c8a9f55103b240b63f1828a6397cb66f71cc2e2887350"
+      "bytes": 11357,
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
     },
     {
-      "bytes": 376,
+      "bytes": 510,
+      "path": "NOTICE",
+      "sha256": "3921f842e91bba53c1b78e0cf21928de4211a39d95f5910126faac79fe95e388"
+    },
+    {
+      "bytes": 6,
+      "path": "VERSION",
+      "sha256": "1f930dd1f133c1f97a94fe3acb8db34372cf4c01ffdb2b3ff4ca72f9494121e9"
+    },
+    {
+      "bytes": 6616,
+      "path": "docs/built_format.md",
+      "sha256": "a66476557c5e42b932e5ed730c11429002432224453bf918671f35b4984c04a0"
+    },
+    {
+      "bytes": 8743,
+      "path": "docs/query_semantics.md",
+      "sha256": "ff3e41d1c127c200665b78e3b7b8059a433dfd2c4eea8a1781332dd3ad29798e"
+    },
+    {
+      "bytes": 13380,
+      "path": "docs/source-notes.md",
+      "sha256": "c5dc660a881928b7e9ecc5d2e2bed97c6f9e31d580e748f7d4a17996d754d730"
+    },
+    {
+      "bytes": 3038,
+      "path": "registry_release.schema.json",
+      "sha256": "450044e058e4589905b74d0d9226d544e4c74e3c7d880f303cbc3604a9cdfa5c"
+    },
+    {
+      "bytes": 49547,
+      "layer": 1,
+      "path": "schema.json",
+      "sha256": "d6087244e00694ae04ed67e32def0add3763771a927109390b0a40a46cfec09b"
+    },
+    {
+      "bytes": 48675,
+      "layer": 1,
+      "path": "schema/built.schema.json",
+      "sha256": "99ea03828806f5ed5bf934c698fc879d4101b49db1e4cb2307f58ea930222962"
+    },
+    {
+      "bytes": 2244576,
       "layer": 1,
       "path": "settlement_calendar.json",
-      "sha256": "8ce861c466c09f4acf312a7d3abaebe7573a95a056aa733de544e59b2a47ca59"
+      "sha256": "068688257927cf6ce04e34b223e930261913c9125a32d0f7fc8e13886529118b"
+    },
+    {
+      "bytes": 67489,
+      "path": "tests/fixtures/queries/cases.json",
+      "sha256": "7f5de5e7707d0480bf48c965f9ac197a65cd42c67c26bbf3d1638307448e19fb"
+    },
+    {
+      "bytes": 19900,
+      "path": "tests/fixtures/queries/registry.json",
+      "sha256": "7ee2fb0980bd4b90d9a8f8f2ad6c7fecbdab553d7ca8e4234388adfde8b86f58"
+    },
+    {
+      "bytes": 13317,
+      "path": "tests/fixtures/queries/steps.json",
+      "sha256": "e4b081d3118d2357d5f45c8e591c87f2dd9c7bb7c34ebaa9284bb315c73e5cdf"
+    },
+    {
+      "bytes": 3345,
+      "path": "wrappers/python/README.md",
+      "sha256": "9deb770dd8e6fe59d6879fc7e44844b2e38ece5e29cdc04ff40adc4e4ffed4f7"
+    },
+    {
+      "bytes": 1125,
+      "path": "wrappers/python/pyproject.toml",
+      "sha256": "f3bd62db1fd79b0e4d340782018416e4ed95022f60bd0f16811d6ba5904c9a78"
+    },
+    {
+      "bytes": 1315,
+      "path": "wrappers/python/settlement_calendar/__init__.py",
+      "sha256": "57e1a31b846edd4df097aba90182ae70ebd31170023762c482bdebf1e5090472"
+    },
+    {
+      "bytes": 2836,
+      "path": "wrappers/python/settlement_calendar/_answers.py",
+      "sha256": "8d6a72c075e8842bcb3362c361f6a72d09bf231205f4ea97b84b30f8409121c5"
+    },
+    {
+      "bytes": 882,
+      "path": "wrappers/python/settlement_calendar/_errors.py",
+      "sha256": "764047c7de136846fd91cb7eb16a99341e2c9a804d35997ceab30944358d13b7"
+    },
+    {
+      "bytes": 16355,
+      "path": "wrappers/python/settlement_calendar/_registry.py",
+      "sha256": "87a261435992caa173ad192c60e792798d6c321e19d0a811725859c356963fc2"
+    },
+    {
+      "bytes": 0,
+      "path": "wrappers/python/settlement_calendar/py.typed",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
   ],
   "registry": "settlement-calendar",
-  "released": "2026-12-23",
-  "schema_version": "1.0.0",
-  "tag": "v0.1.0",
-  "tag_object": null,
+  "released": "2026-12-25",
+  "schema_version": "1.1.0",
+  "tag": "v0.2.0",
   "vendors": [
     {
       "file": "tools/fpml/business_center.json",
@@ -57,16 +145,16 @@
       "name": "iso10383",
       "review_by": "2027-03-01",
       "sha256": "3c4816cc8ceef5240daf778d0bb24d361cec7e9a215777bd6bfa5b57ae057747",
-      "source_version": "1.1.10",
-      "vendored_at": "2026-12-23"
+      "source_version": "1.2.0",
+      "vendored_at": "2026-12-25"
     },
     {
       "file": "tools/iso3166_snapshot.json",
       "name": "iso3166",
       "review_by": "2027-03-01",
       "sha256": "501d01c78db68530808b8e25e52e3eaf5d51deed8d0dc9c2b2fbb9c31c7cf4e2",
-      "source_version": "1.15.5",
-      "vendored_at": "2026-12-23"
+      "source_version": "1.15.8",
+      "vendored_at": "2026-12-25"
     },
     {
       "file": "tools/iso4217_snapshot.json",
@@ -74,7 +162,7 @@
       "review_by": "2027-03-01",
       "sha256": "aa3a212e05fb9b7ff4afba3ed61673e29154d8f580c367dd9a236d2c7be4c9fa",
       "source_version": "1.9.7",
-      "vendored_at": "2026-12-23"
+      "vendored_at": "2026-12-25"
     },
     {
       "file": "tools/sentinel_gates.schema.json",
@@ -85,5 +173,5 @@
       "vendored_at": "2026-12-23"
     }
   ],
-  "version": "0.1.0"
+  "version": "0.2.0"
 }

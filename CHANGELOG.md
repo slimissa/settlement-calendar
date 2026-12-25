@@ -6,6 +6,8 @@ All notable changes to this registry are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-25
+
 The first data.
 
 ### Added
