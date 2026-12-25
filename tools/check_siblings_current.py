@@ -10,7 +10,7 @@ vendor_snapshots.py does, and compares them with the committed snapshot. Writes 
                    registry, then how many more there are
 
 Also exits 1 when the pinned tag no longer exists upstream. Exits 2 when a registry cannot be
-reached, has no release tag, or publishes a file with an unknown structure.
+reached in three tries, has no release tag, or publishes a file with an unknown structure.
 
 This check runs in the daily workflow and not in `make gate`, because a sibling's release must
 not turn a push red (H8). To update a snapshot: change the pin in tools/vendor_snapshots.py, then run
@@ -23,6 +23,7 @@ Usage:
 from __future__ import annotations
 
 import json
+import time
 from collections.abc import Callable
 from dataclasses import replace
 from pathlib import Path
@@ -38,6 +39,7 @@ from common import (
     parse_version,
     release_versions,
     run_git,
+    try_again,
 )
 from vendor_snapshots import SIBLINGS, Fetch, Sibling, build, fetch_url
 
@@ -50,10 +52,11 @@ HOW_TO_UPDATE = (
 ListTags = Callable[[Sibling], str]
 
 
-def remote_tags(sibling: Sibling) -> str:
-    """What git ls-remote prints for one registry."""
+def remote_tags(sibling: Sibling, wait: Callable[[float], object] = time.sleep) -> str:
+    """What git ls-remote prints for one registry. A network failure is tried again."""
     url = f"https://github.com/slimissa/{sibling.repository}.git"
-    return run_git(["ls-remote", "--tags", url], DEFAULT_ROOT).decode("utf-8", "replace")
+    listing = try_again(lambda: run_git(["ls-remote", "--tags", url], DEFAULT_ROOT), wait)
+    return listing.decode("utf-8", "replace")
 
 
 def listed_versions(listing: str) -> set[Version]:

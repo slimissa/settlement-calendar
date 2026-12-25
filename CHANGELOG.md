@@ -68,6 +68,8 @@ The first data.
 
 ### Fixed
 
+- A check that reads the network tries three times before it fails. A single 503 from the host of the sibling
+  registries had turned a push red.
 - Only a release writes `registry_release.json`. Until now every change on `main` rewrote it, so between releases
   it was named v0.1.0 and held the hash of data that was never released. The tag v0.1.0 was never affected.
 

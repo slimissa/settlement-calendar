@@ -2,16 +2,21 @@
 
 from __future__ import annotations
 
+import http.client as http_client
+import io
 import json
 import re
+import ssl
 import urllib.error
 import urllib.request
+from email.message import Message
+from functools import partial
 from pathlib import Path
 from typing import Any
 
 import pytest
 import vendor_snapshots
-from common import CannotRun, sha256
+from common import WAITS, CannotRun, sha256
 from vendor_snapshots import REVIEW_BY, SIBLINGS, fetch_url, main
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -174,12 +179,90 @@ def test_network_failure_cannot_run(
         assert timeout == 60
         raise urllib.error.URLError("no route")
 
+    waited: list[float] = []
     run(tmp_path, WRITE)
     monkeypatch.setattr(urllib.request, "urlopen", fail)
-    assert main(["--root", str(tmp_path), "--check"]) == 2
-    assert capsys.readouterr().err.count("cannot fetch the file") == len(SIBLINGS)
-    with pytest.raises(CannotRun):
-        fetch_url(SIBLINGS[0].url)
+    patient = partial(fetch_url, wait=waited.append)
+    assert main(["--root", str(tmp_path), "--check"], fetch=patient) == 2
+    out, err = capsys.readouterr()
+    assert err.count("cannot fetch the file") == len(SIBLINGS)
+    assert out.count("try 1 of 3 failed") == out.count("try 2 of 3 failed") == len(SIBLINGS)
+    assert waited == [2, 5] * len(SIBLINGS)
+
+
+# --- trying again (D37) ---------------------------------------------------------------------
+
+
+class Host:
+    """Stands for urlopen. It gives each answer once, in order: an exception or some bytes."""
+
+    def __init__(self, *answers: Exception | bytes) -> None:
+        self.answers = list(answers)
+        self.waited: list[float] = []
+
+    def __call__(self, url: str, timeout: float) -> io.BytesIO:
+        answer = self.answers.pop(0)
+        if isinstance(answer, Exception):
+            raise answer
+        return io.BytesIO(answer)
+
+
+def http(code: int) -> urllib.error.HTTPError:
+    return urllib.error.HTTPError("https://example.org", code, "Invented", Message(), None)
+
+
+PASSING = {
+    "503": http(503), "500": http(500), "429": http(429), "timeout": TimeoutError("timed out"),
+    "connect timeout": urllib.error.URLError(TimeoutError("timed out")),
+    "reset": ConnectionResetError("reset"), "no name": urllib.error.URLError(OSError("no name")),
+    "cut short": http_client.IncompleteRead(b"a"),
+}
+LASTING = {
+    "404": http(404), "403": http(403), "401": http(401),
+    "certificate": urllib.error.URLError(ssl.SSLCertVerificationError("bad certificate")),
+}
+
+
+def ask(monkeypatch: pytest.MonkeyPatch, *answers: Exception | bytes) -> tuple[Host, Any]:
+    host = Host(*answers)
+    monkeypatch.setattr(urllib.request, "urlopen", host)
+    try:
+        return host, fetch_url("https://example.org/a", wait=host.waited.append)
+    except CannotRun as error:
+        return host, str(error)
+
+
+@pytest.mark.parametrize("failure", PASSING.values(), ids=PASSING)
+def test_a_passing_failure_is_tried_again(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], failure: Exception
+) -> None:
+    host, got = ask(monkeypatch, failure, b"content")
+    assert (got, host.waited) == (b"content", [2])
+    assert capsys.readouterr().out.startswith("try 1 of 3 failed: https://example.org/a: $: cannot")
+    host, got = ask(monkeypatch, failure, failure, b"content")
+    assert (got, host.waited) == (b"content", [2, 5])
+
+
+def test_the_third_failure_is_final(monkeypatch: pytest.MonkeyPatch) -> None:
+    host, got = ask(monkeypatch, http(503), http(503), http(503), b"never read")
+    assert "cannot fetch the file (HTTP Error 503" in got
+    assert (host.waited, host.answers) == ([2, 5], [b"never read"])
+
+
+@pytest.mark.parametrize("failure", LASTING.values(), ids=LASTING)
+def test_a_lasting_failure_is_not_tried_again(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], failure: Exception
+) -> None:
+    host, got = ask(monkeypatch, failure, b"never read")
+    assert "cannot fetch the file" in got and host.waited == []
+    assert capsys.readouterr().out == ""
+
+
+def test_the_gate_leaves_time_for_every_try() -> None:
+    gates = json.loads((ROOT / "tools/sentinel_gates.json").read_text(encoding="utf-8"))["gates"]
+    (gate,) = [g for g in gates if g["id"] == "vendor_snapshots"]
+    worst = len(SIBLINGS) * ((len(WAITS) + 1) * vendor_snapshots.TIMEOUT_SECONDS + sum(WAITS))
+    assert gate["timeout_s"] >= worst
 
 
 @pytest.mark.parametrize(

@@ -12,7 +12,7 @@ from typing import Any
 
 import pytest
 import vendor_snapshots
-from check_siblings_current import LIMIT, differences, listed_versions, main
+from check_siblings_current import LIMIT, differences, listed_versions, main, remote_tags
 from common import CannotRun
 from vendor_snapshots import SIBLINGS, Sibling
 
@@ -204,6 +204,40 @@ def test_unreachable_registry_cannot_run(
     monkeypatch.setattr(subprocess, "run", fail)
     assert main(["--root", str(tree)]) == 2
     assert capsys.readouterr().err.count("fatal: no route") == len(SIBLINGS)
+
+
+UNREACHABLE = "fatal: unable to access 'https://example.org/': "
+
+
+@pytest.mark.parametrize(
+    ("message", "tries"),
+    [
+        (f"{UNREACHABLE}The requested URL returned error: 503", 3),
+        (f"{UNREACHABLE}The requested URL returned error: 429", 3),
+        (f"{UNREACHABLE}Could not resolve host: example.org", 3),
+        ("error: RPC failed\nfatal: the remote end hung up unexpectedly", 3),
+        (None, 3),  # git itself does not answer in time
+        (f"{UNREACHABLE}The requested URL returned error: 404", 1),
+        ("remote: Repository not found.\nfatal: repository not found", 1),
+        (f"{UNREACHABLE}SSL certificate problem: unable to get local issuer certificate", 1),
+    ],
+)
+def test_git_is_asked_again_when_the_network_fails(
+    monkeypatch: pytest.MonkeyPatch, message: str | None, tries: int
+) -> None:
+    asked: list[list[str]] = []
+    waited: list[float] = []
+
+    def fail(command: list[str], **options: Any) -> None:
+        asked.append(command)
+        if message is None:
+            raise subprocess.TimeoutExpired(command, 60)
+        raise subprocess.CalledProcessError(128, command, stderr=message.encode())
+
+    monkeypatch.setattr(subprocess, "run", fail)
+    with pytest.raises(CannotRun):
+        remote_tags(SIBLINGS[0], wait=waited.append)
+    assert len(asked) == tries and waited == [2, 5][: tries - 1]
 
 
 def test_missing_snapshot_cannot_run(tree: Path, remote: Remote) -> None:

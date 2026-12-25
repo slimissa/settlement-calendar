@@ -43,6 +43,7 @@
     {"file": "tests/ground_truth/JPTO_2026.json", "contains": "\"2026-09-22\""},
     {"file": "tests/ground_truth/JP-BOJNET_2027.json", "contains": "\"2027-03-22\""},
     {"file": "schema.json", "contains": "\"benchmark_publication\""},
+    {"file": "tools/common.py", "contains": "def try_again"},
     {"file": "tools/registry_meta.json", "contains": "\"schema_version\": \"1.1.0\""},
     {"file": "docs/decisions/0005-city-calendars-and-predictions.md", "contains": "### D32"},
     {"file": "tools/iso3166_snapshot.meta.json", "contains": "\"source_version\": \"1.15.8\""},

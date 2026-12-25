@@ -11,7 +11,8 @@ The registry versions are pinned in SIBLINGS below, and only pinned tags are fet
 
 Exits 1 when a committed file differs from the rebuilt one, or when the upstream file is not
 the pinned version or lists an entry twice. Exits 2 when a committed file is missing or
-unreadable, when an upstream file has an unknown structure, or when the network fails.
+unreadable, when an upstream file has an unknown structure, or when the network fails three times (ADR 0006,
+D37). A timeout, a lost connection, HTTP 429 and 5xx are tried again; another answer is not.
 
 tools/check_siblings_current.py says every day whether a newer release exists. To move to one:
 change the pin in SIBLINGS, then run --write.
@@ -25,6 +26,9 @@ from __future__ import annotations
 
 import http.client
 import json
+import ssl
+import time
+import urllib.error
 import urllib.request
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -32,6 +36,7 @@ from typing import Any
 
 from common import (
     CannotRun,
+    NetworkFailure,
     Report,
     argument_parser,
     date_argument,
@@ -40,6 +45,7 @@ from common import (
     parse_date,
     read_bytes,
     sha256,
+    try_again,
     write_file,
 )
 
@@ -130,13 +136,29 @@ SIBLINGS = (
 )
 
 
-def fetch_url(url: str) -> bytes:
-    """Download one file. Every network failure becomes CannotRun."""
+TIMEOUT_SECONDS = 60
+
+
+def may_pass(error: Exception) -> bool:
+    """Whether the same request may work a few seconds later."""
+    if isinstance(error, urllib.error.HTTPError):
+        return error.code == 429 or error.code >= 500
+    reason = error.reason if isinstance(error, urllib.error.URLError) else error
+    return not isinstance(reason, (ssl.SSLCertVerificationError, http.client.InvalidURL, ValueError))
+
+
+def download(url: str) -> bytes:
     try:
-        with urllib.request.urlopen(url, timeout=60) as response:
+        with urllib.request.urlopen(url, timeout=TIMEOUT_SECONDS) as response:
             return response.read()
     except (OSError, http.client.HTTPException) as error:
-        raise CannotRun(f"{url}: $: cannot fetch the file ({error})") from error
+        kind = NetworkFailure if may_pass(error) else CannotRun
+        raise kind(f"{url}: $: cannot fetch the file ({error})") from error
+
+
+def fetch_url(url: str, wait: Callable[[float], object] = time.sleep) -> bytes:
+    """Download one file, trying again when the network fails. The last failure is CannotRun."""
+    return try_again(lambda: download(url), wait)
 
 
 def sort_key(code: Any) -> list[str]:

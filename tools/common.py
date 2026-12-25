@@ -17,6 +17,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass
 from datetime import date
@@ -34,6 +35,10 @@ DEFAULT_ROOT = Path(__file__).resolve().parent.parent
 
 class CannotRun(Exception):
     """The check could not run. Reported with exit code 2."""
+
+
+class NetworkFailure(CannotRun):
+    """The network failed in a way that may pass: a timeout, a lost connection, HTTP 429 or 5xx."""
 
 
 class ForbiddenValue(CannotRun):
@@ -256,8 +261,31 @@ def repository_files(root: Path) -> list[str]:
     return [name for name in names if (root / name).is_file()]
 
 
+WAITS = (2, 5)  # seconds before the second and the third try (ADR 0006, D37)
+
+
+def try_again[T](
+    action: Callable[[], T], wait: Callable[[float], object] = time.sleep
+) -> T:
+    """The result of action. A NetworkFailure is tried again, and printed; the last one is raised."""
+    for number, seconds in enumerate(WAITS, start=1):
+        try:
+            return action()
+        except NetworkFailure as error:
+            print(f"try {number} of {len(WAITS) + 1} failed: {error}; again in {seconds}s", flush=True)
+            wait(seconds)
+    return action()
+
+
+# What git prints when the network failed in a way that may pass.
+PASSING_FAILURE = re.compile(
+    r"returned error: (?:429|5\d\d)\b|Could not resolve host|Failed to connect|Couldn't connect"
+    r"|timed out|Connection (?:reset|refused)|Empty reply from server|early EOF|hung up unexpectedly"
+)
+
+
 def run_git(arguments: list[str], root: Path) -> bytes:
-    """The output of one git command. Any failure of git becomes CannotRun."""
+    """The output of one git command. A failure of git is CannotRun, or its kind NetworkFailure."""
     command = ["git", *arguments]
     shown = " ".join(command)
     # A private or missing remote must fail, not wait for a password. LC_ALL=C keeps the messages
@@ -268,10 +296,13 @@ def run_git(arguments: list[str], root: Path) -> bytes:
             command, cwd=root, env=environment, capture_output=True, check=True, timeout=60
         )
     except subprocess.CalledProcessError as error:
-        lines = error.stderr.decode("utf-8", "replace").strip().splitlines()
-        reason = lines[0] if lines else f"exit code {error.returncode}"
-        raise CannotRun(f"{shown}: $: {reason}") from error
-    except (OSError, subprocess.TimeoutExpired) as error:
+        message = error.stderr.decode("utf-8", "replace").strip()
+        reason = message.splitlines()[0] if message else f"exit code {error.returncode}"
+        kind = NetworkFailure if PASSING_FAILURE.search(message) else CannotRun
+        raise kind(f"{shown}: $: {reason}") from error
+    except subprocess.TimeoutExpired as error:
+        raise NetworkFailure(f"{shown}: $: {error}") from error
+    except OSError as error:
         raise CannotRun(f"{shown}: $: {error}") from error
     return done.stdout
 
