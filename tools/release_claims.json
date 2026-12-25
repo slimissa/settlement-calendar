@@ -26,6 +26,8 @@
     {"file": "docs/source-notes.md", "contains": "## The Reserve Banks' pattern"},
     {"file": "tools/predict.py", "contains": "def predicted_closures"},
     {"file": "tests/test_predict.py", "contains": "def test_both_methods_give_the_same_day_for_every_equinox"},
+    {"file": "tests/ground_truth/JPTO_2026.json", "contains": "\"2026-09-22\""},
+    {"file": "tests/ground_truth/JP-BOJNET_2027.json", "contains": "\"2027-03-22\""},
     {"file": "schema.json", "contains": "\"benchmark_publication\""},
     {"file": "tools/registry_meta.json", "contains": "\"schema_version\": \"1.1.0\""},
     {"file": "docs/decisions/0005-city-calendars-and-predictions.md", "contains": "### D31"},

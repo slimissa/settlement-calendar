@@ -57,7 +57,7 @@ def test_ground_truth_is_well_formed(name: str) -> None:
     assert set(data) == {"source", "closed_weekdays", "early_closes"}
     assert data["source"]
     for source in data["source"]:
-        assert re.fullmatch(r"P\d+", source["document"]) and source["url"].startswith("https://")
+        assert re.fullmatch(r"[PQ]\d+", source["document"]) and source["url"].startswith("https://")
         assert re.fullmatch(r"e\d+\.pdf", source["file"])
     early = [e["date"] for e in data["early_closes"]]
     for listed in (data["closed_weekdays"], early):
