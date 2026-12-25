@@ -56,6 +56,10 @@ The first data.
   it on every push and compares it with the full form (ADR 0006).
 - The weekends of `GBLO` and `USNY` cite pages that state them: the Bank of England for CHAPS, and the Reserve Banks.
 - The source notes say why there is no SOFR rate for 2026-04-03.
+- Every answer says how well it is known, for one day or several calendars, open or closed, and for a count of days
+  (ADR 0007). Open days are flagged too when they rest on a prediction.
+- `tests/fixtures/queries/`: questions and whole answers, typed by hand, for the wrappers of every language. They also
+  hold the steps from one business day to another, which arrive later.
 - ADR 0005: what a city calendar rests on, how later years are predicted and marked, and a horizon of 2099.
 
 ### Changed

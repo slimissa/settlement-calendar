@@ -166,6 +166,8 @@ The same query surface in Python, JavaScript, Go and Rust, proven identical by o
 | `cutoff(calendar_id, date)` | Final settlement cut-off, or null |
 | `calendars()` / `calendar(calendar_id)` | Metadata, including `generation_range` and verification class |
 
+> [ADR 0007](decisions/0007-answers-and-python-wrapper.md) replaces this table: what each function returns, and when it arrives. The answers are objects that carry their evidence.
+
 ### Contract rules
 
 - A date outside `generation_range` raises an error. It never silently answers "business day". \[Guess: the reasonable default; record it in an ADR\]

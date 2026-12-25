@@ -65,7 +65,7 @@ def test_predicted_dates(day: str, name: str, confidence: str) -> None:
 
 
 def test_an_open_day_after_the_list_says_that_it_is_predicted() -> None:
-    assert ask(CALENDAR, "2030-06-03") == (True, False, "predicted")
+    assert ask(CALENDAR, "2030-06-03") == (True, True, "predicted")
     assert ask(CALENDAR, "2027-06-01") == (True, False, "published")
 
 

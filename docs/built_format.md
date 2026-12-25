@@ -169,9 +169,12 @@ program that only needs dates never has to do this.
 
 | Change | Number |
 | --- | --- |
-| A new field, a new table, or a new value of `kind` | minor: 2.1.0 |
+| A new field or a new table that a reader can ignore and still answer every question right, or a new value of `kind` | minor: 2.1.0 |
 | A clearer description, with the same data | patch: 2.0.1 |
-| A field that is removed, renamed or given another meaning, a new value of `status`, `evidence` or `scope`, or another way to expand the file | major: 3.0.0 |
+| A field that is removed, renamed or given another meaning, a new value of `status`, `evidence` or `scope`, another way to expand the file, or **any addition that can change the answer for a day** | major: 3.0.0 |
+
+A second list of closed days would be an addition that changes answers: a reader that ignored it would answer "open" on
+them (D41, in [ADR 0007](decisions/0007-answers-and-python-wrapper.md)).
 
 So a reader ignores a field that it does not know, and does not check the file against a schema of another version:
 `schema/built.schema.json` describes exactly one.

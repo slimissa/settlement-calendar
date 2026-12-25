@@ -9,6 +9,7 @@ from typing import Any
 
 from built_format import read_full
 from common import walk
+from reference import ORDER
 
 ROOT = Path(__file__).resolve().parent.parent
 ADR = (ROOT / "docs/decisions/0001-registry-charter.md").read_text(encoding="utf-8")
@@ -17,6 +18,7 @@ ADR3 = (ROOT / "docs/decisions/0003-recurrence-and-first-calendars.md").read_tex
 ADR4 = (ROOT / "docs/decisions/0004-shared-structure.md").read_text("utf-8")
 ADR5 = (ROOT / "docs/decisions/0005-city-calendars-and-predictions.md").read_text("utf-8")
 ADR6 = (ROOT / "docs/decisions/0006-built-format.md").read_text("utf-8")
+ADR7 = (ROOT / "docs/decisions/0007-answers-and-python-wrapper.md").read_text("utf-8")
 NOTES = (ROOT / "docs/source-notes.md").read_text(encoding="utf-8")
 README = (ROOT / "README.md").read_text(encoding="utf-8")
 RECURRENCE = (ROOT / "docs/recurrence_rules.md").read_text(encoding="utf-8")
@@ -118,6 +120,13 @@ def test_adr_0006_records_its_decisions() -> None:
     assert all("**Why:**" in part for part in parts)
 
 
+def test_adr_0007_records_its_decisions() -> None:
+    found = re.findall(r"^### (D\d+):", ADR7, flags=re.MULTILINE)
+    assert found == [f"D{n}" for n in range(38, 44)]
+    parts = re.split(r"^### D\d+:", section(ADR7, "## Decisions"), flags=re.MULTILINE)[1:]
+    assert all("**Why:**" in part for part in parts)
+
+
 def built() -> dict[str, dict[str, Any]]:
     return {calendar["calendar_id"]: calendar for calendar in read_full(ROOT)["calendars"]}
 
@@ -196,11 +205,22 @@ def test_semantics_names_every_cut_off_kind_and_scope() -> None:
 
 
 def test_every_function_says_when_it_arrives() -> None:
-    functions = re.findall(r"^## `\w+\(.*\)`$", SEMANTICS, flags=re.MULTILINE)
-    assert len(functions) == 3
-    for heading in functions:
-        text = section(SEMANTICS, heading)
-        assert text.lstrip().startswith("*Specified here, implemented from S1d."), heading
+    first = "*Specified here, implemented from S1d."
+    later = "*Specified here, implemented from S4.*"
+    wanted = {"is_business_day": first, "business_days_between": first, "can_settle_at": first,
+              "next_business_day": later, "previous_business_day": later,
+              "add_business_days": later}
+    functions = re.findall(r"^## `((\w+)\(.*\))`$", SEMANTICS, flags=re.MULTILINE)
+    assert sorted(name for _, name in functions) == sorted(wanted)
+    for heading, name in functions:
+        assert section(SEMANTICS, f"## `{heading}`").lstrip().startswith(wanted[name]), name
+
+
+def test_the_order_of_evidence_is_said_once_and_right() -> None:
+    said = section(SEMANTICS, "## How well an answer is known").strip().split("\n\n")[0]
+    order = re.findall(r"`(\w+)`", said)[1:]
+    assert order == list(ORDER)
+    assert sorted(order) == sorted(SCHEMA["definitions"]["evidence"]["enum"])
 
 
 def test_rules_index_matches_the_release_pattern() -> None:

@@ -72,6 +72,8 @@ Consumers read dates and never run rules.
 
 This covers `evidence` `predicted`, `tentative` and `unconfirmed`.
 
+**Extended by D38 in [ADR 0007](0007-answers-and-python-wrapper.md):** open days have the flag too.
+
 **Why:** a payment planned for a closed day fails, and one planned a day early does not. The flag leaves
 the choice to the caller.
 

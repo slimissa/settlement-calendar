@@ -6,6 +6,7 @@ that the two are independent. A file is never corrected from a calendar: read th
 
 from __future__ import annotations
 
+import copy
 import json
 import re
 from datetime import date
@@ -108,7 +109,7 @@ def invented(tmp_path: Path) -> dict[str, Any]:
         ("2050-05-09", (True, False, "rule_derived")),  # an early close
         ("2050-06-08", (False, False, "rule_derived")),  # an ad hoc closure
         ("2050-06-09", (True, False, "rule_derived")),  # a delayed open
-        ("2050-07-02", (True, False, "predicted")),  # a Saturday, once there is no weekend
+        ("2050-07-02", (True, True, "predicted")),  # a Saturday, once there is no weekend
     ],
 )
 def test_reference(invented: dict[str, Any], day: str, expected: tuple[bool, bool, str]) -> None:
@@ -122,7 +123,10 @@ def test_reference_raises_out_of_range(invented: dict[str, Any]) -> None:
 
 
 def test_differences_are_found(invented: dict[str, Any]) -> None:
-    calendar = {**invented, "weekend": invented["weekend"][:1]}
+    calendar = {**copy.deepcopy(invented), "weekend": invented["weekend"][:1]}
+    last = calendar["verification"]["coverage"]["sources"][-1]
+    assert last["evidence"] == "unpublished"
+    last["evidence"] = "published"  # Every day must have an answer here.
     closed = [d for d in days("2050-01-01", "2050-12-31")
               if date.fromisoformat(d).weekday() < 5 and not is_business_day(calendar, d)]
     early = [{"date": e["date"], "time": e["early_close_time"], "scope": e["scope"]}
