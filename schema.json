@@ -1,8 +1,8 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://github.com/slimissa/settlement-calendar/schema/1.0.0",
+  "$id": "https://github.com/slimissa/settlement-calendar/schema/1.1.0",
   "title": "settlement-calendar data schema",
-  "description": "Schema 1.0.0, with two entry points: definitions/calendar for one file in calendars/, and definitions/registry for the built settlement_calendar.json. validate.py checks each file against its own definition, so that an error names the exact field; the oneOf at the root serves editors and other tools. The rules a schema cannot express are V1 to V17 in tools/validate.py.",
+  "description": "Schema 1.1.0, with two entry points: definitions/calendar for one file in calendars/, and definitions/registry for the built settlement_calendar.json. validate.py checks each file against its own definition, so that an error names the exact field; the oneOf at the root serves editors and other tools. The rules a schema cannot express are V1 to V17 in tools/validate.py.",
   "oneOf": [
     {
       "$ref": "#/definitions/calendar"
@@ -214,7 +214,7 @@
         },
         "schema_version": {
           "description": "The version of this schema.",
-          "const": "1.0.0"
+          "const": "1.1.0"
         },
         "updated": {
           "description": "The day the data last changed. Authored in tools/registry_meta.json, never read from the clock.",
@@ -1542,14 +1542,15 @@
           "pattern": "^[A-Z]{4}$"
         },
         "kind": {
-          "description": "What the calendar is the calendar of.",
+          "description": "What the calendar is the calendar of. benchmark_publication: the days on which a benchmark has a rate; a date is the day the rate is for, not the day it is published.",
           "type": "string",
           "enum": [
             "payment_system",
             "securities_settlement",
             "market_association",
             "banking_day",
-            "fx_settlement"
+            "fx_settlement",
+            "benchmark_publication"
           ]
         },
         "authority": {

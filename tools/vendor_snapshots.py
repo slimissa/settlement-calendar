@@ -114,8 +114,8 @@ SIBLINGS = (
     Sibling(
         "iso3166",
         "iso3166",
-        "1.15.7",
-        "7ca301c11696c19744935830a89b806be054da46",
+        "1.15.8",
+        "aafc65f3c92a0b3a5e12a30bf2545a25428b9ea4",
         "iso3166.json",
         iso3166_codes,
     ),

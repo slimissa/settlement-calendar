@@ -1,7 +1,7 @@
 # Query semantics
 
-What each question to the registry means, whatever the language of the wrapper. Schema 1.0.0
-carries the data for all of it. Every function below is **specified here, implemented from S1b**.
+What each question to the registry means, whatever the language of the wrapper. Schema 1.1.0
+carries the data for all of it. Every function below is **specified here, implemented from S1c**.
 
 Decision numbers D4 and D6 refer to [ADR 0001](decisions/0001-registry-charter.md), D12 to
 [ADR 0002](decisions/0002-schema-corrections-before-release.md), and D19 to
@@ -20,12 +20,12 @@ Decision numbers D4 and D6 refer to [ADR 0001](decisions/0001-registry-charter.m
 - **Every answer says how its day is known (D19).** The result carries the `evidence` of the coverage span
   that holds the date, for open days as well as closed ones. A rule cannot know a holiday created after it
   was written, so "open" in a `rule_derived` span is worth less than "open" in a `published` one. In a
-  joint query the result carries it for each member. *Specified here, implemented from S1b.*
+  joint query the result carries it for each member. *Specified here, implemented from S1c.*
 - **Joint calendars are computed, never stored.**
 
 ## `is_business_day(ids, date, mode)`
 
-*Specified here, implemented from S1b.*
+*Specified here, implemented from S1c.*
 
 A question about a date only. It never looks at hours or cut-offs.
 
@@ -52,7 +52,7 @@ A date is a business day on one calendar when all three hold:
 
 ## `can_settle_at(id, datetime, kind=None)`
 
-*Specified here, implemented from S1b. Cut-off data arrives in S6; until then every call raises.*
+*Specified here, implemented from S1c. Cut-off data arrives in S6; until then every call raises.*
 
 Whether an instruction given at that moment can still settle on its business day, using `cutoffs`.
 
@@ -74,7 +74,7 @@ Whether an instruction given at that moment can still settle on its business day
 
 ## `business_days_between(ids, start, end)`
 
-*Specified here, implemented from S1b.*
+*Specified here, implemented from S1c.*
 
 The number of business days from `start`, included, to `end`, excluded.
 

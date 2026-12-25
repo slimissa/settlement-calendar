@@ -35,13 +35,16 @@ The first data.
 - A scheduled check that fails opens an issue, or comments on the one that is already open.
 - `docs/source-notes.md`: where the sources disagree or leave a gap, and what the registry does in each case.
 - ADR 0004: the outer structure shared with fin-conventions.
+- Schema 1.1.0: `kind` accepts `benchmark_publication`, for the days on which a benchmark has a rate. Rule V13
+  checks the id of such a calendar. No calendar uses it yet, and every file valid under 1.0.0 stays valid.
+- ADR 0005: what a city calendar rests on, how later years are predicted and marked, and a horizon of 2099.
 
 ### Changed
 
 - Rules V2 to V17 also run on the built file, because it holds more dates than the files in `calendars/`.
 - `docs/facts.json` counts the built file.
 - Every document has the one public author name.
-- The country and market lists come from iso3166 v1.15.7 and iso10383 v1.2.0. Their codes are the same.
+- The country and market lists come from iso3166 v1.15.8 and iso10383 v1.2.0. Their codes are the same.
 - `registry_release.json` has the format of fin-conventions. `commit`, `tag_object` and `distribution` are gone,
   and it also lists the licence, the notices, the query semantics, the source notes and its own schema (ADR 0004).
 - The README has the structure of fin-conventions. Its numbers and its list of calendars are computed from the

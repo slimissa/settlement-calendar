@@ -1,4 +1,4 @@
-"""A minimal is_business_day, for the tests only. The Python wrapper comes in session S1b.
+"""A minimal is_business_day, for the tests only. The Python wrapper comes in session S1c.
 
 It follows docs/query_semantics.md for one calendar, taken from the built file: a date outside
 the range raises (D4), a doubtful closure counts as closed with a flag (D6), a doubtful special

@@ -56,7 +56,7 @@ issue with the exact URL and the day you saved it.
 make gate
 ```
 
-It checks the calendars against schema 1.0.0 and rules V1 to V17, then the code lists, the dates, the documents
+It checks the calendars against schema 1.1.0 and rules V1 to V17, then the code lists, the dates, the documents
 and the tests. Run it before every commit. A check exits with `0` when it passed, `1` when it found a problem and
 `2` when it could not run. Never weaken a test to make it pass.
 

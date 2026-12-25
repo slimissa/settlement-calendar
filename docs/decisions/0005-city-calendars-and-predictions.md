@@ -1,0 +1,97 @@
+# ADR 0005: city calendars, predictions, and a horizon of 2099
+
+- **Status:** Accepted
+- **Date:** 2026-12-25
+- **Decided by:** Le P'tit, with control for D25, D28 and D30
+
+## Context
+
+The first six calendars follow one system or one association each. A city calendar such as `GBLO` or `JPTO` says
+when **banks** are closed, and a public-holiday law does not always say that. Its later years also rest on
+something weaker than a standing rule: a proclamation can move a London holiday, and two Tokyo holidays are
+announced one year at a time.
+
+This record says what a city calendar rests on, how later years are computed and marked, and how far each calendar
+reaches. It also opens the schema, now 1.1.0, to benchmark calendars. Every file that was valid under schema 1.0.0
+stays valid.
+
+It replaces the number in D19 and amends the third point of D15, both in
+[ADR 0003](0003-recurrence-and-first-calendars.md). It replaces no other decision.
+
+## Decisions
+
+### D25: the horizon is 2099-12-31
+
+Calendars with a standing rule run to 2099-12-31: `EUTA`, `NYFD` and `US-FEDWIRE-SECURITIES`. So do `GBLO`, `JPTO`
+and `JP-BOJNET`, with `predicted` dates. Calendars that rest on yearly publications keep the end of what is
+published. The rest of D19 stands.
+
+**Why:** a 50-year swap agreed today reaches about 2076, and D4 would raise after 2060.
+
+### D26: a city calendar rests on a text that closes banks
+
+A public-holiday law alone is not enough.
+
+| Calendar | The text that closes banks | The list of dates |
+| --- | --- | --- |
+| `GBLO` | Banking and Financial Dealings Act 1971. Section 1(4): nobody can be made to pay on a bank holiday. Section 3(1): Saturday and Sunday are non-business days | GOV.UK, England and Wales |
+| `JPTO` | Order for Enforcement of the Banking Act, Article 5: the holidays of the national holiday Act, 31 December to 3 January, and Saturdays | Cabinet Office of Japan |
+
+**Why:** a shop, a school and a bank can close on different days. What matters here is whether a bank must pay.
+
+### D27: dates after the authority's list are predicted
+
+They are computed, and have `evidence: predicted`, never `rule_derived`.
+
+- `tools/predict.py` is a library with one predictor for London and one for Tokyo, in a table by `calendar_id`.
+- In a `predicted` span, `tools/build.py` asks the calendar's predictor. With no predictor, nothing is generated.
+  This amends the third point of D15.
+- Each entry has `predicted: true`, `predicted_reason`, `predicted_as_of`, `prediction_confidence`, the citation of
+  the text it rests on, and the `recheck_date` of its span. `predicted_as_of` is a constant, never the clock.
+- No predicted date is typed in `calendars/`.
+
+**Why:** a royal proclamation can move a London date or add one, as in 2022 and 2023. Two Tokyo holidays are
+equinoxes, announced each February for the next year. A standing rule promises more than that, so the two must not
+look the same.
+
+### D28: `GB-CHAPS` ends on 2028-12-31
+
+Its last span has `recheck_date: 2027-06-30`.
+
+**Why:** the Bank of England proposes to settle on one weekend day and on certain bank holidays, not before 2029,
+and has decided nothing. Past 2028 the calendar would answer "closed" on days that may be open. This is the
+reasoning of D16.
+
+### D29: the Tokyo calendars start on 2026-01-01
+
+This covers `JPTO` and `JP-BOJNET`. Earlier years come with the history, in session S9.
+
+**Why:** the two lists that were read hold 2026 and 2027 only, and no year is filled without its document.
+
+### D30: a kind for benchmark calendars
+
+`kind: benchmark_publication` is for the days on which a benchmark has a rate.
+
+- A date is the day the rate is **for**, not the day it is published. The delay between the two belongs to
+  fin-conventions.
+- The id is `<scope>-<ADMINISTRATOR>-<BENCHMARK>`, such as `US-NYFED-SOFR`, and `fpml_business_center` is null.
+  Rule V13 checks both.
+- There is no data yet. Whether a SOFR rate exists for 2026-04-03 is an open question.
+
+**Why:** a benchmark can have no rate on a day when payments settle, so it is neither a payment calendar nor a
+banking one.
+
+### D31: `USNY` holds the days that two sources share
+
+The calendar, due in session S1c, will hold the days that are on the State of New York's list **and** on which the
+New York Reserve Bank is closed. It waits for the State's lists of 2025 and 2026.
+
+**Why:** New York law lets banks close, and never makes them. The State's list also names Lincoln's Birthday and
+Election Day, when the Reserve Bank is open.
+
+## Consequences
+
+- An answer in a `predicted` span is worth less than one in a `published` span, for open days as well: a holiday
+  that is created later is missing. Every answer carries the evidence of its span (D19).
+- The list of an authority is read again each year, by the `recheck_date` of its span. The year it adds moves from
+  `predicted` to `published`.

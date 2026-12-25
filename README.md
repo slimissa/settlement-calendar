@@ -19,11 +19,11 @@ JSON that a schema describes: there is no wrapper and no export yet.
 | Fact | Value |
 | --- | --- |
 | Newest release | 0.1.0 |
-| Schema version | 1.0.0 |
+| Schema version | 1.1.0 |
 | Calendars | 6 |
 | Closures | 1076 |
 | Gates | 22 |
-| Vendored sources | FpML 9.4.0, iso10383 1.2.0, iso3166 1.15.7, iso4217 1.9.7, qlf-sentinel 0.0.0 |
+| Vendored sources | FpML 9.4.0, iso10383 1.2.0, iso3166 1.15.8, iso4217 1.9.7, qlf-sentinel 0.0.0 |
 
 | Calendar | Name | Authority | First day | Last day | Listed by the authority up to |
 | --- | --- | --- | --- | --- | --- |
@@ -94,7 +94,7 @@ examples show the form of the ids; these calendars are not in the registry yet.
 
 | Path | Content |
 | --- | --- |
-| [schema.json](schema.json) | Schema 1.0.0 |
+| [schema.json](schema.json) | Schema 1.1.0 |
 | `calendars/` | One file per calendar |
 | `settlement_calendar.json` | The built registry |
 | [registry_release.json](registry_release.json) | The manifest of the newest release: its files, with their SHA-256 |

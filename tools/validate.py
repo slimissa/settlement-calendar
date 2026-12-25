@@ -17,7 +17,8 @@
   V10  one source_url has one covers_to value within a calendar
   V11  a rule's effective_to is not before its effective_from
   V12  timezone is a known IANA time zone
-  V13  calendar_id, fpml_business_center and country_code agree (ADR 0001, D3)
+  V13  calendar_id, fpml_business_center and country_code agree (ADR 0001, D3), and the id of a
+       benchmark_publication calendar has three parts or more (ADR 0005, D30)
   V14  an id that starts with INTL-CLS is INTL-CLS-<CCY>, and currencies is [<CCY>]
   V15  an ad hoc early_close has not the date and scope of an entry in early_closes
   V16  operating_hours close after they open, once the day offsets are applied
@@ -251,8 +252,14 @@ def v13_identity(calendar: dict[str, Any], problem: Problem) -> None:
     identity = calendar["calendar_id"]
     center, country = calendar["fpml_business_center"], calendar["country_code"]
     scope, dash, _ = identity.partition("-")
+    benchmark = calendar["kind"] == "benchmark_publication"
+    if benchmark and identity.count("-") < 2:
+        problem("$.calendar_id", f"{identity} is not <scope>-<ADMINISTRATOR>-<BENCHMARK>")
     if not dash:
-        if center != identity:
+        if benchmark:
+            if center is not None:
+                problem("$.fpml_business_center", f"is {center}, but a benchmark needs null")
+        elif center != identity:
             problem("$.fpml_business_center", f"is {center}, but the id {identity} is an FpML code")
         return
     if center is not None:

@@ -80,7 +80,7 @@ def test_readme_tables(facts_tree: Path) -> None:
     assert text.startswith("There are 2 calendars.\n\n<!-- facts:start -->\n\n| Fact | Value |\n")
     closures = read(facts_tree / "docs/facts.json")["entries"]["closures"]
     for row in (
-        "| Newest release | 0.0.0 |", "| Schema version | 1.0.0 |", "| Calendars | 2 |",
+        "| Newest release | 0.0.0 |", "| Schema version | 1.1.0 |", "| Calendars | 2 |",
         f"| Closures | {closures} |", "| Gates | 2 |", "| Vendored sources | iso4217 1.0.0 |",
         "| [`ZZAA`](calendars/ZZAA.json) | Invented city | Invented Authority |"
         " 2050-01-01 | 2050-12-31 | 2050-12-31 |",
@@ -152,11 +152,11 @@ def test_facts_cannot_run(facts_tree: Path) -> None:
 @pytest.mark.parametrize(
     "text",
     [
-        "It has schema 1.0.0 and rules V1 to V17.",
+        "It has schema 1.1.0 and rules V1 to V17.",
         "2 calendars, 2 FpML business-centre codes and 3 registry snapshots.",
         "2 special openings and 3 weekend entries.",
         "2 calendars since 2026-12-23, for ISO 4217 and ISO 3166-1, under Apache 2.0, in Python 3.12.",
-        "1. First, 2 calendars.\n2. Then ADR 0001, an alpha-2 code and a SHA-256. Schema 1.0.0.",
+        "1. First, 2 calendars.\n2. Then ADR 0001, an alpha-2 code and a SHA-256. Schema 1.1.0.",
         "2 calendars. Exit code `7`, session S1a, [a link](docs/9.md), https://example.org/8\n"
         "```\n5 calendars\n```",
     ],
@@ -172,7 +172,7 @@ def test_true_claims_pass(facts_tree: Path, capsys: Capture, text: str) -> None:
         ("There are 3 calendars.", "says '3 calendars', not 2"),
         ("2 calendars as of v0.0.0.", "v0.0.0 is not a claim this check knows"),
         ("Rules V1 to V14.", "says 'V1 to V14', not 17"),
-        ("It has schema 1.1.0.", "says 'schema 1.1.0', not 1.0.0"),
+        ("It has schema 1.0.0.", "says 'schema 1.0.0', not 1.1.0"),
         ("2 calendars in 5 countries.", "5 is not a claim this check knows"),
     ],
 )

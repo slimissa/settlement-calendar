@@ -14,6 +14,7 @@ ADR = (ROOT / "docs/decisions/0001-registry-charter.md").read_text(encoding="utf
 ADR2 = (ROOT / "docs/decisions/0002-schema-corrections-before-release.md").read_text("utf-8")
 ADR3 = (ROOT / "docs/decisions/0003-recurrence-and-first-calendars.md").read_text("utf-8")
 ADR4 = (ROOT / "docs/decisions/0004-shared-structure.md").read_text("utf-8")
+ADR5 = (ROOT / "docs/decisions/0005-city-calendars-and-predictions.md").read_text("utf-8")
 NOTES = (ROOT / "docs/source-notes.md").read_text(encoding="utf-8")
 README = (ROOT / "README.md").read_text(encoding="utf-8")
 RECURRENCE = (ROOT / "docs/recurrence_rules.md").read_text(encoding="utf-8")
@@ -101,6 +102,13 @@ def test_adr_0004_records_its_decisions_and_the_manifest() -> None:
     assert listed is not None and re.findall(r"`(\w+)`", listed[1]) == keys
 
 
+def test_adr_0005_records_its_decisions() -> None:
+    found = re.findall(r"^### (D\d+):", ADR5, flags=re.MULTILINE)
+    assert found == [f"D{n}" for n in range(25, 32)]
+    parts = re.split(r"^### D\d+:", section(ADR5, "## Decisions"), flags=re.MULTILINE)[1:]
+    assert all("**Why:**" in part for part in parts)
+
+
 def built() -> dict[str, dict[str, Any]]:
     data = json.loads((ROOT / "settlement_calendar.json").read_text(encoding="utf-8"))
     return {calendar["calendar_id"]: calendar for calendar in data["calendars"]}
@@ -183,7 +191,7 @@ def test_every_function_says_when_it_arrives() -> None:
     assert len(functions) == 3
     for heading in functions:
         text = section(SEMANTICS, heading)
-        assert text.lstrip().startswith("*Specified here, implemented from S1b."), heading
+        assert text.lstrip().startswith("*Specified here, implemented from S1c."), heading
 
 
 def test_rules_index_matches_the_release_pattern() -> None:

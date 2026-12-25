@@ -78,6 +78,8 @@ so. [Two dates of 2028](../source-notes.md#a-holiday-on-a-saturday) show the dif
 
 ### D19: calendars with a standing rule run to 2060-12-31
 
+**The date is replaced by D25 in [ADR 0005](0005-city-calendars-and-predictions.md):** the range now ends on 2099-12-31.
+
 This covers `EUTA`, `NYFD` and `US-FEDWIRE-SECURITIES`. The years after the authority's list are
 `rule_derived`. The end is one value in each calendar file, and no code depends on it.
 
