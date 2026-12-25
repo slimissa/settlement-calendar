@@ -13,7 +13,10 @@
     {"file": "docs/decisions/0003-recurrence-and-first-calendars.md", "contains": "### D20"},
     {"file": "docs/recurrence_rules.md"},
     {"file": "docs/query_semantics.md", "contains": "Every answer says how its day is known (D19)"},
-    {"file": "tools/check_author_name.py"}
+    {"file": "tools/check_author_name.py"},
+    {"file": "tools/check_siblings_current.py", "contains": "def differences"},
+    {"file": ".github/workflows/scheduled-checks.yml", "contains": "tools/check_siblings_current.py"},
+    {"file": "tools/iso10383_snapshot.meta.json", "contains": "\"source_version\": \"1.2.0\""}
   ],
   "0.1.0": [
     {"file": "settlement_calendar.json", "contains": "\"calendars\": []"},

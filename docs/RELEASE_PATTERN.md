@@ -139,7 +139,9 @@ starts empty.
 
 ### H8. Every tool proves its own reachability
 
-Every program in `tools/` is a gate or the library `common.py`. A test compares the folder with the gate.
+Every program in `tools/` is a gate, a step of a scheduled workflow, or a library that the others import. A
+test compares the folder with the gate and with the workflows. A check goes on the schedule and not in the gate
+when something outside this repository can make it fail, such as a sibling's release.
 
 ### H9. Every lockfile is audited on every push
 

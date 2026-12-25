@@ -13,7 +13,8 @@ Exits 1 when a committed file differs from the rebuilt one, or when the upstream
 the pinned version or lists an entry twice. Exits 2 when a committed file is missing or
 unreadable, when an upstream file has an unknown structure, or when the network fails.
 
-To move to a newer release: change the pin in SIBLINGS, then run --write.
+tools/check_siblings_current.py says every day whether a newer release exists. To move to one:
+change the pin in SIBLINGS, then run --write.
 
 Usage:
   python3 tools/vendor_snapshots.py --check
@@ -113,16 +114,16 @@ SIBLINGS = (
     Sibling(
         "iso3166",
         "iso3166",
-        "1.15.5",
-        "90c92ec4a7f5e354eabf0b36cd87fa95487ddf33",
+        "1.15.7",
+        "7ca301c11696c19744935830a89b806be054da46",
         "iso3166.json",
         iso3166_codes,
     ),
     Sibling(
         "iso10383",
         "iso10383",
-        "1.1.10",
-        "44cf79cbb2d01c5bf298fe3f198a0fa911654caf",
+        "1.2.0",
+        "e21175441cb3be8db0ba8c2bd0071794755e6757",
         "iso10383.json",
         iso10383_codes,
     ),

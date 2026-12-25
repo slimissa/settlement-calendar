@@ -113,7 +113,7 @@
     {
       "id": "iso10383",
       "kind": "registry",
-      "url": "https://raw.githubusercontent.com/slimissa/iso10383/refs/tags/v1.1.10/iso10383.json",
+      "url": "https://raw.githubusercontent.com/slimissa/iso10383/refs/tags/v1.2.0/iso10383.json",
       "used_by": [
         "tools/iso10383_snapshot.json"
       ]
@@ -121,7 +121,7 @@
     {
       "id": "iso3166",
       "kind": "registry",
-      "url": "https://raw.githubusercontent.com/slimissa/iso3166/refs/tags/v1.15.5/iso3166.json",
+      "url": "https://raw.githubusercontent.com/slimissa/iso3166/refs/tags/v1.15.7/iso3166.json",
       "used_by": [
         "tools/iso3166_snapshot.json"
       ]

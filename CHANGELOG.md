@@ -31,6 +31,12 @@ The first data.
 - `docs/recurrence_rules.md`, and in the query semantics: every answer will say how its day is known.
 - One public author name in every document, and a check that keeps it.
 
+### The checks
+
+- The country and market lists come from iso3166 v1.15.7 and iso10383 v1.2.0. Their codes are the same.
+- `tools/check_siblings_current.py`, run every day. It reports a newer release of a sibling registry, and fails
+  only when the codes differ.
+
 ## [0.1.0] - 2026-12-23
 
 The scaffold of the registry. It holds no calendar yet: this release fixes the format, the checks and the way

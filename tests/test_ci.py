@@ -21,6 +21,8 @@ AUDIT = [
 ]
 # Programs in tools/ that are imported and never run.
 LIBRARIES = {"common.py", "recurrence.py"}
+# Programs that must not turn a push red.
+SCHEDULE_ONLY = {"check_siblings_current.py"}
 
 
 def jobs(text: str) -> dict[str, str]:
@@ -51,16 +53,36 @@ def test_one_gate_list_in_three_places() -> None:
     assert checks == make_recipe("gate") == gate_list()
 
 
-def test_every_tool_is_a_gate_or_a_library() -> None:
+def test_every_tool_is_a_gate_a_scheduled_step_or_a_library() -> None:
+    """H8. A tool outside the gate is listed here, and a scheduled workflow must run it."""
     tools = {path.name for path in (ROOT / "tools").glob("*.py")}
     called = re.findall(r"tools/(\w+\.py)", " ".join(gate_list()))
-    assert sorted(called) == sorted(tools - LIBRARIES)
+    assert sorted(called) == sorted(tools - LIBRARIES - SCHEDULE_ONLY)
+    scheduled = {
+        tool
+        for text in WORKFLOWS.values() if "\n  schedule:\n" in text
+        for tool in re.findall(r"tools/(\w+\.py)", " ".join(commands(text)))
+    }
+    assert scheduled >= SCHEDULE_ONLY
     assert gate_list()[-1] == "python3 -m pytest -q"
+
+
+def test_the_daily_job_on_sibling_registries() -> None:
+    assert commands(jobs(SCHEDULED)["siblings"]) == [
+        INSTALL,
+        "python3 tools/vendor_snapshots.py --check",
+        "python3 tools/check_siblings_current.py",
+    ]
+
+
+@pytest.mark.parametrize(("job", "count"), [("dates", 2), ("siblings", 2)])
+def test_later_checks_run_after_a_failure(job: str, count: int) -> None:
+    assert jobs(SCHEDULED)[job].count("        if: ${{ !cancelled() }}\n") == count
 
 
 def test_the_audit_is_the_same_on_push_and_every_day() -> None:
     assert set(jobs(VALIDATE)) == {"validate", "audit"}
-    assert set(jobs(SCHEDULED)) == {"dates", "audit"}
+    assert set(jobs(SCHEDULED)) == {"dates", "siblings", "audit"}
     assert commands(jobs(VALIDATE)["audit"]) == commands(jobs(SCHEDULED)["audit"]) == AUDIT
 
 

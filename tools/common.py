@@ -17,7 +17,7 @@ import os
 import re
 import subprocess
 import sys
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -26,6 +26,8 @@ from typing import Any, NoReturn
 PASSED = 0
 PROBLEM = 1
 CANNOT_RUN = 2
+
+Version = tuple[int, int, int]
 
 DEFAULT_ROOT = Path(__file__).resolve().parent.parent
 
@@ -252,6 +254,38 @@ def repository_files(root: Path) -> list[str]:
         raise CannotRun(f"{root.name}: $: git cannot list the files ({error})") from error
     names = sorted({name for name in done.stdout.decode("utf-8").split("\0") if name})
     return [name for name in names if (root / name).is_file()]
+
+
+def run_git(arguments: list[str], root: Path) -> bytes:
+    """The output of one git command. Any failure of git becomes CannotRun."""
+    command = ["git", *arguments]
+    shown = " ".join(command)
+    # A private or missing remote must fail, not wait for a password. LC_ALL=C keeps the messages
+    # of git in English, whatever the language of the machine.
+    environment = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "LC_ALL": "C"}
+    try:
+        done = subprocess.run(
+            command, cwd=root, env=environment, capture_output=True, check=True, timeout=60
+        )
+    except subprocess.CalledProcessError as error:
+        lines = error.stderr.decode("utf-8", "replace").strip().splitlines()
+        reason = lines[0] if lines else f"exit code {error.returncode}"
+        raise CannotRun(f"{shown}: $: {reason}") from error
+    except (OSError, subprocess.TimeoutExpired) as error:
+        raise CannotRun(f"{shown}: $: {error}") from error
+    return done.stdout
+
+
+def parse_version(text: str) -> Version | None:
+    """X.Y.Z as numbers, or None. A leading zero is not allowed, as in SemVer."""
+    match = re.fullmatch(r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)", text)
+    return None if match is None else (int(match[1]), int(match[2]), int(match[3]))
+
+
+def release_versions(tags: Iterable[str]) -> set[Version]:
+    """The versions of the vX.Y.Z tags. Other tags, such as wrappers/go/v1.0.0, do not count."""
+    parsed = (parse_version(tag[1:]) for tag in tags if tag.startswith("v"))
+    return {version for version in parsed if version is not None}
 
 
 CHANGELOG = "CHANGELOG.md"
