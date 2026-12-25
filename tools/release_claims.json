@@ -21,7 +21,11 @@
     {"file": "tools/gen_registry_release.py", "contains": "--check-newest-tag"},
     {"file": "docs/decisions/0004-shared-structure.md", "contains": "### D24"},
     {"file": "tools/check_release_claims.py", "contains": "checked for form only"},
-    {"file": "CHANGELOG.md", "contains": "## [Unreleased]"}
+    {"file": "CHANGELOG.md", "contains": "## [Unreleased]"},
+    {"file": "README.md", "contains": "<!-- facts:start -->"},
+    {"file": "README.md", "contains": "| [`US-SIFMA-SETTLEMENT`](calendars/US-SIFMA-SETTLEMENT.json) |"},
+    {"file": "README.md", "contains": "## Known limitations"},
+    {"file": "README.md", "absent": "not released yet"}
   ],
   "0.1.0": [
     {"file": "settlement_calendar.json", "contains": "\"calendars\": []"},

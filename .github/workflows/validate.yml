@@ -58,7 +58,7 @@ jobs:
       - name: Check that every calendar has a current source
         run: python3 tools/check_expiring_sources.py
 
-      - name: Check that docs/facts.json is current
+      - name: Check that the facts and the tables of the README are current
         run: python3 tools/update_facts.py --check
 
       - name: Check the numbers in the documents

@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 from check_version_consistency import main
+from common import BLOCK_END, BLOCK_START
 from repo_tree import write
 
 Capture = pytest.CaptureFixture[str]
@@ -16,8 +17,9 @@ def tree(tmp_path: Path) -> Path:
     """A repository on its second release."""
     texts = {
         "VERSION": "0.2.0\n",
-        "README.md": "State as of v0.2.0. Numbers as of v0.2.0.\n",
-        "CHANGELOG.md": "## [Unreleased]\n\n## [0.2.0] - 2050-02-01\n\n- B.\n\n## [0.1.0] - 2050-01-02\n\n- A.\n",
+        "README.md": f"{BLOCK_START}\n\n| Newest release | 0.2.0 |\n\n{BLOCK_END}\n",
+        "CHANGELOG.md": "## [Unreleased]\n\n## [0.2.0] - 2050-02-01\n\n- B.\n\n"
+                        "## [0.1.0] - 2050-01-02\n\n- A.\n",
     }
     for name, text in texts.items():
         (tmp_path / name).write_text(text, encoding="utf-8")
@@ -47,7 +49,7 @@ def test_changes_may_wait(tree: Path) -> None:
 
 
 def nothing_released(tree: Path, changelog: str) -> None:
-    for name in ("VERSION", "README.md", "README.md", "settlement_calendar.json"):
+    for name in ("VERSION", "README.md", "settlement_calendar.json"):
         edit(tree, name, "0.2.0", "0.0.0")
     release = {"version": "0.0.0", "tag": "v0.0.0", "released": None}
     write(tree / "registry_release.json", release)
@@ -71,7 +73,8 @@ def test_before_the_first_release(tree: Path) -> None:
         ("registry_release.json", "v0.2.0", "v0.1.0", "$.tag: is v0.1.0, not v0.2.0"),
         ("registry_release.json", "2050-02-01", "2050-02-02",
          "$.released: is 2050-02-02, not 2050-02-01"),
-        ("README.md", "Numbers as of v0.2.0", "Numbers as of v0.1.0", "as of: is 0.1.0, not 0.2.0"),
+        ("README.md", "0.2.0", "0.1.0", "Newest release: is 0.1.0, not 0.2.0"),
+        ("README.md", "| Newest release | 0.2.0 |", "", "Newest release: is None, not 0.2.0"),
         ("CHANGELOG.md", "[0.2.0]", "[0.3.0]", "its newest version is not 0.2.0"),
         ("CHANGELOG.md", "[0.2.0] - 2050-02-01", "[0.2.0] - 2050-02-02",
          "$.released: is 2050-02-01, not 2050-02-02"),
@@ -85,7 +88,7 @@ def test_disagreement_exits_1(
     assert message in capsys.readouterr().err
 
 
-def test_readme_without_a_version_exits_1(tree: Path) -> None:
+def test_readme_without_its_table_exits_1(tree: Path) -> None:
     (tree / "README.md").write_text("# Nothing\n", encoding="utf-8")
     assert run(tree) == 1
 

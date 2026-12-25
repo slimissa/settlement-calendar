@@ -24,7 +24,8 @@ ROOT = Path(__file__).resolve().parent.parent
 AUTHOR = "Le P'tit"
 VERSION = "1.2.3"
 BODY = "First line of the release.\n\n- A point with `code`.\n#5 starts like a git comment.\n\nLast."
-COPIED = ("scripts", "tools", "calendars", "docs", "schema.json", "registry_release.schema.json",
+COPIED = ("README.md", "CONTRIBUTING.md", "scripts", "tools", "calendars", "docs", "schema.json",
+          "registry_release.schema.json",
           "settlement_calendar.json", "LICENSE", "NOTICE", ".gitignore", ".gitattributes")
 COMMANDS = ("bash", "cat", "cmp", "date", "dirname", "env", "git", "grep", "mkdir", "sed", "sh")
 
@@ -119,13 +120,13 @@ def template(tmp_path_factory: pytest.TempPathFactory) -> Path:
     for name in ("requirements.txt", "requirements-dev.txt", "constraints.txt"):
         (root / name).write_text(pin, encoding="utf-8")
     (root / "VERSION").write_text("0.0.0\n", encoding="utf-8")
-    (root / "README.md").write_text("# Test\n\nState as of v0.0.0.\n", encoding="utf-8")
     (root / "CHANGELOG.md").write_text(
         f"# Changelog\n\n## [Unreleased]\n\n{BODY}\n", encoding="utf-8"
     )
     (root / "fake_gate.py").write_text(FAKE_GATE, encoding="utf-8")
     repo_tree.write(root / "tools/release_claims.json", {VERSION: [{"file": "schema.json"}]})
-    commands = [["tools/build.py", "--check"], ["tools/check_version_consistency.py"],
+    commands = [["tools/build.py", "--check"], ["tools/update_facts.py", "--check"],
+                ["tools/check_doc_facts.py"], ["tools/check_version_consistency.py"],
                 ["fake_gate.py"]]
     repo_tree.write(root / "tools/sentinel_gates.json", {"gates": [
         {"id": f"gate{index}", "argv": ["python3", *argv], "network": False, "timeout_s": 60,
@@ -212,7 +213,7 @@ PRECONDITIONS: list[tuple[str, Callable[[Clone], object], str]] = [
      "GIT_AUTHOR_NAME or GIT_COMMITTER_NAME is set"),
     ("branch", lambda c: c.git("switch", "--quiet", "--create", "topic"),
      "the branch is topic, not main"),
-    ("changed file", lambda c: c.edit("README.md", "Test", "Tested"),
+    ("changed file", lambda c: c.edit("README.md", "# settlement", "# changed"),
      "the working tree is not clean"),
     ("untracked file", lambda c: (c.root / "new.txt").write_text("new"),
      "the working tree is not clean"),
@@ -393,7 +394,7 @@ def test_full_release(clone: Clone) -> None:
     # Every version site moved.
     read = clone.root.joinpath
     assert read("VERSION").read_text("utf-8") == f"{VERSION}\n"
-    assert f"as of v{VERSION}." in read("README.md").read_text("utf-8")
+    assert f"\n| Newest release | {VERSION} |\n" in read("README.md").read_text("utf-8")
     heading = re.search(rf"^## \[{VERSION}\] - (\d{{4}}-\d\d-\d\d)$",
                         read("CHANGELOG.md").read_text("utf-8"), flags=re.MULTILINE)
     assert heading is not None
@@ -416,7 +417,7 @@ def test_full_release(clone: Clone) -> None:
     lines = report.decode("utf-8")
     assert f"- Commit: `{commit}`" in lines
     assert f"- Tag object: `{clone.git('rev-parse', tag)}`" in lines
-    assert lines.count(" | 0 |") == 5
+    assert lines.count(" | 0 |") == 7
     assert f"| `python3 tools/check_release_claims.py {VERSION}` | 0 |" in lines
     assert "| `python3 tools/gen_registry_release.py --check` | 0 |" in lines
     recorded = read(f"docs/{tag}-verification.md.sha256").read_text("utf-8")
@@ -433,7 +434,7 @@ def test_dry_run_changes_nothing(clone: Clone) -> None:
     assert done.returncode == 0, done.stdout + done.stderr
     assert clone.state() == before
     assert clone.git("status", "--porcelain") == ""
-    assert "gate: 4 of 4 passed" in done.stdout, "the gate runs for real"
+    assert "gate: 6 of 6 passed" in done.stdout, "the gate runs for real"
     assert f"so the manifest of {VERSION} is not compared" in done.stdout
     for number in range(1, 9):
         assert f"== {number}. " in done.stdout

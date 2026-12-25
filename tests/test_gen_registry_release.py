@@ -29,11 +29,6 @@ def tree(tmp_path: Path) -> Path:
         if not (root / name).exists():
             (root / name).parent.mkdir(exist_ok=True)
             shutil.copy(ROOT / name, root / name)
-    vendored = (root / "tools/iso4217_snapshot.json").read_bytes()
-    write(root / "tools/iso4217_snapshot.meta.json", {"meta": {
-        "source": "iso4217", "source_version": "1.0.0", "vendored_at": "2050-01-02",
-        "review_by": "2050-03-01", "snapshot_sha256": sha256(vendored),
-    }})
     assert update_facts.main(["--root", str(root)]) == 0
     version(root, "1.2.3")
     git(root, "init", "--quiet", "--initial-branch=main")

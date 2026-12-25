@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""Compare every number in README.md and CONTRIBUTING.md with docs/facts.json.
+"""Compare every number in the prose of README.md and CONTRIBUTING.md with docs/facts.json.
 
 A number is one of three things:
 
-  a claim      "12 calendars", "3 registry snapshots", "V1 to V17", "as of v1.2.3", ... It must
-               equal the value in docs/facts.json, VERSION or tools/registry_meta.json.
+  a claim      "12 calendars", "3 registry snapshots", "V1 to V17", "schema 1.0.0", ... It must
+               equal the value in docs/facts.json or tools/registry_meta.json.
   a name       a date, "ISO 4217", "ADR 0001", "Python 3.12", a list marker, ... It is left alone.
-  anything else, which is a problem: nothing would notice when it goes out of date.
+  anything else, which is a problem: nothing would notice when it goes out of date. The version of
+               this registry, such as "v1.2.3", is one of them: it is in the generated table.
 
-Code blocks, inline code and link targets are not read.
+Code blocks, inline code and link targets are not read. Neither are the tables of README.md that
+tools/update_facts.py generates and compares.
 
-Exits 1 when a claim is wrong or a number is not a known claim. Exits 2 when a document or
+Exits 1 when a claim is wrong, when a number is not a known claim, and when README.md has not its
+two markers. Exits 2 when a document or
 docs/facts.json cannot be read, and when the documents hold no claim at all.
 
 Usage:
@@ -26,6 +29,7 @@ from common import (
     CannotRun,
     Report,
     argument_parser,
+    generated_block,
     load_json,
     markdown_prose,
     read_text,
@@ -43,7 +47,7 @@ NAMES = re.compile(
     r"|\bPython 3\.\d+"
     r"|\bT\+\d"
 )
-NUMBER = re.compile(r"(?<![\w.])\d+(?:[.,]\d+)*(?!\w)")
+NUMBER = re.compile(r"(?<![\w.])v?\d+(?:[.,]\d+)*(?!\w)")
 
 
 def claims(root: Path) -> list[tuple[re.Pattern[str], str]]:
@@ -52,7 +56,6 @@ def claims(root: Path) -> list[tuple[re.Pattern[str], str]]:
         facts = load_json(root, "docs/facts.json")
         meta = load_json(root, "tools/registry_meta.json")
         known = {
-            r"\bas of v(\d+\.\d+\.\d+)": read_text(root, "VERSION").strip(),
             r"\b[Ss]chema (\d+\.\d+\.\d+)": meta["schema_version"],
             r"\bV1 to V(\d+)": facts["validation_rules"],
             r"(?<![\w.])(\d+) calendars?\b": facts["calendars"],
@@ -90,7 +93,11 @@ def main(argv: list[str] | None = None) -> int:
     try:
         known = claims(root)
         for name in DOCUMENTS:
-            found += check_document(name, read_text(root, name), known, report)
+            text = read_text(root, name)
+            if name == "README.md":
+                start, end = generated_block(name, text)
+                text = text[:start] + "\n" * text.count("\n", start, end) + text[end:]
+            found += check_document(name, text, known, report)
         if not found:
             report.blocked(f"{' and '.join(DOCUMENTS)}: $: hold no claim to check")
     except CannotRun as error:

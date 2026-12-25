@@ -12,6 +12,7 @@ ADR = (ROOT / "docs/decisions/0001-registry-charter.md").read_text(encoding="utf
 ADR2 = (ROOT / "docs/decisions/0002-schema-corrections-before-release.md").read_text("utf-8")
 ADR3 = (ROOT / "docs/decisions/0003-recurrence-and-first-calendars.md").read_text("utf-8")
 ADR4 = (ROOT / "docs/decisions/0004-shared-structure.md").read_text("utf-8")
+README = (ROOT / "README.md").read_text(encoding="utf-8")
 RECURRENCE = (ROOT / "docs/recurrence_rules.md").read_text(encoding="utf-8")
 SEMANTICS = (ROOT / "docs/query_semantics.md").read_text(encoding="utf-8")
 SCHEMA: dict[str, Any] = json.loads((ROOT / "schema.json").read_text(encoding="utf-8"))
@@ -95,6 +96,21 @@ def test_adr_0004_records_its_decisions_and_the_manifest() -> None:
     keys = json.loads((ROOT / "registry_release.schema.json").read_text("utf-8"))["required"]
     listed = re.search(r"are exactly those of fin-conventions: (.+?)\.\n", parts[0], re.DOTALL)
     assert listed is not None and re.findall(r"`(\w+)`", listed[1]) == keys
+
+
+def test_readme_names_every_gate() -> None:
+    table = rows(section(README, "## How correctness is checked"))
+    named = re.findall(r"`(\w+\.py|pytest)`", " ".join(row[0] for row in table))
+    gates = json.loads((ROOT / "tools/sentinel_gates.json").read_text("utf-8"))["gates"]
+    tools = [next(part for part in gate["argv"][1:] if part != "-m") for gate in gates]
+    assert sorted(named) == sorted(tool.removeprefix("tools/") for tool in tools)
+
+
+def test_readme_sections_are_in_the_shared_order() -> None:
+    headings = re.findall(r"^## (.+)$", README, flags=re.MULTILINE)
+    assert headings[:2] == ["What it is", "At a glance"]
+    assert headings[-5:] == ["How correctness is checked", "Known limitations",
+                             "Releases and roadmap", "Ecosystem", "Licence and notices"]
 
 
 def test_recurrence_document_has_every_rule_type() -> None:

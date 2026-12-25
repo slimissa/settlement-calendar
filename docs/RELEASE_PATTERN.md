@@ -29,10 +29,10 @@ The tag is free here and on origin, the target is above `VERSION`, and `CHANGELO
 
 ### E3. Bump every version site, then verify them
 
-Four sites are written by the script: `VERSION`, `updated` in `tools/registry_meta.json`, the changelog, and
-every "as of" version in `README.md`. In the changelog, `## [<version>] - <date>` goes between
-`## [Unreleased]` and its text, with the date of today in UTC. The next changes then start under an empty
-`## [Unreleased]`. The generated files follow.
+Three sites are written by the script: `VERSION`, `updated` in `tools/registry_meta.json`, and the changelog.
+In the changelog, `## [<version>] - <date>` goes between `## [Unreleased]` and its text, with the date of today
+in UTC. The next changes then start under an empty `## [Unreleased]`. The generated files follow, and so does
+the version in the table of `README.md`.
 `tools/check_version_consistency.py` then compares them all.
 
 **Why:** a partial bump ships a registry that disagrees with itself.
@@ -123,7 +123,8 @@ No step of the workflow or of `make gate` holds a pipe, a `;` or an `&`. A test 
 ### H6. An artifact that quotes an implementation detail is coupled to it
 
 When a message, a name or a number changes, every document and claim that quotes it changes in the same
-commit. `tools/check_doc_facts.py` covers the numbers.
+commit. `tools/check_doc_facts.py` covers the numbers in the prose, and `tools/update_facts.py` writes the ones
+in the tables of `README.md`.
 
 ### H6b. The commit is not the working tree
 

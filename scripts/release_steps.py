@@ -114,7 +114,6 @@ def bump(version: str, day: str) -> None:
     replace_all(META, r'^(  "updated": ")[^"]*(",?)$', rf"\g<1>{day}\g<2>")
     heading = f"## [{UNRELEASED}]"
     replace_all(CHANGELOG, f"^{re.escape(heading)}$", f"{heading}\n\n## [{version}] - {day}")
-    replace_all("README.md", r"\bas of v\d+\.\d+\.\d+", f"as of v{version}")
 
 
 def run_gate(gate: dict[str, Any]) -> dict[str, Any]:

@@ -21,11 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 @pytest.fixture
 def tree(tmp_path: Path) -> Path:
     """The small repository, with one vendored file."""
-    root = repo_tree.build(tmp_path / "repo")
-    write(root / "tools/iso4217_snapshot.meta.json", {"meta": {
-        "source": "iso4217", "source_url": "https://example.org/iso4217.json",
-    }})
-    return root
+    return repo_tree.build(tmp_path / "repo")
 
 
 # --- CC-3: tools/sentinel_gates.json --------------------------------------------------------

@@ -16,7 +16,7 @@ import check_rules_refs
 import pytest
 import repo_tree
 import update_facts
-from common import changelog_sections, parse_version
+from common import BLOCK_END, BLOCK_START, changelog_sections, parse_version
 from repo_tree import COMPLETE, MINIMAL, read, write, write_texts
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -39,15 +39,16 @@ def errors(capsys: Capture) -> list[str]:
 def facts_tree(tmp_path: Path) -> Path:
     root = repo_tree.build(tmp_path / "repo")
     assert run(build.main, root) == 0
+    document(root, "There are 2 calendars.")
     assert run(update_facts.main, root) == 0
-    document(root, "As of v1.2.3 there are 2 calendars.")
-    (root / "VERSION").write_text("1.2.3\n", encoding="utf-8")
     (root / "CONTRIBUTING.md").write_text("# Contributing\n", encoding="utf-8")
     return root
 
 
 def document(root: Path, text: str) -> None:
-    (root / "README.md").write_text(text + "\n", encoding="utf-8")
+    """A README with this prose. The numbers between the markers are not read."""
+    block = f"\n{BLOCK_START}\n\n| 99 things | 98 |\n\n{BLOCK_END}\n"
+    (root / "README.md").write_text(f"{text}\n{block}", encoding="utf-8")
 
 
 def test_facts_are_counted(facts_tree: Path) -> None:
@@ -74,6 +75,71 @@ def test_stale_facts_exit_1(facts_tree: Path) -> None:
     assert (facts_tree / "docs/facts.json").read_bytes() == before
 
 
+def test_readme_tables(facts_tree: Path) -> None:
+    text = (facts_tree / "README.md").read_text(encoding="utf-8")
+    assert text.startswith("There are 2 calendars.\n\n<!-- facts:start -->\n\n| Fact | Value |\n")
+    closures = read(facts_tree / "docs/facts.json")["entries"]["closures"]
+    for row in (
+        "| Newest release | 0.0.0 |", "| Schema version | 1.0.0 |", "| Calendars | 2 |",
+        f"| Closures | {closures} |", "| Gates | 2 |", "| Vendored sources | iso4217 1.0.0 |",
+        "| [`ZZAA`](calendars/ZZAA.json) | Invented city | Invented Authority |"
+        " 2050-01-01 | 2050-12-31 | 2050-12-31 |",
+    ):
+        assert f"\n{row}\n" in text, row
+    (row,) = [line for line in text.splitlines() if f"]({COMPLETE})" in line]
+    assert row.endswith("| 2050-01-01 | 2050-12-31 | 2050-03-31 |"), "the last published span"
+    assert run(check_doc_facts.main, facts_tree) == 0
+
+
+def test_a_calendar_with_nothing_listed(facts_tree: Path) -> None:
+    calendar = read(facts_tree / MINIMAL)
+    for span in calendar["verification"]["coverage"]["sources"]:
+        span["evidence"] = "unpublished"
+    assert update_facts.last_listed_day(calendar) == "nothing listed"
+
+
+def test_stale_readme_exits_1(facts_tree: Path, capsys: Capture) -> None:
+    (facts_tree / "VERSION").write_text("0.1.0\n", encoding="utf-8")
+    before = (facts_tree / "README.md").read_bytes()
+    assert run(update_facts.main, facts_tree, "--check") == 1
+    assert errors(capsys) == [
+        "README.md: $: is not current; run python3 tools/update_facts.py"
+    ]
+    assert (facts_tree / "README.md").read_bytes() == before
+    assert run(update_facts.main, facts_tree) == 0
+    assert run(update_facts.main, facts_tree, "--check") == 0
+
+
+@pytest.mark.parametrize(
+    ("markers", "message"),
+    [
+        ([BLOCK_START], f"needs the line {BLOCK_END} exactly once"),
+        ([BLOCK_END], f"needs the line {BLOCK_START} exactly once"),
+        ([BLOCK_START, BLOCK_START, BLOCK_END], f"needs the line {BLOCK_START} exactly once"),
+        ([BLOCK_START, BLOCK_END, BLOCK_END], f"needs the line {BLOCK_END} exactly once"),
+        ([f"text {BLOCK_START}", BLOCK_END], f"needs the line {BLOCK_START} exactly once"),
+        ([BLOCK_END, BLOCK_START], f"has {BLOCK_END} before {BLOCK_START}"),
+    ],
+    ids=["no end", "no start", "two starts", "two ends", "inside a line", "reversed"],
+)
+def test_broken_markers_exit_1(
+    facts_tree: Path, capsys: Capture, markers: list[str], message: str
+) -> None:
+    text = "\n".join(["2 calendars.", *markers, ""])
+    (facts_tree / "README.md").write_text(text, encoding="utf-8")
+    for main, args in ((update_facts.main, []), (update_facts.main, ["--check"]),
+                       (check_doc_facts.main, [])):
+        assert run(main, facts_tree, *args) == 1
+        assert errors(capsys) == [f"README.md: $: {message}"]
+    assert (facts_tree / "README.md").read_text(encoding="utf-8") == text
+
+
+@pytest.mark.parametrize("name", ["README.md", "VERSION", "tools/sentinel_gates.json"])
+def test_readme_tables_cannot_run(facts_tree: Path, name: str) -> None:
+    (facts_tree / name).unlink()
+    assert run(update_facts.main, facts_tree, "--check") == 2
+
+
 def test_facts_cannot_run(facts_tree: Path) -> None:
     (facts_tree / "docs/facts.json").unlink()
     assert run(update_facts.main, facts_tree, "--check") == 2
@@ -86,7 +152,7 @@ def test_facts_cannot_run(facts_tree: Path) -> None:
 @pytest.mark.parametrize(
     "text",
     [
-        "As of v1.2.3, schema 1.0.0 and rules V1 to V17.",
+        "It has schema 1.0.0 and rules V1 to V17.",
         "2 calendars, 2 FpML business-centre codes and 3 registry snapshots.",
         "2 special openings and 3 weekend entries.",
         "2 calendars since 2026-12-23, for ISO 4217 and ISO 3166-1, under Apache 2.0, in Python 3.12.",
@@ -104,7 +170,7 @@ def test_true_claims_pass(facts_tree: Path, capsys: Capture, text: str) -> None:
     ("text", "message"),
     [
         ("There are 3 calendars.", "says '3 calendars', not 2"),
-        ("Current as of v1.2.2.", "says 'as of v1.2.2', not 1.2.3"),
+        ("2 calendars as of v0.0.0.", "v0.0.0 is not a claim this check knows"),
         ("Rules V1 to V14.", "says 'V1 to V14', not 17"),
         ("It has schema 1.1.0.", "says 'schema 1.1.0', not 1.0.0"),
         ("2 calendars in 5 countries.", "5 is not a claim this check knows"),
@@ -123,7 +189,16 @@ def test_no_claim_at_all_cannot_run(facts_tree: Path) -> None:
     assert run(check_doc_facts.main, facts_tree) == 2
 
 
-@pytest.mark.parametrize("name", ["CONTRIBUTING.md", "docs/facts.json", "VERSION"])
+def test_a_number_after_the_tables_is_read_on_its_own_line(
+    facts_tree: Path, capsys: Capture
+) -> None:
+    text = f"2 calendars.\n\n{BLOCK_START}\n\n| 99 | 98 |\n\n{BLOCK_END}\n\n5 countries.\n"
+    (facts_tree / "README.md").write_text(text, encoding="utf-8")
+    assert run(check_doc_facts.main, facts_tree) == 1
+    assert errors(capsys) == ["README.md: line 9: 5 is not a claim this check knows"]
+
+
+@pytest.mark.parametrize("name", ["README.md", "CONTRIBUTING.md", "docs/facts.json"])
 def test_doc_facts_missing_file_cannot_run(facts_tree: Path, name: str) -> None:
     (facts_tree / name).unlink()
     assert run(check_doc_facts.main, facts_tree) == 2

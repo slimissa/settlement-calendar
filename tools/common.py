@@ -355,6 +355,25 @@ def changelog_sections(root: Path) -> tuple[Section, list[Section]]:
     return waiting[0], released
 
 
+BLOCK_START = "<!-- facts:start -->"
+BLOCK_END = "<!-- facts:end -->"
+
+
+def generated_block(name: str, text: str) -> tuple[int, int]:
+    """Where the text between the two markers of a document starts and ends.
+
+    Each marker must be there exactly once, on a line of its own, and in this order.
+    """
+    lines = text.split("\n")
+    for marker in (BLOCK_START, BLOCK_END):
+        if lines.count(marker) != 1 or text.count(marker) != 1:
+            raise ForbiddenValue(f"{name}: $: needs the line {marker} exactly once")
+    start, end = text.index(BLOCK_START) + len(BLOCK_START), text.index(BLOCK_END)
+    if end < start:
+        raise ForbiddenValue(f"{name}: $: has {BLOCK_END} before {BLOCK_START}")
+    return start, end
+
+
 def markdown_prose(text: str) -> str:
     """The text with code blocks and inline code blanked out, on the same lines."""
     out, fenced = [], False

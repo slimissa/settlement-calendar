@@ -3,7 +3,7 @@
 
   settlement_calendar.json   meta.version
   registry_release.json      version, tag, and released (the changelog date of the version)
-  README.md                  every "as of vX.Y.Z", with at least one
+  README.md                  the newest release, in the table that tools/update_facts.py writes
   CHANGELOG.md               the first section after Unreleased is the version in VERSION
 
 VERSION is 0.0.0 until the first release. The changelog then has the Unreleased section only.
@@ -27,6 +27,7 @@ from common import (
     argument_parser,
     changelog_sections,
     current_version,
+    generated_block,
     load_json,
     read_text,
 )
@@ -65,10 +66,10 @@ def main(argv: list[str] | None = None) -> int:
             ]
         except (KeyError, TypeError) as error:
             raise CannotRun(f"a generated file has no {error}") from error
-        quoted = re.findall(r"\bas of v(\d+\.\d+\.\d+)", read_text(root, "README.md"))
-        if not quoted:
-            report.problem("README.md", "$", "does not say 'as of vX.Y.Z'")
-        places += [("README.md", "as of", value, version) for value in quoted]
+        text = read_text(root, "README.md")
+        start, end = generated_block("README.md", text)
+        row = re.search(r"^\| Newest release \| (\S+) \|$", text[start:end], flags=re.MULTILINE)
+        places.append(("README.md", "Newest release", row[1] if row else None, version))
         for file, where, value, expected in places:
             if value != expected:
                 report.problem(file, where, f"is {value}, not {expected}")

@@ -40,6 +40,8 @@ The first data.
 - The country and market lists come from iso3166 v1.15.7 and iso10383 v1.2.0. Their codes are the same.
 - `registry_release.json` has the format of fin-conventions. `commit`, `tag_object` and `distribution` are gone,
   and it also lists the licence, the notices, the query semantics and its own schema (ADR 0004).
+- The README has the structure of fin-conventions. Its numbers and its list of calendars are computed from the
+  data, and it states the known limitations.
 - This changelog follows Keep a Changelog. The claims of the next version are checked on every change. Those of
   the newest release are compared with the files only until the next change is listed here.
 

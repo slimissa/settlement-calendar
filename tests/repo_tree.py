@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import shutil
@@ -13,6 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = ROOT / "tests" / "fixtures" / "calendars"
 COMPLETE = "calendars/ZZ-INVENTED-SYSTEM.json"
 MINIMAL = "calendars/ZZAA.json"
+EMPTY_BLOCK = "<!-- facts:start -->\n<!-- facts:end -->\n"
 
 
 def read(path: Path) -> Any:
@@ -45,6 +47,14 @@ def build(root: Path) -> Path:
     mics = {"QQAA": "ACTIVE", "QQBB": "UPDATED", "QQCC": "EXPIRED"}
     snapshot(root, "iso10383", "mic", mics)
     write(root / "tools/fpml/business_center.json", {"codes": ["ZZAA", "ZZBB"]})
+    vendored = (root / "tools/iso4217_snapshot.json").read_bytes()
+    write(root / "tools/iso4217_snapshot.meta.json", {"meta": {
+        "source": "iso4217", "source_version": "1.0.0", "vendored_at": "2050-01-02",
+        "review_by": "2050-03-01", "source_url": "https://example.org/iso4217.json",
+        "snapshot_sha256": hashlib.sha256(vendored).hexdigest(),
+    }})
+    write(root / "tools/sentinel_gates.json", {"gates": [{"id": "one"}, {"id": "two"}]})
+    (root / "README.md").write_text(f"# Test\n\n{EMPTY_BLOCK}", encoding="utf-8")
     return root
 
 

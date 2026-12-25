@@ -47,7 +47,8 @@ issue with the exact URL and the day you saved it.
    Leave `registry_release.json` alone. It describes the newest release, and only the release writes it (D22, in
    [ADR 0004](docs/decisions/0004-shared-structure.md)).
 
-5. Correct the numbers in `README.md` that the gate reports, and run the gate.
+5. Run the gate. `update_facts.py` wrote the tables of `README.md`; correct any other number that the gate
+   reports.
 
 ## The gate
 
