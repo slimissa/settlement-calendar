@@ -24,8 +24,8 @@
         5,
         6
       ],
-      "source_title": "Banking and Financial Dealings Act 1971",
-      "source_url": "https://www.legislation.gov.uk/ukpga/1971/80",
+      "source_title": "CHAPS",
+      "source_url": "https://www.bankofengland.co.uk/payments/chaps",
       "checked_on": "2026-12-24"
     }
   ],
@@ -464,11 +464,17 @@
               "source_url": "https://www.legislation.gov.uk/ukpga/1971/80",
               "checked_on": "2026-12-24",
               "covers_to": "2099-12-31"
+            },
+            {
+              "source_title": "CHAPS",
+              "source_url": "https://www.bankofengland.co.uk/payments/chaps",
+              "checked_on": "2026-12-24",
+              "covers_to": "2028-12-31"
             }
           ],
           "unconfirmed": [],
           "contradicted_by": [],
-          "recheck_date": "2027-12-15"
+          "recheck_date": "2027-06-30"
         },
         {
           "from": "2030-01-01",
@@ -487,15 +493,21 @@
               "source_url": "https://www.legislation.gov.uk/ukpga/1971/80",
               "checked_on": "2026-12-24",
               "covers_to": "2099-12-31"
+            },
+            {
+              "source_title": "CHAPS",
+              "source_url": "https://www.bankofengland.co.uk/payments/chaps",
+              "checked_on": "2026-12-24",
+              "covers_to": "2028-12-31"
             }
           ],
           "unconfirmed": [],
           "contradicted_by": [],
-          "recheck_date": "2027-12-15"
+          "recheck_date": "2027-06-30"
         }
       ]
     },
     "hours": []
   },
-  "note": "The list is that of England and Wales; Scotland and Northern Ireland have their own. Under the Banking and Financial Dealings Act 1971, nobody can be made to pay on a bank holiday (section 1(4)), and Saturday and Sunday are non-business days for bills of exchange (section 3(1)), which is what the weekend cites (ADR 0005, D26). Schedule 1 of the Act names only part of the list for England and Wales: it has neither New Year's Day, nor Good Friday, nor the first Monday of May, nor Christmas Day, nor 28 December. When 26 December is a Saturday, as in 2026, it names that Saturday, and the list names Monday 28 December. The calendar follows the list. A bank holiday that falls on a weekend has no entry: the list names its substitute weekday only. From 2030 the dates are predicted (ADR 0005, D27). A royal proclamation can replace a day of the Act by another one, or add a day (section 1(2) and (3)): in 2022 the Spring bank holiday moved to 2 June, and days were added in 2022 and 2023."
+  "note": "The list is that of England and Wales; Scotland and Northern Ireland have their own. Under the Banking and Financial Dealings Act 1971, nobody can be made to pay on a bank holiday (section 1(4)). The Act makes Saturday a non-business day for bills of exchange only (section 3(1)), so the weekend cites the Bank of England, which runs CHAPS from Monday to Friday (ADR 0005, D26). The Bank proposes to settle on a weekend day, not before 2029. That would not by itself open this calendar, because banks could still be closed to their customers: it would need a decision of its own. Schedule 1 of the Act names only part of the list for England and Wales: it has neither New Year's Day, nor Good Friday, nor the first Monday of May, nor Christmas Day, nor 28 December. When 26 December is a Saturday, as in 2026, it names that Saturday, and the list names Monday 28 December. The calendar follows the list. A bank holiday that falls on a weekend has no entry: the list names its substitute weekday only. From 2030 the dates are predicted (ADR 0005, D27). A royal proclamation can replace a day of the Act by another one, or add a day (section 1(2) and (3)): in 2022 the Spring bank holiday moved to 2 June, and days were added in 2022 and 2023."
 }

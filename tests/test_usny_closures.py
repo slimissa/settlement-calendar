@@ -62,3 +62,11 @@ def test_range() -> None:
         ("2099-12-31", "predicted", "2027-12-15"),
     ]
     assert ask(CALENDAR, "2028-01-17") == (False, True, "predicted")
+
+
+def test_the_weekend_comes_from_the_reserve_banks() -> None:
+    (weekend,) = CALENDAR["weekend"]
+    (reserve_banks,) = built_calendars()["NYFD"]["weekend"]
+    assert weekend == reserve_banks and weekend["weekend_days"] == [5, 6]
+    for span in CALENDAR["verification"]["coverage"]["sources"]:
+        assert weekend["source_url"] in {document["source_url"] for document in span["documents"]}

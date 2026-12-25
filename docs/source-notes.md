@@ -156,6 +156,10 @@ read on 2026-12-24, for England and Wales, and they do not name the same days.
 **`GBLO` follows the list.** The Act explains part of the gap. It takes Good Friday and Christmas Day as its measure
 of a day on which nobody has to pay, and a proclamation can add a day or replace one.
 
+**The weekend cites the Bank of England**, which runs CHAPS from Monday to Friday. Section 3(1) of the Act makes Saturday
+a non-business day for bills of exchange only. If CHAPS opens on a weekend day one day, `GBLO` does not follow by
+itself (D26).
+
 **From 2030 the dates are predicted.** The pattern gives every date listed from 2021 to 2029 but four, and one date
 that is not listed. All five come from events: in 2022 the Spring bank holiday moved to 2 June, two days were added
 that year, and one was added in 2023.
@@ -192,5 +196,19 @@ read on 2026-12-24. They leave the choice to each bank.
 one on a Sunday on the Monday. Every weekday that is closed in `USNY` is closed in `NYFD`, and the reverse, in the
 whole range.
 
-**The weekend cites section 24-a.** It lets a bank close on Saturdays. It does not say that banks are closed on Sundays:
-it only keeps a transaction made on a Sunday valid.
+**The weekend cites the Reserve Banks' page**, as `NYFD` does, because no law read closes banks on a Sunday. Section 24-a
+lets a bank close on Saturdays, and only keeps a transaction made on a Sunday valid.
+
+## SOFR on Good Friday 2026
+
+On 2026-04-03 the Reserve Banks are open, and there is no SOFR rate. The New York Fed says why in its
+[statement of 12 March 2026](https://www.newyorkfed.org/markets/opolicy/operating_policy_260312a): SOFR is not
+published that day, and the rate published on Monday 6 April covers repos that settle on Thursday 2 April and end on
+6 April. [Its data](https://markets.newyorkfed.org/api/rates/secured/sofr/search.json?startDate=2026-04-01&endDate=2026-04-07)
+agrees: there is a rate for 1, 2, 6 and 7 April, and none for 3 April. Both were read on 2026-12-25.
+
+The statement also says that cleared Treasury repo was not due to settle that day, and that the unsecured rates, EFFR
+and OBFR, are published as usual.
+
+**No calendar changes.** A benchmark calendar would have no rate on 2026-04-03 (D30), when `NYFD` is open. This is
+why it needs a kind of its own.

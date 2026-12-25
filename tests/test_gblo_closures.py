@@ -49,7 +49,7 @@ def test_the_published_names_are_those_of_the_predictor() -> None:
 def test_predicted_dates(day: str, name: str, confidence: str) -> None:
     closure = entry(CALENDAR, "closures", day)
     assert (closure["name"], closure["prediction_confidence"]) == (name, confidence)
-    assert (closure["predicted_as_of"], closure["recheck_date"]) == ("2026-12-25", "2027-12-15")
+    assert (closure["predicted_as_of"], closure["recheck_date"]) == ("2026-12-25", "2027-06-30")
     assert ask(CALENDAR, day) == (False, True, "predicted")
 
 
@@ -60,7 +60,14 @@ def test_range() -> None:
             ask(CALENDAR, day)
     spans = CALENDAR["verification"]["coverage"]["sources"]
     assert [(s["to"], s["evidence"], s["recheck_date"]) for s in spans] == [
-        ("2029-12-31", "published", "2027-12-15"),
-        ("2099-12-31", "predicted", "2027-12-15"),
+        ("2029-12-31", "published", "2027-06-30"),
+        ("2099-12-31", "predicted", "2027-06-30"),
     ]
-    assert "legislation.gov.uk" in CALENDAR["weekend"][0]["source_url"]
+
+
+def test_the_weekend_comes_from_the_bank_of_england() -> None:
+    (weekend,) = CALENDAR["weekend"]
+    (chaps,) = built_calendars()["GB-CHAPS"]["weekend"]
+    assert weekend == chaps and weekend["weekend_days"] == [5, 6]
+    for span in CALENDAR["verification"]["coverage"]["sources"]:
+        assert weekend["source_url"] in {document["source_url"] for document in span["documents"]}

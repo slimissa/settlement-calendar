@@ -34,8 +34,13 @@ A public-holiday law alone is not enough.
 
 | Calendar | The text that closes banks | The list of dates |
 | --- | --- | --- |
-| `GBLO` | Banking and Financial Dealings Act 1971. Section 1(4): nobody can be made to pay on a bank holiday. Section 3(1): Saturday and Sunday are non-business days | GOV.UK, England and Wales |
+| `GBLO` | Banking and Financial Dealings Act 1971. Section 1(4): nobody can be made to pay on a bank holiday | GOV.UK, England and Wales |
 | `JPTO` | Order for Enforcement of the Banking Act, Article 5: the holidays of the national holiday Act, 31 December to 3 January, and Saturdays | Cabinet Office of Japan |
+
+**Corrected on 2026-12-25, in session S1c.** Section 3(1) of the Act of 1971 makes Saturday a non-business day for bills
+of exchange only. The weekend of `GBLO` is therefore cited to the Bank of England's CHAPS page. CHAPS opening on a
+weekend day would not by itself open `GBLO`: banks could still be closed to their customers. That would need a
+decision of its own.
 
 **Why:** a shop, a school and a bank can close on different days. What matters here is whether a bank must pay.
 
@@ -77,7 +82,11 @@ This covers `JPTO` and `JP-BOJNET`. Earlier years come with the history, in sess
   fin-conventions.
 - The id is `<scope>-<ADMINISTRATOR>-<BENCHMARK>`, such as `US-NYFED-SOFR`, and `fpml_business_center` is null.
   Rule V13 checks both.
-- There is no data yet. Whether a SOFR rate exists for 2026-04-03 is an open question.
+- There is no data yet.
+- There is no SOFR rate for 2026-04-03. The rate for Thursday 2 April covers the days to Monday 6 April
+  ([statement of 12 March 2026](https://www.newyorkfed.org/markets/opolicy/operating_policy_260312a),
+  [the rates of that week](https://markets.newyorkfed.org/api/rates/secured/sofr/search.json?startDate=2026-04-01&endDate=2026-04-07)).
+  The question was open when this record was written, and was closed the same day.
 
 **Why:** a benchmark can have no rate on a day when payments settle, so it is neither a payment calendar nor a
 banking one.
@@ -90,6 +99,8 @@ not operate. Lincoln's Birthday and Election Day are therefore not in it.
 - In the years that the State has listed, 2025 to 2027, `evidence` is `published`: the State names the date, and
   marks the two days on which the Reserve Bank is open.
 - After the list, dates are `predicted`.
+- The weekend is cited to the Reserve Banks' page, as in `NYFD`: the calendar holds only days on which the New York
+  Reserve Bank does not operate, and New York law does not close banks on Sundays.
 
 **Why:** New York law lets banks close, and never makes them. The State's list alone would close Lincoln's Birthday
 and Election Day, when the Reserve Bank is open.

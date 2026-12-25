@@ -123,14 +123,14 @@ def built() -> dict[str, dict[str, Any]]:
 
 
 def test_source_notes_use_only_recorded_sources() -> None:
-    """Every link is a citation or a note of the data, or the notice that ADR 0003 cites."""
+    """Every link is a citation or a note of the data, or a page that ADR 0003 or 0005 cites."""
     cited = {(entry["source_url"], entry["checked_on"])
              for _, entry in walk(built()) if "source_url" in entry}
     links = re.findall(r"\]\((https://[^)]+)\)", NOTES)
-    assert len(links) == 24
+    assert len(links) == 26
     noted = " ".join(calendar["note"] for calendar in built().values())
     for link in links:
-        assert link in {url for url, _ in cited} or link in ADR3 or link in noted, link
+        assert link in {url for url, _ in cited} or link in ADR3 + ADR5 or link in noted, link
     table = rows(NOTES.split("\n## ")[0])
     assert len(table) == 5
     for _, document, read_on in table:
@@ -200,7 +200,7 @@ def test_every_function_says_when_it_arrives() -> None:
     assert len(functions) == 3
     for heading in functions:
         text = section(SEMANTICS, heading)
-        assert text.lstrip().startswith("*Specified here, implemented from S1c."), heading
+        assert text.lstrip().startswith("*Specified here, implemented from S1d."), heading
 
 
 def test_rules_index_matches_the_release_pattern() -> None:

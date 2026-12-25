@@ -54,6 +54,8 @@ The first data.
 - The built file has a format of its own, 2.0.0, with its schema and a page for whoever writes a reader. Each
   citation and each reason is written once per calendar, so the file has 2.2 MB instead of 3.9. The gate expands
   it on every push and compares it with the full form (ADR 0006).
+- The weekends of `GBLO` and `USNY` cite pages that state them: the Bank of England for CHAPS, and the Reserve Banks.
+- The source notes say why there is no SOFR rate for 2026-04-03.
 - ADR 0005: what a city calendar rests on, how later years are predicted and marked, and a horizon of 2099.
 
 ### Changed

@@ -99,14 +99,6 @@
       ]
     },
     {
-      "id": "authority-5ace5e5002d7",
-      "kind": "authority",
-      "url": "https://www.nysenate.gov/legislation/laws/GCN/24-A",
-      "used_by": [
-        "calendars/USNY.json"
-      ]
-    },
-    {
       "id": "authority-783b51dff498",
       "kind": "authority",
       "url": "https://www.boj.or.jp/en/paym/jgb_bes/data/fyoryo01.pdf",
@@ -130,7 +122,8 @@
         "calendars/NYFD.json",
         "calendars/US-FEDWIRE-SECURITIES.json",
         "calendars/US-SIFMA-SETTLEMENT.json",
-        "calendars/USGS.json"
+        "calendars/USGS.json",
+        "calendars/USNY.json"
       ]
     },
     {
@@ -171,7 +164,8 @@
       "kind": "authority",
       "url": "https://www.bankofengland.co.uk/payments/chaps",
       "used_by": [
-        "calendars/GB-CHAPS.json"
+        "calendars/GB-CHAPS.json",
+        "calendars/GBLO.json"
       ]
     },
     {
