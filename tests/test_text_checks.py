@@ -16,7 +16,7 @@ import check_rules_refs
 import pytest
 import repo_tree
 import update_facts
-from common import changelog_sections
+from common import changelog_sections, parse_version
 from repo_tree import COMPLETE, MINIMAL, read, write, write_texts
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -259,8 +259,14 @@ def test_broken_links_exit_1(tmp_path: Path, capsys: Capture, link: str, message
 # --- check_changelog_order.py ---------------------------------------------------------------
 
 
-def changelog(root: Path, *headings: str) -> Path:
-    text = "# Changelog\n" + "".join(f"\n## {heading}\n\n- Text.\n" for heading in headings)
+WAITING = "[Unreleased]"
+
+
+def changelog(root: Path, *headings: str, waiting: str = "- Text.") -> Path:
+    """Every heading has a line of text; waiting is the text under Unreleased."""
+    text = "# Changelog\n"
+    for heading in headings:
+        text += f"\n## {heading}\n\n{waiting if heading == WAITING else '- Text.'}\n"
     (root / "CHANGELOG.md").write_text(text, encoding="utf-8")
     return root
 
@@ -268,24 +274,28 @@ def changelog(root: Path, *headings: str) -> Path:
 @pytest.mark.parametrize(
     "headings",
     [
-        ["[0.1.0] - unreleased"],
-        ["[0.10.0] - unreleased", "[0.9.0] - 2050-01-02", "[0.2.0] - 2050-01-02"],
-        ["[1.0.0] - 2050-01-02"],
+        [WAITING],
+        [WAITING, "[0.10.0] - 2050-01-03", "[0.9.0] - 2050-01-02", "[0.2.0] - 2050-01-02"],
+        [WAITING, "[1.0.0] - 2050-01-02"],
     ],
 )
 def test_changelog_in_order_passes(tmp_path: Path, headings: list[str]) -> None:
     assert run(check_changelog_order.main, changelog(tmp_path, *headings)) == 0
+    assert run(check_changelog_order.main, changelog(tmp_path, *headings, waiting="")) == 0
 
 
 @pytest.mark.parametrize(
     ("headings", "message"),
     [
-        (["[0.1.0] - 2050-01-02", "[0.2.0] - unreleased"], "only the first version may be"),
-        (["[0.1.0] - 2050-01-02", "[0.2.0] - 2050-01-01"], "0.2.0 is not lower than 0.1.0"),
-        (["[0.1.0] - 2050-01-02", "[0.1.0] - 2050-01-01"], "0.1.0 is not lower than 0.1.0"),
-        (["[0.2.0] - 2050-01-02", "[0.1.0] - 2050-01-03"], "2050-01-03 is later than"),
-        (["[0.1.0] - 2050-13-01"], "2050-13-01 is not a YYYY-MM-DD date"),
-        (["[Unreleased]"], "is not '## [X.Y.Z] - YYYY-MM-DD'"),
+        (["[0.1.0] - 2050-01-02"], "has 0 '## [Unreleased]' headings, not one"),
+        ([WAITING, "[0.1.0] - 2050-01-02", WAITING], "has 2 '## [Unreleased]' headings"),
+        (["[0.1.0] - 2050-01-02", WAITING], "line 7: '## [Unreleased]' is not the first section"),
+        ([WAITING, "[0.1.0] - 2050-01-02", "[0.2.0] - 2050-01-01"], "0.2.0 is not lower than 0.1.0"),
+        ([WAITING, "[0.1.0] - 2050-01-02", "[0.1.0] - 2050-01-01"], "0.1.0 is not lower than 0.1.0"),
+        ([WAITING, "[0.2.0] - 2050-01-02", "[0.1.0] - 2050-01-03"], "2050-01-03 is later than"),
+        ([WAITING, "[0.1.0] - 2050-13-01"], "2050-13-01 is not a YYYY-MM-DD date"),
+        ([WAITING, "[0.1.0] - unreleased"], "unreleased is not a YYYY-MM-DD date"),
+        ([WAITING, "[unreleased]"], "is not '## [Unreleased]' or '## [X.Y.Z] - YYYY-MM-DD'"),
     ],
 )
 def test_changelog_out_of_order_exits_1(
@@ -295,27 +305,46 @@ def test_changelog_out_of_order_exits_1(
     assert message in capsys.readouterr().err
 
 
-def test_changelog_without_version_cannot_run(tmp_path: Path) -> None:
+def test_changelog_without_heading_cannot_run(tmp_path: Path) -> None:
     assert run(check_changelog_order.main, tmp_path) == 2
     assert run(check_changelog_order.main, changelog(tmp_path)) == 2
 
 
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [("", False), ("### Added\n\n### Fixed", False), ("### Added\n\n- A.", True), ("#5 is", True)],
+)
+def test_headings_alone_say_nothing(tmp_path: Path, text: str, expected: bool) -> None:
+    unreleased, released = changelog_sections(changelog(tmp_path, WAITING, waiting=text))
+    assert unreleased.has_text is expected
+    assert released == []
+
+
 # --- check_release_claims.py ----------------------------------------------------------------
 
+TRUE = {"file": "a.txt", "contains": "some"}
+FALSE = {"file": "a.txt", "contains": "none"}
 
-def claims(root: Path, *items: object) -> Path:
-    changelog(root, "[0.2.0] - unreleased", "[0.1.0] - 2050-01-02")
+
+def claims(root: Path, *items: object, current: object = TRUE, waiting: str = "- Text.") -> Path:
+    """Version 0.1.0 is released, and items are the claims of the pending 0.2.0."""
+    changelog(root, WAITING, "[0.1.0] - 2050-01-02", waiting=waiting)
+    (root / "VERSION").write_text("0.1.0\n", encoding="utf-8")
     (root / "a.txt").write_text("some text\n", encoding="utf-8")
-    write(root / "tools/release_claims.json", {"0.2.0": list(items), "0.1.0": [{"file": "gone"}]})
+    write(root / "tools/release_claims.json",
+          {"0.2.0": list(items), "0.1.0": [current], "0.0.9": [{"file": "gone"}]})
     return root
 
 
-def test_true_release_claims_pass(tmp_path: Path) -> None:
-    claims(tmp_path, {"file": "a.txt"}, {"file": "a.txt", "contains": "some"},
-           {"file": "a.txt", "absent": "none"})
+def test_true_release_claims_pass(tmp_path: Path, capsys: Capture) -> None:
+    claims(tmp_path, {"file": "a.txt"}, TRUE, {"file": "a.txt", "absent": "none"})
     assert run(check_release_claims.main, tmp_path) == 0
+    assert capsys.readouterr().out == (
+        "check_release_claims: OK (0.2.0: 3 claims compared with the files; "
+        "0.1.0: 1 claims checked for form only)\n"
+    )
     assert run(check_release_claims.main, tmp_path, "0.2.0") == 0
-    assert run(check_release_claims.main, tmp_path, "0.1.0") == 1
+    assert run(check_release_claims.main, tmp_path, "0.0.9") == 1
 
 
 @pytest.mark.parametrize(
@@ -330,23 +359,52 @@ def test_true_release_claims_pass(tmp_path: Path) -> None:
         ("a.txt", "is not {file}, {file, contains} or"),
     ],
 )
+@pytest.mark.parametrize("waiting", ["- Text.", ""], ids=["changes wait", "nothing waits"])
 def test_false_release_claims_exit_1(
-    tmp_path: Path, capsys: Capture, claim: object, message: str
+    tmp_path: Path, capsys: Capture, claim: object, message: str, waiting: str
 ) -> None:
-    assert run(check_release_claims.main, claims(tmp_path, claim)) == 1
+    """The claims of a pending version are always compared with the files."""
+    assert run(check_release_claims.main, claims(tmp_path, claim, waiting=waiting)) == 1
     assert f"$['0.2.0'][0]: {message}" in capsys.readouterr().err
 
 
-def test_version_without_claims_exits_1(tmp_path: Path) -> None:
+def test_claims_of_the_current_version_are_compared_only_while_nothing_waits(
+    tmp_path: Path, capsys: Capture
+) -> None:
+    claims(tmp_path, TRUE, current=FALSE)
+    assert run(check_release_claims.main, tmp_path) == 0
+    claims(tmp_path, TRUE, current=FALSE, waiting="### Added")
+    assert run(check_release_claims.main, tmp_path) == 1
+    assert errors(capsys) == [
+        "tools/release_claims.json: $['0.1.0'][0]: a.txt does not contain 'none'"
+    ]
+    claims(tmp_path, TRUE, current="a.txt")
+    assert run(check_release_claims.main, tmp_path) == 1, "the form is always checked"
+
+
+def test_version_without_claims_exits_1(tmp_path: Path, capsys: Capture) -> None:
     assert run(check_release_claims.main, claims(tmp_path)) == 1
-    assert run(check_release_claims.main, tmp_path, "9.9.9") == 1
+    assert run(check_release_claims.main, claims(tmp_path, TRUE), "9.9.9") == 1
+    capsys.readouterr()
+    write(tmp_path / "tools/release_claims.json", {"0.2.0": [TRUE], "next": [TRUE]})
+    assert run(check_release_claims.main, tmp_path) == 1
+    assert errors(capsys) == [
+        "tools/release_claims.json: $: the key 'next' is not X.Y.Z",
+        "tools/release_claims.json: $['0.1.0']: holds no claim",
+    ]
+    (tmp_path / "VERSION").write_text("0.0.0\n", encoding="utf-8")
+    write(tmp_path / "tools/release_claims.json", {})
+    assert run(check_release_claims.main, tmp_path) == 1
 
 
 def test_release_claims_cannot_run(tmp_path: Path) -> None:
-    claims(tmp_path)
+    claims(tmp_path, TRUE)
+    (tmp_path / "CHANGELOG.md").unlink()
+    assert run(check_release_claims.main, tmp_path) == 2
     (tmp_path / "tools/release_claims.json").write_text("[]", encoding="utf-8")
     assert run(check_release_claims.main, tmp_path) == 2
-    (tmp_path / "CHANGELOG.md").unlink()
+    claims(tmp_path, TRUE)
+    (tmp_path / "VERSION").write_text("one\n", encoding="utf-8")
     assert run(check_release_claims.main, tmp_path) == 2
 
 
@@ -405,6 +463,9 @@ def test_repository_passes(main: Main) -> None:
     assert update_facts.main(["--check"]) == 0
 
 
-def test_every_changelog_version_has_claims() -> None:
-    manifest = read(ROOT / "tools/release_claims.json")
-    assert set(manifest) == {section.version for section in changelog_sections(ROOT)}
+def test_every_released_version_has_claims() -> None:
+    _, sections = changelog_sections(ROOT)
+    released = [section.version for section in sections]
+    others = set(read(ROOT / "tools/release_claims.json")) - set(released)
+    assert set(released) <= set(read(ROOT / "tools/release_claims.json"))
+    assert all((parse_version(v) or ()) > sections[0].key for v in others), "a pending version"

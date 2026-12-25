@@ -4,11 +4,9 @@
   settlement_calendar.json   meta.version
   registry_release.json      version, tag, and released (the changelog date of the version)
   README.md                  every "as of vX.Y.Z", with at least one
-  CHANGELOG.md               the first section is the version in VERSION with its date, or the
-                             next version, marked unreleased, above it
+  CHANGELOG.md               the first section after Unreleased is the version in VERSION
 
-VERSION is 0.0.0 until the first release. The changelog then starts with the next version, and
-has no section for 0.0.0.
+VERSION is 0.0.0 until the first release. The changelog then has the Unreleased section only.
 
 Exits 1 when a place disagrees. Exits 2 when a file cannot be read.
 
@@ -23,29 +21,19 @@ from pathlib import Path
 
 from common import (
     CHANGELOG,
-    UNRELEASED,
+    NOTHING_RELEASED,
     CannotRun,
     Report,
     argument_parser,
     changelog_sections,
+    current_version,
     load_json,
     read_text,
 )
 
-NOTHING_RELEASED = "0.0.0"
-
-
 def check_changelog(root: Path, version: str, report: Report) -> str | None:
     """Return the date of the version, or None while nothing is released."""
-    sections = changelog_sections(root)
-    if sections[0].state == UNRELEASED:
-        if sections[0].key <= tuple(int(part) for part in version.split(".")):
-            report.problem(
-                CHANGELOG, f"line {sections[0].line}",
-                f"{sections[0].version} is unreleased, but VERSION is already {version}",
-            )
-            return None
-        sections = sections[1:]
+    _, sections = changelog_sections(root)
     if version == NOTHING_RELEASED:
         if sections:
             report.problem(
@@ -54,7 +42,7 @@ def check_changelog(root: Path, version: str, report: Report) -> str | None:
             )
         return None
     if not sections or sections[0].version != version:
-        report.problem(CHANGELOG, "$", f"its newest released version is not {version}")
+        report.problem(CHANGELOG, "$", f"its newest version is not {version}")
         return None
     return sections[0].state
 
@@ -64,9 +52,7 @@ def main(argv: list[str] | None = None) -> int:
     report = Report("check_version_consistency")
     version = ""
     try:
-        version = read_text(root, "VERSION").strip()
-        if not re.fullmatch(r"\d+\.\d+\.\d+", version):
-            raise CannotRun(f"VERSION: $: {version!r} is not X.Y.Z")
+        version = current_version(root)
         released = check_changelog(root, version, report)
         try:
             built = load_json(root, "settlement_calendar.json")["meta"]["version"]

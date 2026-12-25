@@ -64,5 +64,6 @@ The rules cited in the documents, such as H7 or H10, are listed in [docs/rules.m
 ## Commits
 
 One subject per commit. The first line is `type(scope): summary`, where the type is `feat`, `fix`, `data`, `docs`,
-`ci`, `test` or `chore`. The body says why. Stage the paths by name, and read `git diff --cached --stat` before
-you commit.
+`ci`, `test` or `chore`. The body says why. A change that a user can notice has a line in `CHANGELOG.md`, under
+`## [Unreleased]`. Stage the paths by name, and read `git diff --cached --stat` before you
+commit.

@@ -49,7 +49,7 @@ PROOFS: dict[str, tuple[str, str]] = {
     "check_doc_links": (f"{TEXTS}::test_broken_links_exit_1",
                         f"{TEXTS}::test_outside_git_or_without_files_cannot_run"),
     "check_changelog_order": (f"{TEXTS}::test_changelog_out_of_order_exits_1",
-                              f"{TEXTS}::test_changelog_without_version_cannot_run"),
+                              f"{TEXTS}::test_changelog_without_heading_cannot_run"),
     "check_release_claims": (f"{TEXTS}::test_false_release_claims_exit_1",
                              f"{TEXTS}::test_release_claims_cannot_run"),
     "check_rules_refs": (f"{TEXTS}::test_unresolved_citations_exit_1",

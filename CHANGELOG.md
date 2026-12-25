@@ -1,10 +1,14 @@
 # Changelog
 
-## [0.2.0] - unreleased
+All notable changes to this registry are listed here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versions follow
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
 
 The first data.
 
-### The calendars
+### Added
 
 - `EUTA`: TARGET closing days, 2025 to 2060. The European Central Bank lists 2026 to 2028; the other years follow
   its decision of 14 December 2000.
@@ -16,35 +20,33 @@ The first data.
 - `US-SIFMA-SETTLEMENT`, 2025 to 2028: the days on which U.S. dollar bonds settle. On 6 days SIFMA advises a full
   trading close, the Reserve Banks are open, and no document read speaks about settlement. They are `unconfirmed`,
   and count as closed with a flag.
-
-### The build
-
 - Standing rules generate dates: `tools/recurrence.py`, with the seven rule types of the schema. In years the
   authority has not listed, the rules fill the calendar. In years it has, they check its list, and a
   disagreement fails the build.
-- Rules V2 to V17 also run on the built file, because it holds more dates than the files in `calendars/`.
-- `docs/facts.json` counts the built file.
-
-### The releases
-
-- `registry_release.json` has the format of fin-conventions. `commit`, `tag_object` and `distribution` are gone,
-  and it also lists the licence, the notices, the query semantics and its own schema (ADR 0004).
-- Only a release writes that file. Until now every change on `main` rewrote it, so between releases it was named
-  v0.1.0 and held the hash of data that was never released. The tag v0.1.0 was never affected.
-- `gen_registry_release.py --check-tag` and `--check-newest-tag` compare a release with its manifest. A daily job
-  runs the second.
-
-### The documents
-
 - ADR 0003: how rules and lists work together, how far each calendar reaches, and why SIFMA has two calendars.
 - `docs/recurrence_rules.md`, and in the query semantics: every answer will say how its day is known.
-- One public author name in every document, and a check that keeps it.
-
-### The checks
-
-- The country and market lists come from iso3166 v1.15.7 and iso10383 v1.2.0. Their codes are the same.
+- A check that keeps one public author name in every document.
 - `tools/check_siblings_current.py`, run every day. It reports a newer release of a sibling registry, and fails
   only when the codes differ.
+- `gen_registry_release.py --check-tag` and `--check-newest-tag` compare a release with its manifest. A daily job
+  runs the second.
+- ADR 0004: the outer structure shared with fin-conventions.
+
+### Changed
+
+- Rules V2 to V17 also run on the built file, because it holds more dates than the files in `calendars/`.
+- `docs/facts.json` counts the built file.
+- Every document has the one public author name.
+- The country and market lists come from iso3166 v1.15.7 and iso10383 v1.2.0. Their codes are the same.
+- `registry_release.json` has the format of fin-conventions. `commit`, `tag_object` and `distribution` are gone,
+  and it also lists the licence, the notices, the query semantics and its own schema (ADR 0004).
+- This changelog follows Keep a Changelog. The claims of the next version are checked on every change. Those of
+  the newest release are compared with the files only until the next change is listed here.
+
+### Fixed
+
+- Only a release writes `registry_release.json`. Until now every change on `main` rewrote it, so between releases
+  it was named v0.1.0 and held the hash of data that was never released. The tag v0.1.0 was never affected.
 
 ## [0.1.0] - 2026-12-23
 

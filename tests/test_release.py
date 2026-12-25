@@ -121,7 +121,7 @@ def template(tmp_path_factory: pytest.TempPathFactory) -> Path:
     (root / "VERSION").write_text("0.0.0\n", encoding="utf-8")
     (root / "README.md").write_text("# Test\n\nState as of v0.0.0.\n", encoding="utf-8")
     (root / "CHANGELOG.md").write_text(
-        f"# Changelog\n\n## [{VERSION}] - unreleased\n\n{BODY}\n", encoding="utf-8"
+        f"# Changelog\n\n## [Unreleased]\n\n{BODY}\n", encoding="utf-8"
     )
     (root / "fake_gate.py").write_text(FAKE_GATE, encoding="utf-8")
     repo_tree.write(root / "tools/release_claims.json", {VERSION: [{"file": "schema.json"}]})
@@ -221,12 +221,18 @@ PRECONDITIONS: list[tuple[str, Callable[[Clone], object], str]] = [
     ("no origin", lambda c: shutil.rmtree(c.origin), "cannot fetch origin/main"),
     ("tag here", lambda c: c.git("tag", f"v{VERSION}"), f"the tag v{VERSION} exists here"),
     ("tag on origin", tag_on_origin_only, f"the tag v{VERSION} exists on origin"),
-    ("same version", change("VERSION", "0.0.0", VERSION), f"VERSION is already {VERSION}"),
-    ("no changelog section", change("CHANGELOG.md", VERSION, "1.2.4"),
-     f"CHANGELOG.md has no section for {VERSION}"),
-    ("dated changelog section", change("CHANGELOG.md", "unreleased", "2050-01-02"),
-     "is marked 2050-01-02, not unreleased"),
-    ("empty changelog section", change("CHANGELOG.md", BODY, ""), "has no text"),
+    ("same version", change("VERSION", "0.0.0", VERSION),
+     f"VERSION is {VERSION}, and {VERSION} is not above it"),
+    ("lower version", change("VERSION", "0.0.0", "1.10.0"),
+     f"VERSION is 1.10.0, and {VERSION} is not above it"),
+    ("section exists", change("CHANGELOG.md", BODY, f"{BODY}\n\n## [{VERSION}] - 2050-01-02\n"),
+     f"CHANGELOG.md already has a section for {VERSION}"),
+    ("nothing waits", change("CHANGELOG.md", BODY, "### Added"),
+     "CHANGELOG.md: [Unreleased] is empty"),
+    *((f"placeholder {word}", change("CHANGELOG.md", "Last.", f"{word}: last."),
+       f"CHANGELOG.md: [Unreleased] holds {word}") for word in ("TODO", "TBD", "XXX")),
+    ("no claim", change("tools/release_claims.json", VERSION, "1.2.4"),
+     f"tools/release_claims.json has no claim for {VERSION}"),
     ("gh missing", lambda c: (c.bin / "gh").unlink(), "the gh command is missing"),
     ("gh logged out", lambda c: c.environment.update(FAKE_AUTH_EXIT="1"), "gh is not logged in"),
 ]
@@ -348,7 +354,9 @@ def test_no_tag_without_green_ci(
 def test_revert_after_red_ci_allows_the_same_release(clone: Clone) -> None:
     """The recovery that docs/RELEASE_PATTERN.md gives."""
     assert clone.release(FAKE_CI="red").returncode == 1
+    before = clone.git("show", "HEAD^:CHANGELOG.md")
     clone.git("revert", "--no-edit", "HEAD")
+    assert clone.git("show", "HEAD:CHANGELOG.md") == before, "the text waits again"
     clone.git("push", "--quiet", "origin", "main")
     done = clone.release()
     assert done.returncode == 0, done.stderr
@@ -389,6 +397,9 @@ def test_full_release(clone: Clone) -> None:
     heading = re.search(rf"^## \[{VERSION}\] - (\d{{4}}-\d\d-\d\d)$",
                         read("CHANGELOG.md").read_text("utf-8"), flags=re.MULTILINE)
     assert heading is not None
+    assert read("CHANGELOG.md").read_text("utf-8") == (
+        f"# Changelog\n\n## [Unreleased]\n\n{heading[0]}\n\n{BODY}\n"
+    )
     release = json.loads(read("registry_release.json").read_bytes())
     assert (release["version"], release["released"]) == (VERSION, heading[1])
     schema = json.loads(read("registry_release.schema.json").read_bytes())
@@ -426,7 +437,8 @@ def test_dry_run_changes_nothing(clone: Clone) -> None:
     assert f"so the manifest of {VERSION} is not compared" in done.stdout
     for number in range(1, 9):
         assert f"== {number}. " in done.stdout
-    assert f"  | Release v{VERSION}" in done.stdout
+    shown = "".join(f"  | {line}\n" for line in ["", *BODY.split("\n")])
+    assert f"  | Release v{VERSION}\n{shown}" in done.stdout
     assert log(clone) == ["auth status"]
 
 

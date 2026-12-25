@@ -17,7 +17,7 @@ def tree(tmp_path: Path) -> Path:
     texts = {
         "VERSION": "0.2.0\n",
         "README.md": "State as of v0.2.0. Numbers as of v0.2.0.\n",
-        "CHANGELOG.md": "## [0.2.0] - 2050-02-01\n\n- B.\n\n## [0.1.0] - 2050-01-02\n\n- A.\n",
+        "CHANGELOG.md": "## [Unreleased]\n\n## [0.2.0] - 2050-02-01\n\n- B.\n\n## [0.1.0] - 2050-01-02\n\n- A.\n",
     }
     for name, text in texts.items():
         (tmp_path / name).write_text(text, encoding="utf-8")
@@ -41,8 +41,8 @@ def test_released_version_passes(tree: Path) -> None:
     assert run(tree) == 0
 
 
-def test_next_version_may_be_open(tree: Path) -> None:
-    edit(tree, "CHANGELOG.md", "## [0.2.0]", "## [0.3.0] - unreleased\n\n- C.\n\n## [0.2.0]")
+def test_changes_may_wait(tree: Path) -> None:
+    edit(tree, "CHANGELOG.md", "## [Unreleased]\n", "## [Unreleased]\n\n- C.\n")
     assert run(tree) == 0
 
 
@@ -55,9 +55,10 @@ def nothing_released(tree: Path, changelog: str) -> None:
 
 
 def test_before_the_first_release(tree: Path) -> None:
-    nothing_released(tree, "## [0.1.0] - unreleased\n\n- A.\n")
+    nothing_released(tree, "## [Unreleased]\n\n- A.\n")
     assert run(tree) == 0
-    edit(tree, "CHANGELOG.md", "unreleased", "2050-01-02")
+    released = "## [Unreleased]\n\n## [0.1.0] - 2050-01-02\n\n- A.\n"
+    (tree / "CHANGELOG.md").write_text(released, encoding="utf-8")
     assert run(tree) == 1
 
 
@@ -71,9 +72,9 @@ def test_before_the_first_release(tree: Path) -> None:
         ("registry_release.json", "2050-02-01", "2050-02-02",
          "$.released: is 2050-02-02, not 2050-02-01"),
         ("README.md", "Numbers as of v0.2.0", "Numbers as of v0.1.0", "as of: is 0.1.0, not 0.2.0"),
-        ("CHANGELOG.md", "[0.2.0]", "[0.3.0]", "its newest released version is not 0.2.0"),
-        ("CHANGELOG.md", "[0.2.0] - 2050-02-01", "[0.2.0] - unreleased",
-         "0.2.0 is unreleased, but VERSION is already 0.2.0"),
+        ("CHANGELOG.md", "[0.2.0]", "[0.3.0]", "its newest version is not 0.2.0"),
+        ("CHANGELOG.md", "[0.2.0] - 2050-02-01", "[0.2.0] - 2050-02-02",
+         "$.released: is 2050-02-01, not 2050-02-02"),
     ],
 )
 def test_disagreement_exits_1(

@@ -21,15 +21,18 @@ missing or not logged in, because CI could then not be read.
 
 ### E2. Refuse a version that collides or has no changelog section
 
-The tag is free here and on origin, `VERSION` differs from the target, and the first section of
-`CHANGELOG.md` is `## [<version>] - unreleased`, with text.
+The tag is free here and on origin, the target is above `VERSION`, and `CHANGELOG.md` has no section for it.
+`## [Unreleased]` says something, without a placeholder (`TODO`, `TBD`, `XXX`), and
+`tools/release_claims.json` has at least one claim for the target.
 
 **Why:** a release has a description before it has a tag.
 
 ### E3. Bump every version site, then verify them
 
-Four sites are written by the script: `VERSION`, `updated` in `tools/registry_meta.json`, the date of the
-changelog heading (today, in UTC), and every "as of" version in `README.md`. The generated files follow.
+Four sites are written by the script: `VERSION`, `updated` in `tools/registry_meta.json`, the changelog, and
+every "as of" version in `README.md`. In the changelog, `## [<version>] - <date>` goes between
+`## [Unreleased]` and its text, with the date of today in UTC. The next changes then start under an empty
+`## [Unreleased]`. The generated files follow.
 `tools/check_version_consistency.py` then compares them all.
 
 **Why:** a partial bump ships a registry that disagrees with itself.
@@ -91,7 +94,7 @@ tag object, and every gate with its exit code.
 | --- | --- | --- |
 | in steps 1 to 4 | nothing changed | fix the cause and run it again |
 | at the push of step 5 | the release commit exists only here | `git reset --hard origin/main`, pull, run it again |
-| in step 6, CI red or too slow | the release commit is on `main`, with no tag | `git revert` that commit, fix the cause, push, run it again. The revert puts `unreleased` back |
+| in step 6, CI red or too slow | the release commit is on `main`, with no tag | `git revert` that commit, fix the cause, push, run it again. The revert puts the text back under `## [Unreleased]` |
 | in step 7, before the push of the tag | as above, and the tag may exist here | `git tag --delete` it here, then as above |
 | in step 8 | the release is complete; its report is missing or not pushed | write or push the report by hand; do not run the script again |
 

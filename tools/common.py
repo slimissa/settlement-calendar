@@ -289,12 +289,21 @@ def release_versions(tags: Iterable[str]) -> set[Version]:
 
 
 CHANGELOG = "CHANGELOG.md"
-UNRELEASED = "unreleased"
+UNRELEASED = "Unreleased"
+NOTHING_RELEASED = "0.0.0"
+
+
+def current_version(root: Path) -> str:
+    """The version in VERSION: the newest release, or 0.0.0 before the first one."""
+    version = read_text(root, "VERSION").strip()
+    if parse_version(version) is None:
+        raise CannotRun(f"VERSION: $: {version!r} is not X.Y.Z")
+    return version
 
 
 @dataclass(frozen=True)
 class Section:
-    """One release in the changelog. state is its date, or "unreleased"."""
+    """One section of the changelog. state is the release date, or empty for Unreleased."""
 
     line: int
     version: str
@@ -305,24 +314,45 @@ class Section:
     def key(self) -> tuple[int, ...]:
         return tuple(int(part) for part in self.version.split("."))
 
+    @property
+    def has_text(self) -> bool:
+        """Whether it says something. Headings alone say nothing."""
+        lines = self.body.split("\n")
+        return any(line.strip() and not re.match(r"#+( |$)", line) for line in lines)
 
-def changelog_sections(root: Path) -> list[Section]:
-    """The "## [X.Y.Z] - <state>" sections, top first. A heading of another shape is refused."""
+
+def changelog_sections(root: Path) -> tuple[Section, list[Section]]:
+    """The "## [Unreleased]" section, and the "## [X.Y.Z] - <date>" sections, top first.
+
+    "## [Unreleased]" must be there exactly once, before every version, even when it is empty.
+    A heading of another shape is refused.
+    """
     lines = read_text(root, CHANGELOG).split("\n")
     starts = [index for index, line in enumerate(lines) if line.startswith("## ")]
     if not starts:
-        raise CannotRun(f"{CHANGELOG}: $: has no version heading")
-    sections = []
+        raise CannotRun(f"{CHANGELOG}: $: has no '## ' heading")
+    waiting, released = [], []
     for start, end in zip(starts, [*starts[1:], len(lines)], strict=True):
+        body = "\n".join(lines[start + 1 : end]).strip("\n")
+        if lines[start] == f"## [{UNRELEASED}]":
+            waiting.append(Section(start + 1, UNRELEASED, "", body))
+            continue
         match = re.fullmatch(r"## \[(\d+\.\d+\.\d+)\] - (\S+)", lines[start])
         if match is None:
             raise ForbiddenValue(
-                f"{CHANGELOG}: line {start + 1}: is not '## [X.Y.Z] - YYYY-MM-DD' or "
-                f"'## [X.Y.Z] - {UNRELEASED}'"
+                f"{CHANGELOG}: line {start + 1}: is not '## [{UNRELEASED}]' or "
+                "'## [X.Y.Z] - YYYY-MM-DD'"
             )
-        body = "\n".join(lines[start + 1 : end]).strip("\n")
-        sections.append(Section(start + 1, match[1], match[2], body))
-    return sections
+        released.append(Section(start + 1, match[1], match[2], body))
+    if len(waiting) != 1:
+        raise ForbiddenValue(
+            f"{CHANGELOG}: $: has {len(waiting)} '## [{UNRELEASED}]' headings, not one"
+        )
+    if released and released[0].line < waiting[0].line:
+        raise ForbiddenValue(
+            f"{CHANGELOG}: line {waiting[0].line}: '## [{UNRELEASED}]' is not the first section"
+        )
+    return waiting[0], released
 
 
 def markdown_prose(text: str) -> str:

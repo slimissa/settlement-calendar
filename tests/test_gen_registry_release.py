@@ -42,9 +42,11 @@ def tree(tmp_path: Path) -> Path:
     return root
 
 
-def version(root: Path, number: str, state: str = "2050-01-02") -> None:
+def version(root: Path, number: str) -> None:
     (root / "VERSION").write_text(f"{number}\n", encoding="utf-8")
-    (root / "CHANGELOG.md").write_text(f"## [{number}] - {state}\n\n- Text.\n", encoding="utf-8")
+    (root / "CHANGELOG.md").write_text(
+        f"## [Unreleased]\n\n## [{number}] - 2050-01-02\n\n- Text.\n", encoding="utf-8"
+    )
 
 
 def run(root: Path, *args: str) -> int:
@@ -116,11 +118,8 @@ def test_schema_refuses(tree: Path, change: Callable[[Any], object]) -> None:
     assert not validator.is_valid(data)
 
 
-@pytest.mark.parametrize(("number", "state"), [("1.2.3", "unreleased"), ("1.2.4", "2050-01-02")])
-def test_a_version_without_a_date_is_not_written(
-    tree: Path, capsys: Capture, number: str, state: str
-) -> None:
-    version(tree, number, state)
+def test_a_version_without_a_date_is_not_written(tree: Path, capsys: Capture) -> None:
+    version(tree, "1.2.4")
     (tree / "VERSION").write_text("1.2.3\n", encoding="utf-8")
     assert run(tree) == 1
     assert errors(capsys) == [

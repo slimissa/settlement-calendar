@@ -2,7 +2,7 @@
 """The steps of scripts/release.sh that are more than a line of shell.
 
   interpreter                             the running python3 has the pinned modules
-  ready <version>                         VERSION and CHANGELOG.md allow this release
+  ready <version>                         VERSION, CHANGELOG.md and the claims allow this release
   bump <version> <date>                   write the version sites that no generator writes
   gates <version> <log>                   run every gate, then the checks of the release itself, and
                                           record each exit code in <log>
@@ -35,7 +35,9 @@ from common import (
     CannotRun,
     Section,
     changelog_sections,
+    current_version,
     load_json,
+    parse_version,
     read_text,
     sha256,
     write_file,
@@ -43,7 +45,9 @@ from common import (
 
 GATES = "tools/sentinel_gates.json"
 META = "tools/registry_meta.json"
+CLAIMS = "tools/release_claims.json"
 WORKFLOW = "validate"
+PLACEHOLDER = re.compile(r"\b(?:TODO|TBD|XXX)\b")
 
 
 class Refused(Exception):
@@ -51,7 +55,8 @@ class Refused(Exception):
 
 
 def section_of(version: str) -> Section:
-    for section in changelog_sections(ROOT):
+    _, sections = changelog_sections(ROOT)
+    for section in sections:
         if section.version == version:
             return section
     raise Refused(f"{CHANGELOG} has no section for {version}")
@@ -89,23 +94,26 @@ def interpreter() -> None:
 
 
 def ready(version: str) -> None:
-    current = read_text(ROOT, "VERSION").strip()
-    if current == version:
-        raise Refused(f"VERSION is already {version}")
-    section = section_of(version)
-    if section.state != UNRELEASED:
-        raise Refused(f"{CHANGELOG}: [{version}] is marked {section.state}, not {UNRELEASED}")
-    if section != changelog_sections(ROOT)[0]:
-        raise Refused(f"{CHANGELOG}: [{version}] is not the first version")
-    if not section.body.strip():
-        raise Refused(f"{CHANGELOG}: [{version}] has no text")
+    current = current_version(ROOT)
+    if (parse_version(version) or ()) <= (parse_version(current) or ()):
+        raise Refused(f"VERSION is {current}, and {version} is not above it")
+    unreleased, sections = changelog_sections(ROOT)
+    if version in (section.version for section in sections):
+        raise Refused(f"{CHANGELOG} already has a section for {version}")
+    if not unreleased.has_text:
+        raise Refused(f"{CHANGELOG}: [{UNRELEASED}] is empty")
+    placeholders = PLACEHOLDER.findall(unreleased.body)
+    if placeholders:
+        raise Refused(f"{CHANGELOG}: [{UNRELEASED}] holds {', '.join(sorted(set(placeholders)))}")
+    if not load_json(ROOT, CLAIMS).get(version):
+        raise Refused(f"{CLAIMS} has no claim for {version}")
 
 
 def bump(version: str, day: str) -> None:
     write_file(ROOT / "VERSION", f"{version}\n".encode())
     replace_all(META, r'^(  "updated": ")[^"]*(",?)$', rf"\g<1>{day}\g<2>")
-    heading = rf"^## \[{re.escape(version)}\] - {UNRELEASED}$"
-    replace_all(CHANGELOG, heading, f"## [{version}] - {day}")
+    heading = f"## [{UNRELEASED}]"
+    replace_all(CHANGELOG, f"^{re.escape(heading)}$", f"{heading}\n\n## [{version}] - {day}")
     replace_all("README.md", r"\bas of v\d+\.\d+\.\d+", f"as of v{version}")
 
 
@@ -134,7 +142,7 @@ def gates(version: str, log: str) -> None:
     if not listed:
         raise CannotRun(f"{GATES}: $.gates: is empty")
     release_only = [["python3", "tools/check_release_claims.py", version]]
-    current = read_text(ROOT, "VERSION").strip()
+    current = current_version(ROOT)
     if current == version:
         release_only.append(["python3", "tools/gen_registry_release.py", "--check"])
     else:  # A dry run: no file was bumped, so the manifest is still the one of the last release.
@@ -175,7 +183,10 @@ def ci_state(commit: str, runs: str) -> None:
 
 
 def message(version: str, file: str) -> None:
-    body = section_of(version).body
+    if current_version(ROOT) == version:
+        body = section_of(version).body
+    else:  # A dry run: the text still waits.
+        body = changelog_sections(ROOT)[0].body
     Path(file).write_bytes(f"Release v{version}\n\n{body}\n".encode())
 
 

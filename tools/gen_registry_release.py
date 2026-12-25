@@ -35,7 +35,6 @@ from typing import Any
 import jsonschema
 from common import (
     CHANGELOG,
-    UNRELEASED,
     CannotRun,
     Report,
     argument_parser,
@@ -76,8 +75,9 @@ def shipped_file(root: Path, path: str, layer: int | None) -> dict[str, Any]:
 
 
 def release_date(root: Path, version: str) -> str | None:
-    for section in changelog_sections(root):
-        if section.version == version and section.state != UNRELEASED:
+    _, sections = changelog_sections(root)
+    for section in sections:
+        if section.version == version:
             return section.state
     return None
 
