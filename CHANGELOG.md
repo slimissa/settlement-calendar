@@ -24,7 +24,7 @@ The first data.
   authority has not listed, the rules fill the calendar. In years it has, they check its list, and a
   disagreement fails the build.
 - ADR 0003: how rules and lists work together, how far each calendar reaches, and why SIFMA has two calendars.
-- `docs/recurrence_rules.md`, and in the query semantics: every answer will say how its day is known.
+- `docs/recurrence_rules.md`: how a standing rule becomes dates.
 - A check that keeps one public author name in every document.
 - `tools/check_siblings_current.py`, run every day. It reports a newer release of a sibling registry, and fails
   only when the codes differ.
@@ -56,6 +56,9 @@ The first data.
   it on every push and compares it with the full form (ADR 0006).
 - The weekends of `GBLO` and `USNY` cite pages that state them: the Bank of England for CHAPS, and the Reserve Banks.
 - The source notes say why there is no SOFR rate for 2026-04-03.
+- A package for Python, in `wrappers/python/`. It says whether a day is a business day on one calendar or several, why
+  each is closed, and how well that is known, and it counts business days. It carries its data and needs no other
+  package. It installs from this repository.
 - Every answer says how well it is known, for one day or several calendars, open or closed, and for a count of days
   (ADR 0007). Open days are flagged too when they rest on a prediction.
 - `tests/fixtures/queries/`: questions and whole answers, typed by hand, for the wrappers of every language. They also

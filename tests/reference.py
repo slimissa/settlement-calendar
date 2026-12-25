@@ -122,10 +122,13 @@ def with_doubt(answer: Json) -> Json:
 
 
 def joint(calendars: list[Json], day: str, mode: str) -> Json:
-    """The second table of D38."""
     for calendar in calendars:
         in_range(calendar, day)
-    members = [member(calendar, day) for calendar in calendars]
+    return together([member(calendar, day) for calendar in calendars], mode)
+
+
+def together(members: list[Json], mode: str) -> Json:
+    """The second table of D38."""
     opened = [m["evidence"] for m in members if m["open"]]
     closed = [m["evidence"] for m in members if not m["open"]]
     is_open = not closed if mode == "all" else bool(opened)

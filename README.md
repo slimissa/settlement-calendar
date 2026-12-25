@@ -7,8 +7,8 @@
 A registry of the days on which money and securities can move: the dated operating calendars of payment
 systems, securities settlement systems and market associations, and the bank holidays of a city.
 
-It covers the euro area, Japan, the United Kingdom and the United States, and every date names the document it comes
-from. The data is plain JSON that a schema describes: there is no wrapper and no export yet.
+It covers the euro area, Japan, the United Kingdom and the United States, and every date names the document it
+comes from. The data is plain JSON that a schema describes: a package for Python answers questions from it.
 
 ## At a glance
 
@@ -23,7 +23,7 @@ from. The data is plain JSON that a schema describes: there is no wrapper and no
 | Format of the built file | 2.0.0 |
 | Calendars | 11 |
 | Closures | 6639 |
-| Gates | 22 |
+| Gates | 23 |
 | Vendored sources | FpML 9.4.0, iso10383 1.2.0, iso3166 1.15.8, iso4217 1.9.7, qlf-sentinel 0.0.0 |
 
 | Calendar | Name | Authority | First day | Last day | Listed by the authority up to |
@@ -45,6 +45,24 @@ from. The data is plain JSON that a schema describes: there is no wrapper and no
 After the last column's date, a calendar that goes further follows the authority's standing rules, or holds
 predicted dates that are marked as such. A question about a day outside a calendar's range must raise an error,
 never answer "open" or "closed".
+
+## Ask it from Python
+
+```
+pip install "git+https://github.com/slimissa/settlement-calendar@v0.2.0#subdirectory=wrappers/python"
+```
+
+```python
+import settlement_calendar
+
+registry = settlement_calendar.load()
+answer = registry.is_business_day(["EUTA", "NYFD"], "2027-03-26")
+if not answer:
+    print("closed, as", answer.evidence)
+```
+
+The answer says whether the day is a business day, why each calendar is closed, and how well that is known. A date
+outside the range of a calendar raises an error. [Its own page](wrappers/python/README.md) has the other questions.
 
 ## Why a trading day is not a settlement day
 
@@ -87,8 +105,7 @@ it is worth:
 
 The last three are doubts. A doubtful closure counts as closed, a doubtful special opening does not open the
 day, and the answer carries a flag.
-[Query semantics](docs/query_semantics.md) says exactly what each question means. It is a specification: no
-wrapper answers these questions yet.
+[Query semantics](docs/query_semantics.md) says exactly what each question means, for one calendar and for several.
 
 ## Identifiers
 
@@ -109,6 +126,8 @@ ones. A city and a payment system in that city are different calendars. A releas
 | `settlement_calendar.json` | The built registry |
 | [schema/built.schema.json](schema/built.schema.json), [docs/built_format.md](docs/built_format.md) | The format of the built registry, for a program and for a person |
 | [registry_release.json](registry_release.json) | The manifest of the newest release: its files, with their SHA-256 |
+| [wrappers/python/](wrappers/python/README.md) | The package for Python, with its copy of the data |
+| `tests/fixtures/queries/` | Questions and whole answers, for the wrapper of any language |
 | `tools/` | The build, the checks and the vendored code lists |
 | `scripts/release.sh` | The release |
 | [docs/query_semantics.md](docs/query_semantics.md) | What each question means |
@@ -128,6 +147,7 @@ The codes in a calendar are checked against 3 registry snapshots (currencies, co
 | Check | What it protects |
 | --- | --- |
 | `build.py`, `validate.py` | The built file is what the calendars and their rules give, and nothing is lost in its format. A rule and an authority's list that disagree fail the build |
+| `sync_wrappers.py` | The data in the package for Python is the data of the registry |
 | `vendor_snapshots.py`, `vendor_fpml.py`, `check_snapshot_freshness.py` | The vendored code lists equal their pinned sources, and none is used past its review date |
 | `check_currency_codes.py`, `check_country_codes.py`, `check_mic_codes.py`, `check_business_centers.py` | Every code in a calendar exists |
 | `check_recheck_dates.py`, `check_expiring_sources.py` | A date held on doubt is looked at again when that was promised, and no calendar outlives its sources |
@@ -135,7 +155,7 @@ The codes in a calendar are checked against 3 registry snapshots (currencies, co
 | `check_mojibake.py`, `check_author_name.py`, `check_doc_links.py`, `check_rules_refs.py` | The documents are readable, and what they point to exists |
 | `check_changelog_order.py`, `check_release_claims.py`, `check_version_consistency.py` | The version is the same everywhere, and what a release claims is true of its files |
 | `gen_sentinel_sources.py` | The list of sources to watch is complete |
-| `pytest` | Closed days typed by hand from the authorities' pages agree with the calendars, every recurrence rule keeps its properties, and every check can fail |
+| `pytest` | Closed days typed by hand from the authorities' pages agree with the calendars, every recurrence rule keeps its properties, the package for Python and a second engine give the same answer on every day of every calendar, and every check can fail |
 
 Some things change on days when nobody pushes. Every day, a workflow repeats the checks that depend on the date,
 audits the dependencies, looks for a sibling registry whose newer release has different codes, and compares the
@@ -155,7 +175,8 @@ One check compares the snapshots with their pinned tags and needs the network. T
 ## Known limitations
 
 - Only the euro area, Japan, the United Kingdom and the United States are covered.
-- There is no wrapper and no export. [Query semantics](docs/query_semantics.md) is a specification.
+- There is a wrapper for Python only, and no export. It says whether a day is a business day and counts business days;
+  it does not move a date to the next one yet.
 - There are no operating hours and no cut-offs, only days.
 - No calendar has been compared with a second source yet, such as another registry of calendars.
 - The years after an authority's list come from its standing rules. A rule cannot know a holiday created later.

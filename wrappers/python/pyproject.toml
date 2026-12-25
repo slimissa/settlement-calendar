@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "settlement-calendar-registry"
+description = "Ask whether money and securities can move on a day, and how well it is known"
+readme = "README.md"
+authors = [{ name = "Le P'tit" }]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.12"
+dependencies = []
+dynamic = ["version"]
+classifiers = [
+  "Intended Audience :: Financial and Insurance Industry",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.12",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/slimissa/settlement-calendar"
+Changelog = "https://github.com/slimissa/settlement-calendar/blob/main/CHANGELOG.md"
+
+[tool.setuptools]
+packages = ["settlement_calendar"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+settlement_calendar = ["py.typed", "data/settlement_calendar.json", "data/VERSION"]
+
+# A copy of the VERSION of the repository, which tools/sync_wrappers.py writes.
+[tool.setuptools.dynamic]
+version = { file = "settlement_calendar/data/VERSION" }

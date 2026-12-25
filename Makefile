@@ -15,6 +15,7 @@ test:
 gate:
 	$(PYTHON) tools/build.py --check
 	$(PYTHON) tools/validate.py
+	$(PYTHON) tools/sync_wrappers.py --check
 	$(PYTHON) tools/vendor_snapshots.py --check
 	$(PYTHON) tools/vendor_fpml.py --check
 	$(PYTHON) tools/check_snapshot_freshness.py

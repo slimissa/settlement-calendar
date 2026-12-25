@@ -68,6 +68,18 @@ FILES = {
     "LICENSE": None,
     "NOTICE": None,
     "VERSION": None,
+    # What a wrapper is made of. Its copies of the files above are not listed again.
+    **{f"wrappers/python/{name}": None for name in (
+        "README.md",
+        "pyproject.toml",
+        "settlement_calendar/__init__.py",
+        "settlement_calendar/_answers.py",
+        "settlement_calendar/_errors.py",
+        "settlement_calendar/_registry.py",
+        "settlement_calendar/py.typed",
+    )},
+    # The questions and answers that every wrapper shares, and that other registries test against.
+    **{f"tests/fixtures/queries/{name}.json": None for name in ("cases", "registry", "steps")},
 }
 
 

@@ -34,7 +34,8 @@ The tag is free here and on origin, the target is above `VERSION`, and `CHANGELO
 
 ### E3. Bump every version site, then verify them
 
-Three sites are written by the script: `VERSION`, `updated` in `tools/registry_meta.json`, and the changelog.
+Four sites are written by the script: `VERSION`, `updated` in `tools/registry_meta.json`, the command that installs the
+Python package, in the two pages that show it, and the changelog.
 In the changelog, `## [<version>] - <date>` goes between `## [Unreleased]` and its text, with the date of today
 in UTC. The next changes then start under an empty `## [Unreleased]`. The generated files follow, and so does
 the version in the table of `README.md`.
@@ -45,8 +46,8 @@ the version in the table of `README.md`.
 ### E4. Verify after the rebuild
 
 This repository has several generators, so it uses that shape of the rule: regenerate everything, then let
-the gate compare. The generators are `build.py`, `update_facts.py`, `gen_sentinel_sources.py` and
-`gen_registry_release.py`, in that order, because the last one hashes what the others write. The first three
+the gate compare. The generators are `build.py`, `sync_wrappers.py`, `update_facts.py`, `gen_sentinel_sources.py`
+and `gen_registry_release.py`, in that order, because the last one hashes what the others write. The first four
 have a `--check` in the gate. The last one writes the manifest of a release, so only the release runs it, and
 its `--check` is a step of the release (D22, in [ADR 0004](decisions/0004-shared-structure.md)).
 

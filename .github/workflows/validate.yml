@@ -31,6 +31,9 @@ jobs:
       - name: Validate the calendars and the built file
         run: python3 tools/validate.py
 
+      - name: Check the copies in the wrappers
+        run: python3 tools/sync_wrappers.py --check
+
       - name: Check the registry snapshots against their pinned tags
         run: python3 tools/vendor_snapshots.py --check
 

@@ -35,6 +35,9 @@ RELEASE_PATHS=(
   README.md
   tools/registry_meta.json
   settlement_calendar.json
+  wrappers/python/README.md
+  wrappers/python/settlement_calendar/data/settlement_calendar.json
+  wrappers/python/settlement_calendar/data/VERSION
   docs/facts.json
   tools/sentinel_sources.json
   registry_release.json
@@ -127,6 +130,7 @@ steps bump "$version" "$today"
 
 step "3. Regenerate"
 python3 tools/build.py
+python3 tools/sync_wrappers.py
 python3 tools/update_facts.py
 python3 tools/gen_sentinel_sources.py
 python3 tools/gen_registry_release.py
@@ -137,7 +141,7 @@ steps gates "$version" "$work/gates.json" || stop "the gate did not pass"
 step "5. Commit and push"
 if "$dry"; then echo "dry run: the release commit would hold:"; fi
 git add -- "${RELEASE_PATHS[@]}"
-git --no-pager diff --cached --stat
+git --no-pager diff --cached --stat=160  # Wide enough to show every path whole.
 # In the short format, a fully staged file has a space in the second column.
 left="$(git status --porcelain | grep -v '^[MADRC] ' || true)"
 [ -z "$left" ] || stop "files are left unstaged or untracked: $left"

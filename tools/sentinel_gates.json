@@ -2,6 +2,7 @@
   "gates": [
     {"id": "build", "argv": ["python3", "tools/build.py", "--check"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
     {"id": "validate", "argv": ["python3", "tools/validate.py"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
+    {"id": "sync_wrappers", "argv": ["python3", "tools/sync_wrappers.py", "--check"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
     {"id": "vendor_snapshots", "argv": ["python3", "tools/vendor_snapshots.py", "--check"], "network": true, "timeout_s": 600, "ok_exit_codes": [0]},
     {"id": "vendor_fpml", "argv": ["python3", "tools/vendor_fpml.py", "--check"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
     {"id": "check_snapshot_freshness", "argv": ["python3", "tools/check_snapshot_freshness.py"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},

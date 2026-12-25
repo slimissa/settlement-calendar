@@ -27,7 +27,7 @@ def tree(tmp_path: Path) -> Path:
     root = repo_tree.build(tmp_path / "repo")
     for name in FILES:
         if not (root / name).exists():
-            (root / name).parent.mkdir(exist_ok=True)
+            (root / name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(ROOT / name, root / name)
     assert update_facts.main(["--root", str(root)]) == 0
     version(root, "1.2.3")

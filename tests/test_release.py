@@ -25,7 +25,8 @@ ROOT = Path(__file__).resolve().parent.parent
 AUTHOR = "Le P'tit"
 VERSION = "1.2.3"
 BODY = "First line of the release.\n\n- A point with `code`.\n#5 starts like a git comment.\n\nLast."
-COPIED = ("README.md", "CONTRIBUTING.md", "scripts", "tools", "calendars", "docs", "schema.json", "schema",
+COPIED = ("README.md", "CONTRIBUTING.md", "scripts", "tools", "calendars", "docs", "schema.json", "schema", "wrappers",
+          "tests/fixtures/queries",
           "registry_release.schema.json",
           "settlement_calendar.json", "LICENSE", "NOTICE", ".gitignore", ".gitattributes")
 COMMANDS = ("bash", "cat", "cmp", "date", "dirname", "env", "git", "grep", "mkdir", "mktemp",
@@ -133,7 +134,7 @@ def template(tmp_path_factory: pytest.TempPathFactory) -> Path:
     (root / "fake_gate.py").write_text(FAKE_GATE, encoding="utf-8")
     repo_tree.write(root / "tools/release_claims.json", {VERSION: [{"file": "schema.json"}]})
     commands = [["tools/build.py", "--check"], ["tools/update_facts.py", "--check"],
-                ["tools/check_doc_facts.py"], ["tools/check_version_consistency.py"],
+                ["tools/check_doc_facts.py"], ["tools/sync_wrappers.py", "--check"], ["tools/check_version_consistency.py"],
                 ["fake_gate.py"]]
     repo_tree.write(root / "tools/sentinel_gates.json", {"gates": [
         {"id": f"gate{index}", "argv": ["python3", *argv], "network": False, "timeout_s": 60,
@@ -143,7 +144,7 @@ def template(tmp_path_factory: pytest.TempPathFactory) -> Path:
     # Nothing is released yet, so there is no manifest to generate.
     repo_tree.write(root / "registry_release.json",
                     {"version": "0.0.0", "tag": "v0.0.0", "released": None})
-    for tool in ("build", "update_facts", "gen_sentinel_sources"):
+    for tool in ("build", "sync_wrappers", "update_facts", "gen_sentinel_sources"):
         subprocess.run([sys.executable, f"tools/{tool}.py"], cwd=root, check=True,
                        capture_output=True)
     repo_tree.git(base, "init", "--quiet", "--bare", "--initial-branch=main", str(origin))
@@ -429,7 +430,7 @@ def test_full_release(clone: Clone) -> None:
     lines = report.decode("utf-8")
     assert f"- Commit: `{commit}`" in lines
     assert f"- Tag object: `{clone.git('rev-parse', tag)}`" in lines
-    assert lines.count(" | 0 |") == 7
+    assert lines.count(" | 0 |") == 8
     assert f"| `python3 tools/check_release_claims.py {VERSION}` | 0 |" in lines
     assert "| `python3 tools/gen_registry_release.py --check` | 0 |" in lines
     recorded = read(f"docs/{tag}-verification.md.sha256").read_text("utf-8")
@@ -448,7 +449,7 @@ def test_dry_run_changes_nothing(clone: Clone) -> None:
     assert clone.git("status", "--porcelain") == ""
     assert list(clone.temporary.iterdir()) == []
     assert not (clone.root / ".git/release").exists()
-    assert "gate: 7 of 7 passed" in done.stdout, "as many as in a release"
+    assert "gate: 8 of 8 passed" in done.stdout, "as many as in a release"
     assert "-- python3 tools/gen_registry_release.py --check\n" in done.stdout
     for name in ("VERSION", "CHANGELOG.md", "README.md", "registry_release.json"):
         assert re.search(rf"^ {re.escape(name)} +\| +\d+ ", done.stdout, flags=re.MULTILINE), name

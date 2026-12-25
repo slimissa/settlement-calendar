@@ -26,7 +26,7 @@ wrapper in any language must give the same ones.
 
 ## `is_business_day(ids, date, mode)`
 
-*Specified here, implemented from S1d.*
+*In the Python wrapper.*
 
 A question about a date only. It never looks at hours or cut-offs.
 
@@ -98,7 +98,7 @@ computed, never stored. "Open" in London in 2050 is a prediction: a holiday can 
 
 ## `business_days_between(ids, start, end, mode)`
 
-*Specified here, implemented from S1d.*
+*In the Python wrapper.*
 
 The number of business days from `start`, included, to `end`, excluded. `mode` is that of `is_business_day`.
 
@@ -152,7 +152,7 @@ The first business day strictly before `date`.
 
 ## `can_settle_at(id, datetime, kind=None)`
 
-*Specified here, implemented from S1d. Cut-off data arrives in S6; until then every call raises.*
+*In the Python wrapper, where every call raises: the cut-off data arrives in S6.*
 
 Whether an instruction given at that moment can still settle on its business day, using `cutoffs`.
 

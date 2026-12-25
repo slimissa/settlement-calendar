@@ -1,4 +1,4 @@
-"""Shared pytest setup: tools/ on the import path, and no network access.
+"""Shared pytest setup: tools/ and the Python wrapper on the import path, and no network access.
 
 The property tests have two profiles, chosen by the variable HYPOTHESIS_PROFILE. gate, the
 default, tries the same examples on every run. weekly tries many more, at random.
@@ -16,7 +16,7 @@ import pytest
 from hypothesis import settings
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "tools"))
+sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "wrappers/python")]
 
 settings.register_profile("gate", derandomize=True, database=None, deadline=None, max_examples=300)
 settings.register_profile(

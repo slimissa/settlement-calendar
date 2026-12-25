@@ -205,7 +205,7 @@ def test_semantics_names_every_cut_off_kind_and_scope() -> None:
 
 
 def test_every_function_says_when_it_arrives() -> None:
-    first = "*Specified here, implemented from S1d."
+    first = "*In the Python wrapper"
     later = "*Specified here, implemented from S4.*"
     wanted = {"is_business_day": first, "business_days_between": first, "can_settle_at": first,
               "next_business_day": later, "previous_business_day": later,

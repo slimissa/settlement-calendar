@@ -20,6 +20,8 @@ PROOFS: dict[str, tuple[str, str]] = {
               "test_build.py::test_missing_file_cannot_run"),
     "validate": ("test_validate.py::test_broken_rule",
                  "test_validate.py::test_missing_file_cannot_run"),
+    "sync_wrappers": ("test_sync_wrappers.py::test_a_copy_that_is_wrong_exits_1",
+                      "test_sync_wrappers.py::test_a_missing_original_cannot_run"),
     "vendor_snapshots": ("test_vendor_snapshots.py::test_check_reports_every_changed_file",
                          "test_vendor_snapshots.py::test_network_failure_cannot_run"),
     "vendor_fpml": ("test_vendor_fpml.py::test_check_finds_a_changed_file",

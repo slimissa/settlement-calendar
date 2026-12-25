@@ -1,0 +1,12 @@
+settlement-calendar
+
+The code list in tools/fpml/ comes from the FpML specifications: the business-center coding
+scheme, version 9-4. Only the codes are included, not the descriptions.
+
+The FpML specifications are subject to the FpML Public License 3.0:
+https://www.fpml.org/the_standard/fpml-public-license/
+
+Their licensor is the International Swaps and Derivatives Association, Inc.
+(ISDA). They are provided as is, without warranty of any kind.
+
+This project is not affiliated with ISDA or endorsed by it.

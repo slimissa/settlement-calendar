@@ -112,6 +112,8 @@ def ready(version: str) -> None:
 def bump(version: str, day: str) -> None:
     write_file(ROOT / "VERSION", f"{version}\n".encode())
     replace_all(META, r'^(  "updated": ")[^"]*(",?)$', rf"\g<1>{day}\g<2>")
+    for name in ("README.md", "wrappers/python/README.md"):  # The command that installs the package.
+        replace_all(name, r"@v[0-9.]+#subdirectory=", f"@v{version}#subdirectory=")
     heading = f"## [{UNRELEASED}]"
     replace_all(CHANGELOG, f"^{re.escape(heading)}$", f"{heading}\n\n## [{version}] - {day}")
 

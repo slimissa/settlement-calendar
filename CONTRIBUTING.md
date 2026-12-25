@@ -40,12 +40,13 @@ issue with the exact URL and the day you saved it.
 
    ```
    python3 tools/build.py
+   python3 tools/sync_wrappers.py
    python3 tools/update_facts.py
    python3 tools/gen_sentinel_sources.py
    ```
 
-   `settlement_calendar.json` is generated: never edit it. To read it in a tool or a test, use
-   `tools/built_format.py`, which gives back the full form.
+   `settlement_calendar.json` is generated, and so is its copy in `wrappers/python/`: never edit them. To read
+   it in a tool or a test, use `tools/built_format.py`, which gives back the full form.
 
    Leave `registry_release.json` alone. It describes the newest release, and only the release writes it (D22, in
    [ADR 0004](docs/decisions/0004-shared-structure.md)).
@@ -59,9 +60,10 @@ issue with the exact URL and the day you saved it.
 make gate
 ```
 
-It checks the calendars against schema 1.1.0 and rules V1 to V17, the built file against its own schema, then
-the code lists, the dates, the documents and the tests. Run it before every commit. A check exits with `0` when
-it passed, `1` when it found a problem and `2` when it could not run. Never weaken a test to make it pass.
+It checks the calendars against schema 1.1.0 and rules V1 to V17, the built file against its own schema and its
+copies, then the code lists, the dates, the documents and the tests. Run it before every commit. A check exits
+with `0` when it passed, `1` when it found a problem and `2` when it could not run. Never weaken a test to make
+it pass.
 
 The rules cited in the documents, such as H7 or H10, are listed in [docs/rules.md](docs/rules.md).
 
