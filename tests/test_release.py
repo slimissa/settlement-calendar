@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -27,7 +28,8 @@ BODY = "First line of the release.\n\n- A point with `code`.\n#5 starts like a g
 COPIED = ("README.md", "CONTRIBUTING.md", "scripts", "tools", "calendars", "docs", "schema.json", "schema",
           "registry_release.schema.json",
           "settlement_calendar.json", "LICENSE", "NOTICE", ".gitignore", ".gitattributes")
-COMMANDS = ("bash", "cat", "cmp", "date", "dirname", "env", "git", "grep", "mkdir", "sed", "sh")
+COMMANDS = ("bash", "cat", "cmp", "date", "dirname", "env", "git", "grep", "mkdir", "mktemp",
+            "sed", "sh")
 
 FAKE_GATE = """import os, sys
 print("fake gate")
@@ -65,6 +67,11 @@ class Clone:
     origin: Path
     bin: Path
     environment: dict[str, str] = field(default_factory=dict)
+
+    @property
+    def temporary(self) -> Path:
+        """Where the script makes its temporary folders. Empty when it cleaned up."""
+        return self.root.parent / "temporary"
 
     def git(self, *args: str) -> str:
         return repo_tree.git(self.root, *args).strip()
@@ -153,6 +160,8 @@ def template(tmp_path_factory: pytest.TempPathFactory) -> Path:
         (base / "bin" / name).symlink_to(found)
     # A wrapper, not a link: a link would lose the virtual environment of this interpreter.
     script(base / "bin/python3", f'#!/bin/sh\nexec "{sys.executable}" "$@"\n')
+    # A machine can have its own rm before the usual one, which then needs the whole PATH.
+    script(base / "bin/rm", f'#!/bin/sh\nPATH="{os.environ["PATH"]}" exec rm "$@"\n')
     script(base / "bin/gh", f'#!/bin/sh\nexec "{sys.executable}" "$(dirname "$0")/fake_gh.py" "$@"\n')
     (base / "bin/fake_gh.py").write_text(FAKE_GH, encoding="utf-8")
     script(base / "bin/sleep", '#!/bin/sh\necho "sleep $1" >> "$FAKE_LOG"\n')
@@ -165,7 +174,9 @@ def clone(template: Path, tmp_path: Path) -> Clone:
     shutil.copytree(template, base, symlinks=True)
     made = Clone(base / "clone", base / "origin.git", base / "bin")
     made.git("remote", "set-url", "origin", str(made.origin))
+    made.temporary.mkdir()
     made.environment = {
+        "TMPDIR": str(made.temporary),
         "PATH": str(made.bin), "HOME": str(base), "GIT_CONFIG_NOSYSTEM": "1", "LC_ALL": "C.UTF-8",
         "FAKE_LOG": str(base / "log"), "PYTHONDONTWRITEBYTECODE": "1",
     }
@@ -254,6 +265,7 @@ def test_refuses_on_a_precondition(
     assert "== 2." not in done.stdout
     if clone.origin.exists():
         assert clone.state() == before
+    assert list(clone.temporary.iterdir()) == []
 
 
 @pytest.mark.parametrize("version", ["1.2", "v1.2.3", "1.2.3-rc1", ""])
@@ -434,8 +446,14 @@ def test_dry_run_changes_nothing(clone: Clone) -> None:
     assert done.returncode == 0, done.stdout + done.stderr
     assert clone.state() == before
     assert clone.git("status", "--porcelain") == ""
-    assert "gate: 6 of 6 passed" in done.stdout, "the gate runs for real"
-    assert f"so the manifest of {VERSION} is not compared" in done.stdout
+    assert list(clone.temporary.iterdir()) == []
+    assert not (clone.root / ".git/release").exists()
+    assert "gate: 7 of 7 passed" in done.stdout, "as many as in a release"
+    assert "-- python3 tools/gen_registry_release.py --check\n" in done.stdout
+    for name in ("VERSION", "CHANGELOG.md", "README.md", "registry_release.json"):
+        assert re.search(rf"^ {re.escape(name)} +\| +\d+ ", done.stdout, flags=re.MULTILINE), name
+    assert f"dry run: git commit --quiet -m Release\\ v{VERSION}\n" in done.stdout
+    assert f"dry run: git push --quiet origin refs/tags/v{VERSION}\n" in done.stdout
     for number in range(1, 9):
         assert f"== {number}. " in done.stdout
     shown = "".join(f"  | {line}\n" for line in ["", *BODY.split("\n")])
@@ -448,6 +466,65 @@ def test_dry_run_with_a_failing_gate_fails(clone: Clone) -> None:
     done = clone.release(DRY_RUN="1", FAKE_GATE_EXIT="1")
     assert done.returncode == 1 and "the gate did not pass" in done.stderr
     assert clone.state() == before
+    assert list(clone.temporary.iterdir()) == []
+
+
+# Each of these passes today's gate, and breaks only the files of the next version.
+BREAKS_THE_RELEASE: dict[str, tuple[Callable[[Clone], None], str]] = {
+    "the manifest breaks its schema": (
+        change("registry_release.schema.json", '"required": ["registry", "version",',
+               '"required": ["registry", "commit", "version",'),
+        "registry_release.json: $: 'commit' is a required property"),
+    "a README table stays behind": (
+        change("tools/update_facts.py", '["Newest release", current_version(root)]',
+               '["Newest release", "0.0.0"]'),
+        "check_version_consistency.py: failed (exit 1)"),
+    "the release forgets a file": (
+        change("scripts/release.sh", "  README.md\n", ""),
+        "files are left unstaged or untracked:  M README.md"),
+}
+
+
+@pytest.mark.parametrize(("act", "message"), BREAKS_THE_RELEASE.values(), ids=BREAKS_THE_RELEASE)
+def test_dry_run_finds_what_only_a_release_would_break(
+    clone: Clone, act: Callable[[Clone], None], message: str
+) -> None:
+    act(clone)
+    for tool in ("build.py --check", "update_facts.py --check", "check_version_consistency.py"):
+        subprocess.run([sys.executable, *f"tools/{tool}".split()], cwd=clone.root, check=True,
+                       capture_output=True)
+    before = clone.state()
+    done = clone.release(DRY_RUN="1")
+    assert done.returncode == 1, done.stdout + done.stderr
+    assert message in done.stderr
+    assert clone.state() == before
+    assert list(clone.temporary.iterdir()) == []
+
+
+def test_dry_run_deletes_what_the_gate_leaves(clone: Clone) -> None:
+    clone.edit("fake_gate.py", 'print("fake gate")', "import tempfile; tempfile.mkdtemp()")
+    clone.commit("A gate that leaves a folder")
+    assert clone.release(DRY_RUN="1").returncode == 0
+    assert list(clone.temporary.iterdir()) == []
+
+
+def test_dry_run_cannot_reach_origin(clone: Clone) -> None:
+    """Even a gate that pushes finds no origin in the clone."""
+    clone.edit("fake_gate.py", 'print("fake gate")',
+               'sys.exit(os.system("git push --quiet origin HEAD:refs/heads/surprise") != 0)')
+    clone.commit("A gate that pushes")
+    before = clone.state()
+    assert clone.release(DRY_RUN="1").returncode == 1
+    assert clone.state() == before
+
+
+def test_dry_run_then_release_give_the_same_files(clone: Clone) -> None:
+    """The dry run shows the list of files that the release then commits."""
+    pattern = re.compile(r"^ (\S+) +\| +\d+ ", flags=re.MULTILINE)
+    shown = clone.release(DRY_RUN="1").stdout.split("release commit would hold:\n")[1]
+    assert clone.release().returncode == 0
+    committed = clone.git("show", "--name-only", "--format=", f"v{VERSION}^{{commit}}")
+    assert pattern.findall(shown) == committed.splitlines()
 
 
 # --- the script itself ----------------------------------------------------------------------

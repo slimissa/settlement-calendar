@@ -2,7 +2,7 @@
 # Cut one release of this registry.
 #
 #   bash scripts/release.sh <version>             release
-#   DRY_RUN=1 bash scripts/release.sh <version>   check everything, change nothing
+#   DRY_RUN=1 bash scripts/release.sh <version>   do steps 1 to 4 on a temporary clone, print the rest
 #
 # The order is that of docs/RELEASE_PATTERN.md:
 #
@@ -16,9 +16,13 @@
 #   7  tag, push       E8
 #   8  report
 #
-# A failure in steps 2 to 4, or before the commit of step 5, puts every file back. A dry run does
-# steps 1 and 4 for real and prints the others. Everything longer than a line of shell is in
-# scripts/release_steps.py (H1, H4).
+# A failure in steps 2 to 4, or before the commit of step 5, puts every file back. Everything longer
+# than a line of shell is in scripts/release_steps.py (H1, H4).
+#
+# A dry run checks the preconditions here, then clones HEAD into a temporary folder. There it bumps,
+# regenerates and runs the whole gate, on the very files a release would hold, and says what it
+# would commit, tag and push. The clone is deleted at the end, also after a failure. This repository
+# and its origin do not change.
 
 set -euo pipefail
 
@@ -64,12 +68,11 @@ run() {
   fi
 }
 
-# Working files stay inside .git, where git status does not see them and a failure can be studied.
-work="$(git rev-parse --git-path release)"
-mkdir -p "$work"
 restore_needed=false
+temporary=""
 finish() {
   local code=$?
+  [ -z "$temporary" ] || rm -rf "$temporary"
   if "$restore_needed"; then
     git restore --staged --worktree -- .
     echo "release.sh: every file is back as it was, and nothing was committed" >&2
@@ -77,6 +80,17 @@ finish() {
   exit "$code"
 }
 trap finish EXIT
+
+# Working files stay inside .git, where git status does not see them and a failure can be studied.
+# Those of a dry run are deleted with its clone.
+if "$dry"; then
+  temporary="$(mktemp -d)"
+  work="$temporary/work"
+  export TMPDIR="$temporary"  # What the gate writes for itself goes with the clone.
+else
+  work="$(git rev-parse --path-format=absolute --git-path release)"
+fi
+mkdir -p "$work"
 
 step "1. Preconditions"
 steps interpreter || stop "python3 has not the modules that constraints.txt pins"
@@ -98,28 +112,35 @@ command -v gh > /dev/null || stop "the gh command is missing, so CI could not be
 gh auth status > /dev/null 2>&1 || stop "gh is not logged in; run: gh auth login"
 echo "all hold for $tag"
 
+if "$dry"; then
+  git clone --quiet --no-hardlinks "$top" "$temporary/clone" || stop "cannot clone this repository"
+  cd "$temporary/clone"
+  # Its origin would be the real repository. Nothing here may write to it, whatever fails.
+  git remote remove origin
+  echo "dry run: steps 2 to 4 run in a temporary clone of $(git rev-parse HEAD)"
+fi
+
 step "2. Version sites"
 today="$(date -u +%F)"
 "$dry" || restore_needed=true
-run python3 scripts/release_steps.py bump "$version" "$today"
+steps bump "$version" "$today"
 
 step "3. Regenerate"
-run python3 tools/build.py
-run python3 tools/update_facts.py
-run python3 tools/gen_sentinel_sources.py
-run python3 tools/gen_registry_release.py
+python3 tools/build.py
+python3 tools/update_facts.py
+python3 tools/gen_sentinel_sources.py
+python3 tools/gen_registry_release.py
 
 step "4. Gate"
 steps gates "$version" "$work/gates.json" || stop "the gate did not pass"
 
 step "5. Commit and push"
-run git add -- "${RELEASE_PATHS[@]}"
-if ! "$dry"; then
-  git diff --cached --stat
-  # In the short format, a fully staged file has a space in the second column.
-  left="$(git status --porcelain | grep -v '^[MADRC] ' || true)"
-  [ -z "$left" ] || stop "files are left unstaged or untracked: $left"
-fi
+if "$dry"; then echo "dry run: the release commit would hold:"; fi
+git add -- "${RELEASE_PATHS[@]}"
+git --no-pager diff --cached --stat
+# In the short format, a fully staged file has a space in the second column.
+left="$(git status --porcelain | grep -v '^[MADRC] ' || true)"
+[ -z "$left" ] || stop "files are left unstaged or untracked: $left"
 run git commit --quiet -m "Release $tag"
 restore_needed=false
 run git push --quiet origin main \
@@ -155,7 +176,11 @@ if "$dry"; then
   echo "dry run: the tag message would be:"
   sed 's/^/  | /' "$work/message"
 fi
-run git tag --annotate --cleanup=verbatim --file "$work/message" "$tag" "$commit"
+if "$dry"; then
+  echo "dry run: git tag --annotate $tag, on the release commit"
+else
+  git tag --annotate --cleanup=verbatim --file "$work/message" "$tag" "$commit"
+fi
 if ! "$dry"; then
   git cat-file tag "$tag" | sed '1,/^$/d' > "$work/recorded"
   if ! cmp -s "$work/message" "$work/recorded"; then
@@ -178,7 +203,7 @@ run git push --quiet origin main
 
 echo
 if "$dry"; then
-  echo "Dry run complete: nothing was changed."
+  echo "Dry run complete: $tag can be released. Nothing was changed, and the clone is deleted."
 else
   echo "Released $tag."
 fi

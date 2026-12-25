@@ -140,12 +140,8 @@ def gates(version: str, log: str) -> None:
     listed = load_json(ROOT, GATES)["gates"]
     if not listed:
         raise CannotRun(f"{GATES}: $.gates: is empty")
-    release_only = [["python3", "tools/check_release_claims.py", version]]
-    current = current_version(ROOT)
-    if current == version:
-        release_only.append(["python3", "tools/gen_registry_release.py", "--check"])
-    else:  # A dry run: no file was bumped, so the manifest is still the one of the last release.
-        print(f"dry run: VERSION is {current}, so the manifest of {version} is not compared")
+    release_only = [["python3", "tools/check_release_claims.py", version],
+                    ["python3", "tools/gen_registry_release.py", "--check"]]
     done = [
         run_gate(gate)
         for gate in [
@@ -182,11 +178,7 @@ def ci_state(commit: str, runs: str) -> None:
 
 
 def message(version: str, file: str) -> None:
-    if current_version(ROOT) == version:
-        body = section_of(version).body
-    else:  # A dry run: the text still waits.
-        body = changelog_sections(ROOT)[0].body
-    Path(file).write_bytes(f"Release v{version}\n\n{body}\n".encode())
+    Path(file).write_bytes(f"Release v{version}\n\n{section_of(version).body}\n".encode())
 
 
 def report(version: str, day: str, commit: str, tag_object: str, log: str) -> None:

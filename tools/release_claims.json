@@ -47,6 +47,8 @@
     {"file": "tests/ground_truth/JP-BOJNET_2027.json", "contains": "\"2027-03-22\""},
     {"file": "schema.json", "contains": "\"benchmark_publication\""},
     {"file": "tools/common.py", "contains": "def try_again"},
+    {"file": "scripts/release.sh", "contains": "git clone --quiet --no-hardlinks"},
+    {"file": "docs/RELEASE_PATTERN.md", "contains": "could not reach the network"},
     {"file": "settlement_calendar.json", "contains": "\"format_version\": \"2.0.0\""},
     {"file": "schema/built.schema.json", "contains": "\"reason_key\""},
     {"file": "tools/built_format.py", "contains": "MAX_CALENDAR_BYTES = 750_000"},

@@ -5,9 +5,14 @@ meanings come from iso4217 (`4217/E1` to `4217/H10`). The text below says how ea
 [rules.md](rules.md) is the index.
 
 ```
-DRY_RUN=1 bash scripts/release.sh 0.1.0    # checks everything, changes nothing
+DRY_RUN=1 bash scripts/release.sh 0.1.0    # makes the release in a temporary clone, changes nothing here
 bash scripts/release.sh 0.1.0              # releases
 ```
+
+A dry run checks the preconditions, clones `HEAD` into a temporary folder and does steps 2 to 4 there: it bumps the
+version, regenerates every file and runs the whole gate on the result, the manifest included. It then prints the files
+it would commit, the tag message, and what it would push. The clone has no `origin`, and it is deleted at the end, also
+after a failure. Run it before every release: it finds what only the files of the next version would break.
 
 ## The essential eight
 
@@ -51,8 +56,8 @@ its `--check` is a step of the release (D22, in [ADR 0004](decisions/0004-shared
 
 The script runs every gate in `tools/sentinel_gates.json`, then two checks of the release itself:
 `check_release_claims.py <version>` and `gen_registry_release.py --check`. All of them are in the verification
-report. A dry run bumps nothing, so it leaves the second one out and says so. After the release, a daily job
-compares the newest tag with its own manifest.
+report. A dry run does the same on its clone, with the files of the next version. After the release, a daily job compares
+the newest tag with its own manifest.
 
 A gate that exits 2 is reported as "could not run", not as "failed". If one does not pass, the files go back to
 what they were and nothing is committed.
@@ -97,6 +102,15 @@ tag object, and every gate with its exit code.
 | in step 6, CI red or too slow | the release commit is on `main`, with no tag | `git revert` that commit, fix the cause, push, run it again. The revert puts the text back under `## [Unreleased]` |
 | in step 7, before the push of the tag | as above, and the tag may exist here | `git tag --delete` it here, then as above |
 | in step 8 | the release is complete; its report is missing or not pushed | write or push the report by hand; do not run the script again |
+
+**When CI is red only because a check could not reach the network,** the log ends with `CANNOT RUN` and three failed
+tries, and nothing in the commit is wrong.
+
+- **On an ordinary push:** run the failed jobs again, with `gh run rerun <run id> --failed` or the button on the page of
+  the run. Do not push an empty commit.
+- **On a release commit:** the script has already stopped, and it cannot go on from there. Follow the line for step 6 in
+  the table, once the host answers again. Never make the tag by hand: the check of its message and the report would be
+  missing.
 
 ## Operator hygiene
 

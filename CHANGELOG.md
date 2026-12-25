@@ -60,6 +60,8 @@ The first data.
 
 ### Changed
 
+- A dry run of the release bumps, regenerates and runs the whole gate on a temporary clone. It now finds a manifest or a
+  README that only the next version would break.
 - `settlement_calendar.json` no longer has the shape of `schema.json`. A reader checks `meta.format_version` first.
 - Rules V2 to V17 also run on the built file, because it holds more dates than the files in `calendars/`.
 - `docs/facts.json` counts the built file.
