@@ -9,6 +9,7 @@ from typing import Any
 
 from built_format import read_full
 from common import walk
+from derive_verification import CLASSES
 from reference import ORDER
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -19,6 +20,7 @@ ADR4 = (ROOT / "docs/decisions/0004-shared-structure.md").read_text("utf-8")
 ADR5 = (ROOT / "docs/decisions/0005-city-calendars-and-predictions.md").read_text("utf-8")
 ADR6 = (ROOT / "docs/decisions/0006-built-format.md").read_text("utf-8")
 ADR7 = (ROOT / "docs/decisions/0007-answers-and-python-wrapper.md").read_text("utf-8")
+ADR8 = (ROOT / "docs/decisions/0008-verification-contract.md").read_text("utf-8")
 NOTES = (ROOT / "docs/source-notes.md").read_text(encoding="utf-8")
 README = (ROOT / "README.md").read_text(encoding="utf-8")
 RECURRENCE = (ROOT / "docs/recurrence_rules.md").read_text(encoding="utf-8")
@@ -125,6 +127,15 @@ def test_adr_0007_records_its_decisions() -> None:
     assert found == [f"D{n}" for n in range(38, 44)]
     parts = re.split(r"^### D\d+:", section(ADR7, "## Decisions"), flags=re.MULTILINE)[1:]
     assert all("**Why:**" in part for part in parts)
+
+
+def test_adr_0008_records_its_decisions_and_the_table_of_classes() -> None:
+    found = re.findall(r"^### (D\d+):", ADR8, flags=re.MULTILINE)
+    assert found == [f"D{n}" for n in range(44, 50)]
+    parts = re.split(r"^### D\d+:", section(ADR8, "## Decisions"), flags=re.MULTILINE)[1:]
+    assert all("**Why:**" in part for part in parts)
+    listed = [[cell.strip("`") for cell in row[2:]] for row in rows(parts[0])]
+    assert len(listed) == 4 and {tuple(pair) for pair in listed} == set(CLASSES.values())
 
 
 def built() -> dict[str, dict[str, Any]]:

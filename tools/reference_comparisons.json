@@ -1,0 +1,4 @@
+{
+  "comment": "The calendars that are compared with a reference library, each with the library and its version. The divergence tool of phase S3 fills this list, and it is empty until then (ADR 0008, D45).",
+  "comparisons": []
+}

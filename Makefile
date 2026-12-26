@@ -13,6 +13,7 @@ test:
 
 # The same commands, in the same order, as .github/workflows/validate.yml.
 gate:
+	$(PYTHON) tools/derive_verification.py --check
 	$(PYTHON) tools/build.py --check
 	$(PYTHON) tools/validate.py
 	$(PYTHON) tools/sync_wrappers.py --check

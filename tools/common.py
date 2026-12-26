@@ -126,6 +126,11 @@ def generated_json(data: Any) -> bytes:
     return text.encode("utf-8")
 
 
+def authored_json(data: Any) -> bytes:
+    """The one layout of the files in calendars/: the keys stay in the order they were written."""
+    return (json.dumps(data, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+
+
 def write_file(path: Path, content: bytes) -> None:
     """Replace a file in one step, so that a failure never leaves half a file."""
     path.parent.mkdir(parents=True, exist_ok=True)

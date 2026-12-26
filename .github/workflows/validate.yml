@@ -25,6 +25,9 @@ jobs:
       - name: Install the pinned dependencies
         run: python3 -m pip install -r requirements-dev.txt -c constraints.txt
 
+      - name: Check the class of every calendar
+        run: python3 tools/derive_verification.py --check
+
       - name: Check that the built file is current
         run: python3 tools/build.py --check
 

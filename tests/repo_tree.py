@@ -48,6 +48,8 @@ def build(root: Path) -> Path:
         shutil.copy(ROOT / name, root / name)
     (root / "VERSION").write_text("0.0.0\n", encoding="utf-8")
     write(root / "tools/prediction_exceptions.json", {"exceptions": []})
+    write(root / "tools/reference_comparisons.json", {"comment": "None.", "comparisons": []})
+    (root / "tests/ground_truth").mkdir(parents=True)
     shutil.copy(FIXTURES / "complete.json", root / COMPLETE)
     shutil.copy(FIXTURES / "minimal.json", root / MINIMAL)
     write(root / BUILT, compact(read(FIXTURES / "registry.json")))

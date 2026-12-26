@@ -3768,8 +3768,8 @@
           "to": "2099-12-31"
         },
         "hours": [],
-        "last_checked": "2026-12-24",
-        "reference_note": "No reference compared yet: the comparison with other calendars comes in session S3. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
+        "last_checked": "2026-12-26",
+        "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
       },
       "weekend": [
         {
@@ -4113,8 +4113,8 @@
           "to": "2028-12-31"
         },
         "hours": [],
-        "last_checked": "2026-12-24",
-        "reference_note": "No reference compared yet: the comparison with other calendars comes in session S3. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
+        "last_checked": "2026-12-26",
+        "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
       },
       "weekend": [
         {
@@ -11281,8 +11281,8 @@
           "to": "2099-12-31"
         },
         "hours": [],
-        "last_checked": "2026-12-24",
-        "reference_note": "No reference compared yet: the comparison with other calendars comes in session S3. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
+        "last_checked": "2026-12-26",
+        "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
       },
       "weekend": [
         {
@@ -29663,8 +29663,8 @@
           "to": "2099-12-31"
         },
         "hours": [],
-        "last_checked": "2026-12-24",
-        "reference_note": "No reference compared yet: the comparison with other calendars comes in session S3. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
+        "last_checked": "2026-12-26",
+        "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
       },
       "weekend": [
         {
@@ -48043,8 +48043,8 @@
           "to": "2099-12-31"
         },
         "hours": [],
-        "last_checked": "2026-12-24",
-        "reference_note": "No reference compared yet: the comparison with other calendars comes in session S3. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
+        "last_checked": "2026-12-26",
+        "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
       },
       "weekend": [
         {
@@ -54484,8 +54484,8 @@
           "to": "2099-12-31"
         },
         "hours": [],
-        "last_checked": "2026-12-24",
-        "reference_note": "No reference compared yet: the comparison with other calendars comes in session S3. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
+        "last_checked": "2026-12-26",
+        "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
       },
       "weekend": [
         {
@@ -54962,8 +54962,8 @@
           "to": "2027-12-31"
         },
         "hours": [],
-        "last_checked": "2026-12-24",
-        "reference_note": "No reference compared yet: the comparison with other calendars comes in session S3. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
+        "last_checked": "2026-12-26",
+        "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
       },
       "weekend": [
         {
@@ -61403,8 +61403,8 @@
           "to": "2099-12-31"
         },
         "hours": [],
-        "last_checked": "2026-12-24",
-        "reference_note": "No reference compared yet: the comparison with other calendars comes in session S3. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
+        "last_checked": "2026-12-26",
+        "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
       },
       "weekend": [
         {
@@ -61929,8 +61929,8 @@
           "to": "2028-12-31"
         },
         "hours": [],
-        "last_checked": "2026-12-24",
-        "reference_note": "No reference compared yet: the comparison with other calendars comes in session S3. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
+        "last_checked": "2026-12-26",
+        "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
       },
       "weekend": [
         {
@@ -62657,8 +62657,8 @@
           "to": "2028-12-31"
         },
         "hours": [],
-        "last_checked": "2026-12-24",
-        "reference_note": "No reference compared yet: the comparison with other calendars comes in session S3. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
+        "last_checked": "2026-12-26",
+        "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
       },
       "weekend": [
         {
@@ -72579,8 +72579,8 @@
           "to": "2099-12-31"
         },
         "hours": [],
-        "last_checked": "2026-12-24",
-        "reference_note": "No reference compared yet: the comparison with other calendars comes in session S3. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
+        "last_checked": "2026-12-26",
+        "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
       },
       "weekend": [
         {

@@ -1,5 +1,6 @@
 {
   "gates": [
+    {"id": "derive_verification", "argv": ["python3", "tools/derive_verification.py", "--check"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
     {"id": "build", "argv": ["python3", "tools/build.py", "--check"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
     {"id": "validate", "argv": ["python3", "tools/validate.py"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
     {"id": "sync_wrappers", "argv": ["python3", "tools/sync_wrappers.py", "--check"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},

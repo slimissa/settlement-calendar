@@ -6,6 +6,19 @@ All notable changes to this registry are listed here. The format follows
 
 ## [Unreleased]
 
+What a calendar says about its own verification is computed and checked.
+
+### Added
+
+- `tools/derive_verification.py` computes the class of every calendar, and the note beside it, from the state of its
+  fetcher and from the comparisons with reference libraries. All eleven calendars are still `single_source`, because none
+  is compared yet (ADR 0008).
+- `tools/reference_comparisons.json`, the list of those comparisons. It is empty.
+
+### Changed
+
+- `verification.last_checked` is the day the classes were derived, one day for all calendars.
+
 ## [0.2.0] - 2026-12-25
 
 The first data.

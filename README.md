@@ -23,7 +23,7 @@ comes from. The data is plain JSON that a schema describes: a package for Python
 | Format of the built file | 2.0.0 |
 | Calendars | 11 |
 | Closures | 6639 |
-| Gates | 23 |
+| Gates | 24 |
 | Vendored sources | FpML 9.4.0, iso10383 1.2.0, iso3166 1.15.8, iso4217 1.9.7, qlf-sentinel 0.0.0 |
 
 | Calendar | Name | Authority | First day | Last day | Listed by the authority up to |
@@ -147,6 +147,7 @@ The codes in a calendar are checked against 3 registry snapshots (currencies, co
 | Check | What it protects |
 | --- | --- |
 | `build.py`, `validate.py` | The built file is what the calendars and their rules give, and nothing is lost in its format. A rule and an authority's list that disagree fail the build |
+| `derive_verification.py` | What a calendar says about its own verification is computed, never typed |
 | `sync_wrappers.py` | The data in the package for Python is the data of the registry |
 | `vendor_snapshots.py`, `vendor_fpml.py`, `check_snapshot_freshness.py` | The vendored code lists equal their pinned sources, and none is used past its review date |
 | `check_currency_codes.py`, `check_country_codes.py`, `check_mic_codes.py`, `check_business_centers.py` | Every code in a calendar exists |

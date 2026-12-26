@@ -32,13 +32,15 @@ issue with the exact URL and the day you saved it.
 2. Write `calendars/<calendar_id>.json`. [schema.json](schema.json) describes every field, and
    [query semantics](docs/query_semantics.md) says what the values mean to a reader.
 3. Cover the whole `generation_range` in `verification.coverage`, with no gap. Where the authority has published
-   nothing, say `unpublished`.
+   nothing, say `unpublished`. Leave out `class`, `basis`, `last_checked` and `reference_note`: the first command below
+   writes them.
    Where the authority has a standing rule, write it in `rules`: the build then generates the dates of the
    `rule_derived` spans, and checks the lists of the `published` ones. Never type a generated date. See
    [recurrence rules](docs/recurrence_rules.md).
-4. Regenerate, in this order:
+4. Regenerate, in this order, with the date of today in UTC:
 
    ```
+   python3 tools/derive_verification.py --date YYYY-MM-DD
    python3 tools/build.py
    python3 tools/sync_wrappers.py
    python3 tools/update_facts.py

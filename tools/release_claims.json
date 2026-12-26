@@ -1,4 +1,10 @@
 {
+  "0.3.0": [
+    {"file": "tools/derive_verification.py", "contains": "def derive"},
+    {"file": "tools/reference_comparisons.json", "contains": "\"comparisons\": []"},
+    {"file": "docs/decisions/0008-verification-contract.md", "contains": "### D49"},
+    {"file": "calendars/EUTA.json", "contains": "\"reference_note\": \"No reference library is compared."}
+  ],
   "0.2.0": [
     {"file": "calendars/EUTA.json", "contains": "\"2099-12-31\""},
     {"file": "calendars/NYFD.json", "contains": "\"2099-12-31\""},

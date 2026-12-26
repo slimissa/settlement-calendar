@@ -361,8 +361,8 @@
   "verification": {
     "class": "single_source",
     "basis": "curated",
-    "last_checked": "2026-12-24",
-    "reference_note": "No reference compared yet: the comparison with other calendars comes in session S3. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand.",
+    "last_checked": "2026-12-26",
+    "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand.",
     "coverage": {
       "from": "2025-01-01",
       "to": "2028-12-31",
