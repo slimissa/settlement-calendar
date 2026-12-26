@@ -47,6 +47,8 @@ PROOFS: dict[str, tuple[str, str]] = {
                             f"{DATES}::test_unreadable_calendar_cannot_run"),
     "check_expiring_sources": (f"{DATES}::test_before_on_and_after_the_day",
                                f"{DATES}::test_unreadable_calendar_cannot_run"),
+    "check_stale_verifications": (f"{DATES}::test_before_on_and_after_the_day",
+                                  f"{DATES}::test_unreadable_calendar_cannot_run"),
     "update_facts": (f"{TEXTS}::test_stale_facts_exit_1", f"{TEXTS}::test_facts_cannot_run"),
     "check_doc_facts": (f"{TEXTS}::test_wrong_and_unknown_numbers_exit_1",
                         f"{TEXTS}::test_no_claim_at_all_cannot_run"),

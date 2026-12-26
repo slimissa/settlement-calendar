@@ -14,6 +14,7 @@
     {"id": "check_business_centers", "argv": ["python3", "tools/check_business_centers.py"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
     {"id": "check_recheck_dates", "argv": ["python3", "tools/check_recheck_dates.py"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
     {"id": "check_expiring_sources", "argv": ["python3", "tools/check_expiring_sources.py"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
+    {"id": "check_stale_verifications", "argv": ["python3", "tools/check_stale_verifications.py"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
     {"id": "update_facts", "argv": ["python3", "tools/update_facts.py", "--check"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
     {"id": "check_doc_facts", "argv": ["python3", "tools/check_doc_facts.py"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},
     {"id": "check_mojibake", "argv": ["python3", "tools/check_mojibake.py"], "network": false, "timeout_s": 60, "ok_exit_codes": [0]},

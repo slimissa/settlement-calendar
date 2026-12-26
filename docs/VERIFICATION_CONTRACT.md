@@ -1,0 +1,82 @@
+# Verification contract
+
+Every calendar has a `verification` object that says how it is verified. This page says what it means, and what to do
+when a source must be read again. [ADR 0008](decisions/0008-verification-contract.md) has the decisions and their
+reasons.
+
+**`last_checked` is not the day a source was read.** It is the day the classes were derived, and it is the same in every
+calendar. The day a document was read is `checked_on`, beside each citation.
+
+## The four classes
+
+`tools/derive_verification.py` computes the class. Nobody types it.
+
+| `class` | What it says |
+| --- | --- |
+| `single_source` | A person read the authority's documents, and nothing else is compared with the dates |
+| `source_verified` | A program reads the authority's own page and compares the dates with it |
+| `reference_compared` | The dates are compared with those of a reference library |
+| `ci_unreachable` | A program that reads the authority's page exists, and the checks of this repository cannot reach that page |
+
+What they do not say:
+
+- They are kinds of evidence, not a ranking.
+- `single_source` does not mean that a calendar has one document. It can cite several, all read by a person.
+- `reference_compared` says that somebody looked, not that the two agree. A library can be wrong too.
+- `ci_unreachable` hides a comparison, if there is one.
+- No class says that a date is right. Read the source that the date cites.
+
+`basis` names what the class rests on, and `reference_note` says it in a sentence. For a `single_source` calendar the note
+names the years whose closed weekdays were also typed by hand from the authority's page, apart from the calendar.
+
+## Class and evidence
+
+| | About | Where | Example |
+| --- | --- | --- | --- |
+| `class` | a calendar | `verification.class` | `GBLO` is `single_source` |
+| `evidence` | a date | each entry, each span and every answer | 2050-06-01 in `GBLO` is `predicted` |
+
+A calendar of any class can hold published dates and predicted ones. To decide whether to trust an answer, read its
+`evidence` first.
+
+## What is checked
+
+| Program | It fails when |
+| --- | --- |
+| `derive_verification.py --check` | a class, a basis or a note is not what it computes |
+| `check_verification.py` | a calendar says something of its sources that its dates contradict: the eight rules K1 to K8 of ADR 0008 |
+| `check_stale_verifications.py` | a document that still speaks for the future was last read more than 549 days ago |
+| `check_recheck_dates.py` | the day by which a doubt must be looked at again has passed |
+| `check_expiring_sources.py` | no document of a calendar speaks for today |
+
+The last three also run every day, and open an issue when they fail. Each prints a warning before its day.
+
+## How to read a source again
+
+1. **See what is due.** The check names the calendar or the document. This shows what comes next, for any day:
+
+   ```
+   python3 tools/check_recheck_dates.py --today YYYY-MM-DD
+   python3 tools/check_stale_verifications.py --today YYYY-MM-DD
+   ```
+
+2. **Read the document** at its `source_url`. If the site blocks access, do not look for a way around it. Open the page in
+   Firefox, save it as a PDF, and keep the exact URL and the day, as [CONTRIBUTING.md](../CONTRIBUTING.md) says. If the
+   page has moved, the new address is a new document: put it in the place of the old one.
+3. **Change the fields** of the outcome below. In every outcome, `checked_on` becomes the day you read the document,
+   **everywhere its URL stands**: in the dates, the rules, the weekend and the coverage of every calendar that cites it.
+   `check_verification.py` names a place that you missed.
+4. **Regenerate and run the gate,** as [CONTRIBUTING.md](../CONTRIBUTING.md) says. A ground truth is never corrected from a
+   calendar: read the page.
+
+| Outcome | What else changes |
+| --- | --- |
+| Nothing changed | A `recheck_date` that has come moves to the next day on which there will be something to read, at most 549 days later. The one of the span and those of its entries are separate |
+| A doubt is settled | The entry becomes `published`, loses its `recheck_date` and cites the document that settles it. If the day turns out to be open, remove the entry. Take the day out of `unconfirmed` in its span |
+| A date moved | Correct the entry and its citation. If it is a predicted date, the old one goes into `tools/prediction_exceptions.json` and the new one is typed (D32, in [ADR 0005](decisions/0005-city-calendars-and-predictions.md)). A rule that no longer holds gets an `effective_to`, and a new rule starts after it |
+| A new year was published | Type its dates with their citation, move the end of the `published` span and the start of the next one, and set the document's new `covers_to` in every span of the calendar. Remove the exceptions of that year from `tools/prediction_exceptions.json`. Type its ground truth in `tests/ground_truth/` from the page, before the calendar if you can |
+
+When a released answer changes, `CHANGELOG.md` says which day, from what to what, and why.
+
+When a reading has something to report beyond these fields, such as two documents that disagree or a page that is gone,
+write it in `docs/verifications/<date>.md`, in a folder that the first such report creates.

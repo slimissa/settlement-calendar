@@ -62,6 +62,7 @@ FILES = {
     "schema/built.schema.json": 1,
     "settlement_calendar.json": 1,
     SCHEMA: None,
+    "docs/VERIFICATION_CONTRACT.md": None,
     "docs/built_format.md": None,
     "docs/query_semantics.md": None,
     "docs/source-notes.md": None,

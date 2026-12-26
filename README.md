@@ -23,7 +23,8 @@ comes from. The data is plain JSON that a schema describes: a package for Python
 | Format of the built file | 2.0.0 |
 | Calendars | 11 |
 | Closures | 6639 |
-| Gates | 25 |
+| [Verification](docs/VERIFICATION_CONTRACT.md) | `reference_compared` 0, `source_verified` 0, `single_source` 11, `ci_unreachable` 0 |
+| Gates | 26 |
 | Vendored sources | FpML 9.4.0, iso10383 1.2.0, iso3166 1.15.8, iso4217 1.9.7, qlf-sentinel 0.0.0 |
 
 | Calendar | Name | Authority | First day | Last day | Listed by the authority up to |
@@ -131,6 +132,7 @@ ones. A city and a payment system in that city are different calendars. A releas
 | `tools/` | The build, the checks and the vendored code lists |
 | `scripts/release.sh` | The release |
 | [docs/query_semantics.md](docs/query_semantics.md) | What each question means |
+| [docs/VERIFICATION_CONTRACT.md](docs/VERIFICATION_CONTRACT.md) | How each calendar is verified, and how to read a source again |
 | [docs/recurrence_rules.md](docs/recurrence_rules.md) | How a standing rule becomes dates |
 | [docs/source-notes.md](docs/source-notes.md) | Where sources disagree or leave a gap, and what the registry does |
 | [docs/decisions/](docs/decisions/) | The decisions, with their reasons |
@@ -151,7 +153,7 @@ The codes in a calendar are checked against 3 registry snapshots (currencies, co
 | `sync_wrappers.py` | The data in the package for Python is the data of the registry |
 | `vendor_snapshots.py`, `vendor_fpml.py`, `check_snapshot_freshness.py` | The vendored code lists equal their pinned sources, and none is used past its review date |
 | `check_currency_codes.py`, `check_country_codes.py`, `check_mic_codes.py`, `check_business_centers.py` | Every code in a calendar exists |
-| `check_recheck_dates.py`, `check_expiring_sources.py` | A date held on doubt is looked at again when that was promised, and no calendar outlives its sources |
+| `check_recheck_dates.py`, `check_expiring_sources.py`, `check_stale_verifications.py` | A date held on doubt is looked at again when that was promised, no calendar outlives its sources, and each source is read again in time |
 | `update_facts.py`, `check_doc_facts.py` | The numbers on this page are counted, not typed |
 | `check_mojibake.py`, `check_author_name.py`, `check_doc_links.py`, `check_rules_refs.py` | The documents are readable, and what they point to exists |
 | `check_changelog_order.py`, `check_release_claims.py`, `check_version_consistency.py` | The version is the same everywhere, and what a release claims is true of its files |

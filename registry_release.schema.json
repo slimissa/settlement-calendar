@@ -37,7 +37,8 @@
         "evidence": {"type": "object", "additionalProperties": {"$ref": "#/definitions/count"}},
         "fpml_codes": {"$ref": "#/definitions/count"},
         "registry_snapshots": {"$ref": "#/definitions/count"},
-        "validation_rules": {"$ref": "#/definitions/count"}
+        "validation_rules": {"$ref": "#/definitions/count"},
+        "verification": {"description": "The calendars of each verification class. Absent up to v0.2.0.", "type": "object", "additionalProperties": {"$ref": "#/definitions/count"}}
       }
     },
     "vendors": {

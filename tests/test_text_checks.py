@@ -58,6 +58,8 @@ def test_facts_are_counted(facts_tree: Path) -> None:
     assert facts["registry_snapshots"] == 3
     assert facts["fpml_codes"] == 2
     assert facts["validation_rules"] == 17
+    assert facts["verification"] == {
+        "reference_compared": 0, "source_verified": 0, "single_source": 2, "ci_unreachable": 0}
     assert facts["entries"]["weekend"] == len(complete["weekend"]) + 1
     assert facts["entries"]["special_openings"] == 2
     assert facts["evidence"]["tentative"] == 1
@@ -82,6 +84,8 @@ def test_readme_tables(facts_tree: Path) -> None:
     for row in (
         "| Newest release | 0.0.0 |", "| Schema version | 1.1.0 |",
         "| Format of the built file | 2.0.0 |", "| Calendars | 2 |",
+        "| [Verification](docs/VERIFICATION_CONTRACT.md) | `reference_compared` 0, `source_verified` 0, "
+        "`single_source` 2, `ci_unreachable` 0 |",
         f"| Closures | {closures} |", "| Gates | 2 |", "| Vendored sources | iso4217 1.0.0 |",
         "| [`ZZAA`](calendars/ZZAA.json) | Invented city | Invented Authority |"
         " 2050-01-01 | 2050-12-31 | 2050-12-31 |",

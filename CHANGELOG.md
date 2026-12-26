@@ -16,6 +16,11 @@ What a calendar says about its own verification is computed and checked.
 - `tools/reference_comparisons.json`, the list of those comparisons. It is empty.
 - `tools/check_verification.py`: eight rules on what a calendar says about its sources. They compare the coverage with the
   dates, and compute the class again from a second table.
+- `tools/check_stale_verifications.py`: a source that still speaks for the future is read again within 18 months. It runs on
+  every push and every day.
+- `docs/VERIFICATION_CONTRACT.md`: what each class means, what it does not say, and how to read a source again. The release
+  manifest lists it.
+- The README and `docs/facts.json` count the calendars of each class.
 
 ### Changed
 

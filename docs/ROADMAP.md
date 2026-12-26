@@ -81,7 +81,7 @@ Each row: what exchange-calendar has today (read from `main` on 2026-11-21), wha
 | `docs/VERIFICATION_CONTRACT.md`; four classes `reference_compared`, `source_verified`, `single_source`, `ci_unreachable` | Same four classes, derived | S0 (schema), S2 (derivation) |
 | `tools/derive_verification.py --check` | Same | S2 |
 | `verification.coverage` with `contradicted_by`, `unconfirmed`, `recheck_date` | Same, plus `covers_to` per source document | S0 |
-| `check_verification.py`, `check_stale_verifications.py`, `docs/verifications/` | Same, **in CI from day one** (exchange-calendar v2.28.0 shipped with `check_verification.py` failing because nothing ran it [Confirmed: handoff brief]) | S2 |
+| `check_verification.py`, `check_stale_verifications.py`, `docs/verifications/` | Same, **in CI from day one** (exchange-calendar v2.28.0 shipped with `check_verification.py` failing because nothing ran it [Confirmed: handoff brief]). `docs/verifications/` is created by the first re-reading that has something to report | S2 |
 | `divergence.yml` weekly; `divergence_test.py`, `divergence_pins.py`, `divergence_report.py`; `docs/DIVERGENCE.md` regenerated Mondays; `docs/divergence_triage.json` | Same, against QuantLib calendars (pinned) and a second library if one covers TARGET [Guess] | S3 |
 | `constraints-divergence.txt` | Same | S3 |
 | Per-exchange tests (`test_<exchange>_holidays.py`) | Per-calendar tests (`test_<calendar>_closures.py`) | S1 onward |

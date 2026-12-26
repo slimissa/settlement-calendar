@@ -5,6 +5,10 @@
     {"file": "docs/decisions/0008-verification-contract.md", "contains": "### D49"},
     {"file": "calendars/EUTA.json", "contains": "\"reference_note\": \"No reference library is compared."},
     {"file": "tools/check_verification.py", "contains": "def k8_no_doubt_is_parked"},
+    {"file": ".github/workflows/scheduled-checks.yml", "contains": "tools/check_stale_verifications.py"},
+    {"file": "docs/VERIFICATION_CONTRACT.md", "contains": "## How to read a source again"},
+    {"file": "tools/gen_registry_release.py", "contains": "\"docs/VERIFICATION_CONTRACT.md\""},
+    {"file": "docs/facts.json", "contains": "\"single_source\": 11"},
     {"file": "calendars/JPTO.json", "contains": "https://www.boj.or.jp/en/about/outline/holi.htm\",\n              \"checked_on\""}
   ],
   "0.2.0": [

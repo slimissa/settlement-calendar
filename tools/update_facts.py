@@ -56,11 +56,14 @@ def count_facts(root: Path) -> dict[str, Any]:
         calendars = [(calendar["calendar_id"], calendar) for calendar in built["calendars"]]
     except (KeyError, TypeError) as error:
         raise CannotRun(f"{BUILT}: $: does not follow schema.json") from error
-    values = load_json(root, "schema.json")["definitions"]["evidence"]["enum"]
+    definitions = load_json(root, "schema.json")["definitions"]
+    values = definitions["evidence"]["enum"]
+    classes = dict.fromkeys(definitions["verification"]["properties"]["class"]["enum"], 0)
     entries = dict.fromkeys(LISTS, 0)
     evidence = dict.fromkeys(values, 0)
     for identity, calendar in calendars:
         try:
+            classes[calendar["verification"]["class"]] += 1
             for name in LISTS:
                 entries[name] += len(calendar[name])
             for name in DATED:
@@ -75,6 +78,7 @@ def count_facts(root: Path) -> dict[str, Any]:
         "fpml_codes": len(snapshot_codes(root, "tools/fpml/business_center.json")),
         "registry_snapshots": len(list((root / "tools").glob("*_snapshot.json"))),
         "validation_rules": 1 + len(RULES),  # V1 is checked apart from the others.
+        "verification": classes,
     }
 
 
@@ -116,6 +120,8 @@ def readme_tables(root: Path, facts: dict[str, Any]) -> str:
         ["Format of the built file", FORMAT_VERSION],
         ["Calendars", facts["calendars"]],
         ["Closures", facts["entries"]["closures"]],
+        ["[Verification](docs/VERIFICATION_CONTRACT.md)", ", ".join(
+            f"`{name}` {count}" for name, count in facts["verification"].items())],
         ["Gates", len(gates)],
         ["Vendored sources", ", ".join(vendored)],
     ])

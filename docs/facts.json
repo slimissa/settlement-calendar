@@ -19,5 +19,11 @@
   },
   "fpml_codes": 212,
   "registry_snapshots": 3,
-  "validation_rules": 17
+  "validation_rules": 17,
+  "verification": {
+    "ci_unreachable": 0,
+    "reference_compared": 0,
+    "single_source": 11,
+    "source_verified": 0
+  }
 }

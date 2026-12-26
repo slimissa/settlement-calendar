@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from built_format import read_full
-from common import walk
+from common import MAX_SOURCE_AGE_DAYS, walk
 from derive_verification import CLASSES
 from reference import ORDER
 
@@ -21,6 +21,7 @@ ADR5 = (ROOT / "docs/decisions/0005-city-calendars-and-predictions.md").read_tex
 ADR6 = (ROOT / "docs/decisions/0006-built-format.md").read_text("utf-8")
 ADR7 = (ROOT / "docs/decisions/0007-answers-and-python-wrapper.md").read_text("utf-8")
 ADR8 = (ROOT / "docs/decisions/0008-verification-contract.md").read_text("utf-8")
+CONTRACT = (ROOT / "docs/VERIFICATION_CONTRACT.md").read_text(encoding="utf-8")
 NOTES = (ROOT / "docs/source-notes.md").read_text(encoding="utf-8")
 README = (ROOT / "README.md").read_text(encoding="utf-8")
 RECURRENCE = (ROOT / "docs/recurrence_rules.md").read_text(encoding="utf-8")
@@ -136,6 +137,19 @@ def test_adr_0008_records_its_decisions_and_the_table_of_classes() -> None:
     assert all("**Why:**" in part for part in parts)
     listed = [[cell.strip("`") for cell in row[2:]] for row in rows(parts[0])]
     assert len(listed) == 4 and {tuple(pair) for pair in listed} == set(CLASSES.values())
+
+
+def test_the_contract_has_every_class_and_every_check() -> None:
+    table = rows(section(CONTRACT, "## The four classes"))
+    classes = SCHEMA["definitions"]["verification"]["properties"]["class"]["enum"]
+    assert sorted(row[0].strip("`") for row in table) == sorted(classes)
+    assert "**`last_checked` is not the day a source was read.**" in CONTRACT.split("\n## ")[0]
+    named = [row[0].strip("`").split()[0] for row in rows(section(CONTRACT, "## What is checked"))]
+    assert all((ROOT / "tools" / name).is_file() for name in named) and len(named) == 5
+    outcomes = rows(section(CONTRACT, "## How to read a source again"))
+    assert [row[0] for row in outcomes] == [
+        "Nothing changed", "A doubt is settled", "A date moved", "A new year was published"]
+    assert f"{MAX_SOURCE_AGE_DAYS} days ago" in CONTRACT and f"than {MAX_SOURCE_AGE_DAYS} days" in ADR8
 
 
 def built() -> dict[str, dict[str, Any]]:

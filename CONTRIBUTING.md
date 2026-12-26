@@ -19,6 +19,9 @@ A public-holiday law alone is not a source. It says that offices close, not that
 When you cannot settle a date, record the doubt with `evidence` and a `recheck_date`. Do not guess, and do not
 type a date from memory.
 
+A source is read again when a check says that it is due.
+[The verification contract](docs/VERIFICATION_CONTRACT.md#how-to-read-a-source-again) says how, step by step.
+
 ### When a site blocks access
 
 Do not look for a way around the block. Open the page in Firefox, save it as a PDF, and attach the file to the

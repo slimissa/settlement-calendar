@@ -27,6 +27,7 @@ gate:
 	$(PYTHON) tools/check_business_centers.py
 	$(PYTHON) tools/check_recheck_dates.py
 	$(PYTHON) tools/check_expiring_sources.py
+	$(PYTHON) tools/check_stale_verifications.py
 	$(PYTHON) tools/update_facts.py --check
 	$(PYTHON) tools/check_doc_facts.py
 	$(PYTHON) tools/check_mojibake.py

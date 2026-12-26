@@ -84,7 +84,7 @@ def test_the_daily_job_on_sibling_registries() -> None:
     assert "          fetch-depth: 0\n" in jobs(SCHEDULED)["siblings"]
 
 
-@pytest.mark.parametrize(("job", "count"), [("dates", 2), ("siblings", 3)])
+@pytest.mark.parametrize(("job", "count"), [("dates", 3), ("siblings", 3)])
 def test_later_checks_run_after_a_failure(job: str, count: int) -> None:
     assert jobs(SCHEDULED)[job].count("        if: ${{ !cancelled() }}\n") == count
 
@@ -104,7 +104,7 @@ def test_the_schedule_runs_every_date_driven_check() -> None:
     }
     assert "python3 tools/check_verification.py" in driven
     driven -= {"python3 tools/check_verification.py"}  # It asks only that no day is after today.
-    assert len(driven) == 3
+    assert len(driven) == 4
     assert set(commands(jobs(SCHEDULED)["dates"])) == driven
     assert '  schedule:\n    - cron: "17 4 * * *"\n  workflow_dispatch:\n' in SCHEDULED
 

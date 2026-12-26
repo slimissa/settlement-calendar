@@ -1,19 +1,21 @@
-"""check_recheck_dates.py and check_expiring_sources.py, on each side of their dates."""
+"""The checks that depend on the date of today, on each side of their dates."""
 
 from __future__ import annotations
 
+import re
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
 import check_expiring_sources
 import check_recheck_dates
+import check_stale_verifications
 import pytest
 import repo_tree
 from repo_tree import COMPLETE, MINIMAL, read, write
 
 Main = Callable[[list[str]], int]
-BOTH = [check_recheck_dates.main, check_expiring_sources.main]
+ALL = [check_recheck_dates.main, check_expiring_sources.main, check_stale_verifications.main]
 
 
 @pytest.fixture
@@ -48,11 +50,20 @@ def run(main: Main, root: Path, today: str) -> int:
         (check_expiring_sources.main, "2050-12-30", 0, True),
         (check_expiring_sources.main, "2050-12-31", 0, True),
         (check_expiring_sources.main, "2051-01-01", 1, False),
+        # Read on 2050-01-02. For this check the document speaks up to 2060.
+        (check_stale_verifications.main, "2051-05-05", 0, False),
+        (check_stale_verifications.main, "2051-05-06", 0, True),
+        (check_stale_verifications.main, "2051-07-05", 0, True),
+        (check_stale_verifications.main, "2051-07-06", 1, False),
     ],
 )
 def test_before_on_and_after_the_day(
     tree: Path, capsys: pytest.CaptureFixture[str], main: Main, today: str, code: int, warns: bool
 ) -> None:
+    if main is check_stale_verifications.main:
+        data = read(tree / MINIMAL)
+        span(data)["documents"][0]["covers_to"] = "2060-12-31"
+        write(tree / MINIMAL, data)
     assert run(main, tree, today) == code
     assert ("warning: " in capsys.readouterr().out) is warns
 
@@ -91,13 +102,13 @@ def test_a_calendar_without_a_document_fails(
     assert "cites no document at all" in capsys.readouterr().err
 
 
-@pytest.mark.parametrize("main", BOTH)
+@pytest.mark.parametrize("main", ALL)
 def test_unreadable_calendar_cannot_run(tree: Path, main: Main) -> None:
     (tree / MINIMAL).write_text("{", encoding="utf-8")
     assert run(main, tree, "2050-01-01") == 2
 
 
-@pytest.mark.parametrize("main", BOTH)
+@pytest.mark.parametrize("main", ALL)
 def test_missing_folder_cannot_run(tmp_path: Path, main: Main) -> None:
     assert run(main, tmp_path, "2050-01-01") == 2
 
@@ -107,22 +118,56 @@ def test_a_value_that_is_not_a_date_cannot_run(tree: Path) -> None:
     span(data)["recheck_date"] = "soon"
     span(data)["documents"][0]["covers_to"] = "later"
     write(tree / MINIMAL, data)
-    for main in BOTH:
+    for main in ALL:
         assert run(main, tree, "2050-01-01") == 2
 
 
 def test_wrong_shape_cannot_run(tree: Path) -> None:
     write(tree / MINIMAL, {})
     assert run(check_expiring_sources.main, tree, "2050-01-01") == 2
+    assert run(check_stale_verifications.main, tree, "2050-01-01") == 2
 
 
-@pytest.mark.parametrize("main", BOTH)
+@pytest.mark.parametrize("main", ALL)
 def test_no_calendar(tree: Path, capsys: pytest.CaptureFixture[str], main: Main) -> None:
     (tree / MINIMAL).unlink()
     assert run(main, tree, "2050-01-01") == 0
-    assert "OK (0 calendars" in capsys.readouterr().out
+    assert re.search(r"OK \(0 (calendars|documents)", capsys.readouterr().out)
 
 
-@pytest.mark.parametrize("main", BOTH)
+@pytest.mark.parametrize("main", ALL)
 def test_repository_passes_on_the_day_of_the_session(main: Main) -> None:
     assert main(["--today", "2026-12-23"]) == 0
+
+
+# --- check_stale_verifications.py -----------------------------------------------------------
+
+
+def test_a_document_of_the_past_is_not_read_again(tree: Path) -> None:
+    """Its covers_to is 2050-12-31, and it was read on 2050-01-02."""
+    assert run(check_stale_verifications.main, tree, "2051-12-31") == 0
+    data = read(tree / MINIMAL)
+    span(data)["documents"][0]["checked_on"] = "2049-06-29"  # 550 days before its last day
+    write(tree / MINIMAL, data)
+    assert run(check_stale_verifications.main, tree, "2050-12-31") == 1
+    assert run(check_stale_verifications.main, tree, "2051-01-01") == 0
+
+
+def test_a_document_of_several_calendars_is_named_once(
+    tree: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    data = read(tree / MINIMAL)
+    document = span(data)["documents"][0]
+    document["covers_to"] = "2060-12-31"
+    data["verification"]["coverage"]["sources"].append(span(data))  # two spans that cite it
+    write(tree / MINIMAL, data)
+    write(tree / "calendars/ZZBB.json", {**data, "calendar_id": "ZZBB"})
+    past = {**document, "covers_to": "2050-12-31"}
+    write(tree / "calendars/ZZCC.json", {"calendar_id": "ZZCC", "verification": {
+        "coverage": {"sources": [{"documents": [past]}]}}})
+    assert run(check_stale_verifications.main, tree, "2051-07-06") == 1
+    out, err = capsys.readouterr()
+    assert err.splitlines() == [
+        f"calendars: {document['source_url']}: was last read on 2050-01-02, 550 days ago, for ZZAA, "
+        "ZZBB; at most 549 are allowed. See docs/VERIFICATION_CONTRACT.md"]
+    assert out == "check_stale_verifications: FAILED (1 problem(s))\n"

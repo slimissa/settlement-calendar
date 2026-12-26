@@ -37,6 +37,10 @@ jobs:
         if: ${{ !cancelled() }}
         run: python3 tools/check_expiring_sources.py
 
+      - name: Check that every source was read in the last 18 months
+        if: ${{ !cancelled() }}
+        run: python3 tools/check_stale_verifications.py
+
   siblings:
     runs-on: ubuntu-24.04
     timeout-minutes: 15

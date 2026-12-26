@@ -102,4 +102,4 @@ them apart. `class` is a word that Python keeps for itself, so the field has a l
 - A new calendar is written without the four fields of D44. The tool adds them.
 - A change of `fetcher_status`, a comparison or a new ground truth changes a class or a note, and the gate asks for the
   tool to be run again.
-- `docs/VERIFICATION_CONTRACT.md` says all this to a reader, and how to read a source again when its time has come.
+- [The verification contract](../VERIFICATION_CONTRACT.md) says all this to a reader, and how to read a source again when its time has come.
