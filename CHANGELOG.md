@@ -6,6 +6,8 @@ All notable changes to this registry are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-26
+
 What a calendar says about its own verification is computed and checked.
 
 ### Added
