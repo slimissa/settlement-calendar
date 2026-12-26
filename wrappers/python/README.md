@@ -62,13 +62,24 @@ settlement_calendar.OutOfRange: EUTA: 2100-01-01 is outside the range, 2025-01-0
 
 ```
 
+Ask how a calendar is verified. That is about the calendar, and `evidence` is about a date:
+
+```python
+>>> verification = registry.calendar("EUTA").verification
+>>> verification.verification_class, verification.basis
+('single_source', 'curated')
+>>> verification.note
+'No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand.'
+
+```
+
 ## What there is
 
 | Call | Answer |
 | --- | --- |
 | `load(path=None)` | a `Registry`, from the data in the package or from another built file |
 | `registry.version`, `registry.calendar_ids` | the release of the data, and its calendars |
-| `registry.calendar(id)` | a `Calendar`: name, kind, authority, country, currencies, time zone, first and last day |
+| `registry.calendar(id)` | a `Calendar`: name, kind, authority, country, currencies, time zone, first and last day, and how it is verified |
 | `registry.is_business_day(ids, date, mode="all")` | an `Answer` |
 | `registry.business_days_between(ids, start, end, mode="all")` | a `DayCount` |
 | `registry.can_settle_at(id, moment, kind=None)` | always raises `NoCutoffData`: the cut-off times are not recorded yet |
@@ -77,6 +88,9 @@ settlement_calendar.OutOfRange: EUTA: 2100-01-01 is outside the range, 2025-01-0
 - A date is a `datetime.date` or a `YYYY-MM-DD` string. A `datetime` is refused, because its day depends on a time zone.
 - `evidence` is one of `published`, `rule_derived`, `tentative`, `predicted` and `unconfirmed`, from the strongest to the
   weakest. `doubtful` is true for the last three.
+- A `Verification` has `verification_class`, `basis`, `last_checked` and `note`.
+  [The verification contract](https://github.com/slimissa/settlement-calendar/blob/main/docs/VERIFICATION_CONTRACT.md) says
+  what each class means. `last_checked` is the day the class was computed, not the day a source was read.
 - Every error of the registry is a `SettlementCalendarError`: `UnknownCalendar`, `OutOfRange`, `Unpublished`,
   `NoCutoffData`, `UnsupportedFormat` or `InvalidData`. A wrong type is a `TypeError`, and a wrong value a `ValueError`.
 

@@ -18,6 +18,7 @@ from built_format import key_of
 from hypothesis import given
 from hypothesis import strategies as st
 from reference import ORDER, ROOT, built_calendars, days, member, together
+from settlement_calendar import _answers
 
 Json = dict[str, Any]
 FOLDER = ROOT / "tests/fixtures/queries"
@@ -254,17 +255,37 @@ def test_what_a_calendar_is() -> None:
     assert set(REAL.calendar_ids) == set(built_calendars())
     for identity, full in built_calendars().items():
         found = REAL.calendar(identity)
-        assert dataclasses.astuple(found) == (
+        *plain, _ = dataclasses.astuple(found)  # The verification has a test of its own.
+        assert tuple(plain) == (
             identity, full["name"], full["kind"], full["authority"]["name"], full["country_code"],
             tuple(full["currencies"]), full["timezone"],
             *map(date.fromisoformat, full["generation_range"]))
+
+
+def test_the_verification_of_a_calendar_is_that_of_its_file() -> None:
+    files = sorted((ROOT / "calendars").glob("*.json"))
+    assert len(files) == len(REAL.calendar_ids)
+    for path in files:
+        said = json.loads(path.read_text(encoding="utf-8"))["verification"]
+        found = REAL.calendar(path.stem).verification
+        assert isinstance(found, sc.Verification)
+        assert (found.verification_class, found.basis, found.last_checked.isoformat(), found.note) == (
+            said["class"], said["basis"], said["last_checked"], said["reference_note"])
+
+
+def test_the_classes_are_those_of_the_schema() -> None:
+    fields = json.loads((ROOT / "schema.json").read_text(encoding="utf-8"))[
+        "definitions"]["verification"]["properties"]
+    assert sorted(_answers.CLASSES) == sorted(fields["class"]["enum"])
+    assert sorted(_answers.BASES) == sorted(fields["basis"]["enum"])
 
 
 def test_answers_are_frozen() -> None:
     answer = REAL.is_business_day("GBLO", "2026-12-28")
     counted = REAL.business_days_between("GBLO", "2026-12-28", "2026-12-29")
     cause = answer.members[0].causes[0]
-    for thing in (answer, answer.members[0], cause, cause.source, counted, REAL.calendar("GBLO")):
+    for thing in (answer, answer.members[0], cause, cause.source, counted, REAL.calendar("GBLO"),
+                  REAL.calendar("GBLO").verification):
         with pytest.raises(dataclasses.FrozenInstanceError):
             setattr(thing, dataclasses.fields(thing)[0].name, None)
         assert hash(thing) == hash(copy.copy(thing))
@@ -335,6 +356,12 @@ BROKEN: dict[str, tuple[Callable[[Json], Any], str]] = {
         evidence="rumour")), "'rumour' is not a known evidence"),
     "scope": (in_main(lambda c: c["early_closes"][0].update(scope="lunch")),
               "'lunch' is not a known scope"),
+    "a class": (in_main(lambda c: c["verification"].update({"class": "certain"})),
+                "'certain' is not a known class"),
+    "a basis": (in_main(lambda c: c["verification"].update(basis="hope")),
+                "'hope' is not a known basis"),
+    "the day of a class": (in_main(lambda c: c["verification"].update(last_checked="today")),
+                           "'today' is not a date"),
     "a key of no source": (in_main(lambda c: c["closures"][0].update(source="s00000000")),
                            "the key 's00000000' is not in sources"),
     "a key of no source, in a weekend": (in_main(lambda c: c["weekend"][0].update(source="s0")),

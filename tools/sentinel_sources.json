@@ -70,14 +70,6 @@
       ]
     },
     {
-      "id": "authority-466a992ecc3e",
-      "kind": "authority",
-      "url": "https://www.boj.or.jp/en/paym/bojnet/net_forum/rel140527a.pdf",
-      "used_by": [
-        "calendars/JP-BOJNET.json"
-      ]
-    },
-    {
       "id": "authority-52805c3bc0e0",
       "kind": "authority",
       "url": "https://www.frbservices.org/about/holiday-schedules/",
@@ -140,6 +132,14 @@
       "url": "https://www.dfs.ny.gov/industry-guidance/bank_holidays_2026",
       "used_by": [
         "calendars/USNY.json"
+      ]
+    },
+    {
+      "id": "authority-ccd471aa1936",
+      "kind": "authority",
+      "url": "https://www5.boj.or.jp/bojnet/saisoku/01/1index.htm",
+      "used_by": [
+        "calendars/JP-BOJNET.json"
       ]
     },
     {

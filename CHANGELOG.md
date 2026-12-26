@@ -20,10 +20,15 @@ What a calendar says about its own verification is computed and checked.
   every push and every day.
 - `docs/VERIFICATION_CONTRACT.md`: what each class means, what it does not say, and how to read a source again. The release
   manifest lists it.
+- `registry.calendar(id).verification` in the Python wrapper: the class, its basis, its day and its note.
 - The README and `docs/facts.json` count the calendars of each class.
 
 ### Changed
 
+- `JP-BOJNET` cites the Bank of Japan's rules for the use of BOJ-NET. One sentence in them says that the whole system, funds
+  and bonds, runs on the business days of the Bank, so a known limitation is gone. No date changes.
+- In the format of the built file, a new value of `class` or `basis` will be a major version: a reader refuses one that it
+  does not know.
 - `verification.last_checked` is the day the classes were derived, one day for all calendars.
 
 ### Fixed

@@ -36,6 +36,8 @@ names the years whose closed weekdays were also typed by hand from the authority
 | `class` | a calendar | `verification.class` | `GBLO` is `single_source` |
 | `evidence` | a date | each entry, each span and every answer | 2050-06-01 in `GBLO` is `predicted` |
 
+In Python, `registry.calendar(id).verification` gives the first, and `evidence` in an answer the second.
+
 A calendar of any class can hold published dates and predicted ones. To decide whether to trust an answer, read its
 `evidence` first.
 

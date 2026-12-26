@@ -24,6 +24,17 @@ wrapper in any language must give the same ones.
   counts as closed, and a special opening with one of these does not open the day.
 - **Joint calendars are computed, never stored.**
 
+## What a calendar says about itself
+
+*In the Python wrapper: `registry.calendar(id)`.*
+
+A calendar has a name, a kind, an authority, a range and a verification: its class, what the class rests on, the day it was
+computed, and a note. The class is about the calendar, and never changes an answer. How well a date is known is the
+`evidence` of the answer. [The verification contract](VERIFICATION_CONTRACT.md) says what each class means (D49, in
+[ADR 0008](decisions/0008-verification-contract.md)).
+
+An unknown class or basis is an error in the file, and raises when it is read.
+
 ## `is_business_day(ids, date, mode)`
 
 *In the Python wrapper.*

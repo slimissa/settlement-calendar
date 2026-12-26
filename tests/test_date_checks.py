@@ -162,6 +162,9 @@ def test_a_document_of_several_calendars_is_named_once(
     data["verification"]["coverage"]["sources"].append(span(data))  # two spans that cite it
     write(tree / MINIMAL, data)
     write(tree / "calendars/ZZBB.json", {**data, "calendar_id": "ZZBB"})
+    later = {**document, "checked_on": "2051-01-01"}  # K7 refuses two days; the older one counts.
+    write(tree / "calendars/ZZBC.json", {"calendar_id": "ZZBC", "verification": {
+        "coverage": {"sources": [{"documents": [later]}]}}})
     past = {**document, "covers_to": "2050-12-31"}
     write(tree / "calendars/ZZCC.json", {"calendar_id": "ZZCC", "verification": {
         "coverage": {"sources": [{"documents": [past]}]}}})
@@ -169,5 +172,5 @@ def test_a_document_of_several_calendars_is_named_once(
     out, err = capsys.readouterr()
     assert err.splitlines() == [
         f"calendars: {document['source_url']}: was last read on 2050-01-02, 550 days ago, for ZZAA, "
-        "ZZBB; at most 549 are allowed. See docs/VERIFICATION_CONTRACT.md"]
+        "ZZBB, ZZBC; at most 549 are allowed. See docs/VERIFICATION_CONTRACT.md"]
     assert out == "check_stale_verifications: FAILED (1 problem(s))\n"

@@ -8,6 +8,8 @@ from datetime import date
 # Strongest first.
 EVIDENCE = ("published", "rule_derived", "tentative", "predicted", "unconfirmed")
 FIRM = frozenset(EVIDENCE[:2])
+CLASSES = ("reference_compared", "source_verified", "single_source", "ci_unreachable")
+BASES = ("divergence_report", "fetcher:implemented", "ci_network", "curated")
 RANK = {evidence: rank for rank, evidence in enumerate(EVIDENCE)}
 
 
@@ -101,6 +103,22 @@ class DayCount:
 
 
 @dataclass(frozen=True, slots=True)
+class Verification:
+    """How a calendar is verified. This is about the calendar, not about a date.
+
+    How well a date is known is the evidence of an answer. verification_class is reference_compared,
+    source_verified, single_source or ci_unreachable: kinds of evidence, not a ranking. basis is what
+    it rests on, and note says it in a sentence. last_checked is the day the class was computed, not
+    the day a source was read: that is checked_on, in a Source.
+    """
+
+    verification_class: str
+    basis: str
+    last_checked: date
+    note: str
+
+
+@dataclass(frozen=True, slots=True)
 class Calendar:
     """What a calendar is. A question about a day outside first_day to last_day raises."""
 
@@ -113,3 +131,4 @@ class Calendar:
     timezone: str
     first_day: date
     last_day: date
+    verification: Verification

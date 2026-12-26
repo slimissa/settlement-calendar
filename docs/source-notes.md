@@ -128,18 +128,23 @@ not name Sundays.
 - **From 2028 the dates are predicted.** The page says that the equinoxes are announced each February for the next
   year. It also shows that a special law moved three holidays in 2020 and in 2021. No prediction can know that.
 
-## BOJ-NET: a tie for bonds, and none for funds
+## BOJ-NET: one sentence covers funds and bonds
 
 The [Bank of Japan's schedule](https://www.boj.or.jp/en/about/outline/holi.htm), read on 2026-12-24, lists the days
-on which its offices are closed. Two more of its documents, both read on 2026-12-25, speak about its system:
+on which its offices are closed. Two more of its documents say what that means for its system:
 
-| Document | What it says |
-| --- | --- |
-| [Regulations on the book-entry system](https://www.boj.or.jp/en/paym/jgb_bes/data/fyoryo01.pdf), Article 4 | The holidays for government bonds are the holidays of the Bank. The Bank may close on another day, or open on a holiday |
-| [Notice of 27 May 2014](https://www.boj.or.jp/en/paym/bojnet/net_forum/rel140527a.pdf) | Hours for funds and for bonds on "regular business days", which it does not define |
+| Document | Read on | What it says |
+| --- | --- | --- |
+| [Rules for the use of BOJ-NET, common part](https://www5.boj.or.jp/bojnet/saisoku/01/1index.htm), as of 7 December 2026, Part 1, chapter V, section 1, in Japanese | 2026-12-26 | The system runs on the business days of the Bank |
+| [Regulations on the book-entry system](https://www.boj.or.jp/en/paym/jgb_bes/data/fyoryo01.pdf), Article 4 | 2026-12-25 | The holidays for government bonds are the holidays of the Bank. The Bank may close on another day, or open on a holiday |
 
-**`JP-BOJNET` has the holidays of the Bank for both services.** For bonds, a document says so. For funds
-transfers, none that was read does, and the calendar's `note` says that.
+The sentence is 「日銀ネットは、日本銀行の営業日に運行します。」, in English "BOJ-NET runs on the business days of the
+Bank of Japan". The translation was made here. The next sentences of the section speak of funds transfers, foreign
+exchange settlement and government bonds together.
+
+**`JP-BOJNET` has the holidays of the Bank for both services** (D48, in
+[ADR 0008](decisions/0008-verification-contract.md)). If the Bank closes or opens its bond services alone one day, that day
+becomes an ad hoc entry.
 
 ## London: the Act and the list
 

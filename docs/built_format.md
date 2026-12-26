@@ -162,7 +162,8 @@ program that only needs dates never has to do this.
 
 - A key that is not in its table is an error in the file. Stop, and do not go on without a source.
 - `verification` has no keys. Its `documents` and `hours` have their citation in full, and the `source` of a span in
-  `verification.coverage.sources` is a label, not a key.
+  `verification.coverage.sources` is a label, not a key. [The verification contract](VERIFICATION_CONTRACT.md) says what
+  its `class` means.
 - Treat a key as a name without a meaning. It comes from the content of its row, so it changes when the row does.
 
 ## What the next versions may change
@@ -171,7 +172,7 @@ program that only needs dates never has to do this.
 | --- | --- |
 | A new field or a new table that a reader can ignore and still answer every question right, or a new value of `kind` | minor: 2.1.0 |
 | A clearer description, with the same data | patch: 2.0.1 |
-| A field that is removed, renamed or given another meaning, a new value of `status`, `evidence` or `scope`, another way to expand the file, or **any addition that can change the answer for a day** | major: 3.0.0 |
+| A field that is removed, renamed or given another meaning, a new value of `status`, `evidence`, `scope`, `class` or `basis`, another way to expand the file, or **any addition that can change the answer for a day** | major: 3.0.0 |
 
 A second list of closed days would be an addition that changes answers: a reader that ignored it would answer "open" on
 them (D41, in [ADR 0007](decisions/0007-answers-and-python-wrapper.md)).

@@ -185,7 +185,6 @@ One check compares the snapshots with their pinned tags and needs the network. T
 - The years after an authority's list come from its standing rules. A rule cannot know a holiday created later.
 - The years of a city after its list are predicted, which is weaker still. A proclamation can move a holiday of
   London. For Tokyo, the days of the two equinoxes are announced one year ahead, and a law can move a holiday.
-- For BOJ-NET, no document read says that funds transfers stop on the Bank of Japan's holidays. For bonds, one does.
 - New York law lets banks close, and never makes them. `USNY` says when they may close and the Reserve Bank does, not
   what one bank decides.
 - Some dates are doubtful, because an authority calls them provisional or its documents do not settle the point.

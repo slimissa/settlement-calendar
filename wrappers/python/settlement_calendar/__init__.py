@@ -13,7 +13,7 @@ clock. What each answer means is in docs/query_semantics.md of the registry:
 https://github.com/slimissa/settlement-calendar
 """
 
-from ._answers import Answer, Calendar, Cause, DayCount, MemberAnswer, Source
+from ._answers import Answer, Calendar, Cause, DayCount, MemberAnswer, Source, Verification
 from ._errors import (
     InvalidData,
     NoCutoffData,
@@ -40,6 +40,7 @@ __all__ = [
     "UnknownCalendar",
     "Unpublished",
     "UnsupportedFormat",
+    "Verification",
     "load",
 ]
 

@@ -13,6 +13,8 @@ from pathlib import Path
 from typing import Any
 
 from ._answers import (
+    BASES,
+    CLASSES,
     EVIDENCE,
     FIRM,
     RANK,
@@ -22,6 +24,7 @@ from ._answers import (
     DayCount,
     MemberAnswer,
     Source,
+    Verification,
 )
 from ._errors import (
     InvalidData,
@@ -71,6 +74,7 @@ class _Calendar:
     """One calendar, with its lists indexed by day. Built when the file is loaded."""
 
     def __init__(self, data: Json) -> None:
+        verified = data["verification"]
         self.about = Calendar(
             calendar_id=data["calendar_id"],
             name=data["name"],
@@ -81,6 +85,12 @@ class _Calendar:
             timezone=data["timezone"],
             first_day=_stored_date(data["generation_range"][0]),
             last_day=_stored_date(data["generation_range"][1]),
+            verification=Verification(
+                verification_class=_known(verified["class"], CLASSES, "class"),
+                basis=_known(verified["basis"], BASES, "basis"),
+                last_checked=_stored_date(verified["last_checked"]),
+                note=verified["reference_note"],
+            ),
         )
         if self.about.first_day > self.about.last_day:
             raise InvalidData("the range ends before it starts")
@@ -115,7 +125,7 @@ class _Calendar:
             for entry in data[field]:
                 source_of(entry)
 
-        self._set_spans(data["verification"]["coverage"]["sources"])
+        self._set_spans(verified["coverage"]["sources"])
         self._set_weekends([(_stored_date(entry["effective_from"]), frozenset(entry["weekend_days"]),
                              source_of(entry)) for entry in data["weekend"]])
         self._openings: dict[date, list[Cause]] = {}
