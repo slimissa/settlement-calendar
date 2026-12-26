@@ -102,6 +102,8 @@ def test_the_schedule_runs_every_date_driven_check() -> None:
         for path in (ROOT / "tools").glob("*.py")
         if path.name not in LIBRARIES and "dated_check_parser(" in path.read_text("utf-8")
     }
+    assert "python3 tools/check_verification.py" in driven
+    driven -= {"python3 tools/check_verification.py"}  # It asks only that no day is after today.
     assert len(driven) == 3
     assert set(commands(jobs(SCHEDULED)["dates"])) == driven
     assert '  schedule:\n    - cron: "17 4 * * *"\n  workflow_dispatch:\n' in SCHEDULED

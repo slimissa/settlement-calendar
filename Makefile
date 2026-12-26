@@ -16,6 +16,7 @@ gate:
 	$(PYTHON) tools/derive_verification.py --check
 	$(PYTHON) tools/build.py --check
 	$(PYTHON) tools/validate.py
+	$(PYTHON) tools/check_verification.py
 	$(PYTHON) tools/sync_wrappers.py --check
 	$(PYTHON) tools/vendor_snapshots.py --check
 	$(PYTHON) tools/vendor_fpml.py --check

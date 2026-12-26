@@ -24,6 +24,9 @@ from datetime import date
 from pathlib import Path
 from typing import Any, NoReturn
 
+# How long a document may go without being read again (ADR 0008, D46 and D47): about 18 months.
+MAX_SOURCE_AGE_DAYS = 549
+
 PASSED = 0
 PROBLEM = 1
 CANNOT_RUN = 2

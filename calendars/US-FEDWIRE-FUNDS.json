@@ -525,6 +525,12 @@
               "source_url": "https://www.frbservices.org/resources/financial-services/wires/fedwire-funds-service-national-settlement-service-operating-hours/",
               "checked_on": "2026-12-23",
               "covers_to": "2027-12-31"
+            },
+            {
+              "source_title": "Financial Accounting Manual for Federal Reserve Banks, January 2026: Chapter 6. Reporting Requirements",
+              "source_url": "https://www.federalreserve.gov/aboutthefed/chapter-6-reporting-requirements.htm",
+              "checked_on": "2026-12-24",
+              "covers_to": "2027-12-31"
             }
           ],
           "unconfirmed": [],

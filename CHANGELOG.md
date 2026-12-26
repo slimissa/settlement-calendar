@@ -14,10 +14,17 @@ What a calendar says about its own verification is computed and checked.
   fetcher and from the comparisons with reference libraries. All eleven calendars are still `single_source`, because none
   is compared yet (ADR 0008).
 - `tools/reference_comparisons.json`, the list of those comparisons. It is empty.
+- `tools/check_verification.py`: eight rules on what a calendar says about its sources. They compare the coverage with the
+  dates, and compute the class again from a second table.
 
 ### Changed
 
 - `verification.last_checked` is the day the classes were derived, one day for all calendars.
+
+### Fixed
+
+- The coverage of `US-FEDWIRE-FUNDS`, `USGS` and `JPTO` now names a document that their rules or their weekend already
+  cited. No date changes.
 
 ## [0.2.0] - 2026-12-25
 

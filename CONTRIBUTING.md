@@ -63,7 +63,7 @@ make gate
 ```
 
 It checks the calendars against schema 1.1.0 and rules V1 to V17, the built file against its own schema and its
-copies, then the code lists, the dates, the documents and the tests. Run it before every commit. A check exits
+copies, then what each calendar says about its sources, the code lists, the dates, the documents and the tests. Run it before every commit. A check exits
 with `0` when it passed, `1` when it found a problem and `2` when it could not run. Never weaken a test to make
 it pass.
 

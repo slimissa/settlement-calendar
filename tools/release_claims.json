@@ -3,7 +3,9 @@
     {"file": "tools/derive_verification.py", "contains": "def derive"},
     {"file": "tools/reference_comparisons.json", "contains": "\"comparisons\": []"},
     {"file": "docs/decisions/0008-verification-contract.md", "contains": "### D49"},
-    {"file": "calendars/EUTA.json", "contains": "\"reference_note\": \"No reference library is compared."}
+    {"file": "calendars/EUTA.json", "contains": "\"reference_note\": \"No reference library is compared."},
+    {"file": "tools/check_verification.py", "contains": "def k8_no_doubt_is_parked"},
+    {"file": "calendars/JPTO.json", "contains": "https://www.boj.or.jp/en/about/outline/holi.htm\",\n              \"checked_on\""}
   ],
   "0.2.0": [
     {"file": "calendars/EUTA.json", "contains": "\"2099-12-31\""},
