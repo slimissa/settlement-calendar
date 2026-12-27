@@ -8,7 +8,7 @@ network, no other package, and never reads the clock.
 It needs Python 3.12 or later. It is not on PyPI yet.
 
 ```
-pip install "git+https://github.com/slimissa/settlement-calendar@v0.3.0#subdirectory=wrappers/python"
+pip install "git+https://github.com/slimissa/settlement-calendar@v0.4.0#subdirectory=wrappers/python"
 ```
 
 ## Ask

@@ -1,22 +1,22 @@
 {
   "counts": {
-    "calendars": 11,
+    "calendars": 12,
     "entries": {
       "ad_hoc_closures": 1,
-      "closures": 6639,
+      "closures": 6670,
       "cutoffs": 0,
       "early_closes": 22,
       "operating_hours": 0,
       "rules": 39,
       "special_openings": 0,
-      "weekend": 11
+      "weekend": 12
     },
     "evidence": {
       "predicted": 4338,
-      "published": 465,
+      "published": 485,
       "rule_derived": 1852,
-      "tentative": 1,
-      "unconfirmed": 6
+      "tentative": 6,
+      "unconfirmed": 12
     },
     "fpml_codes": 212,
     "registry_snapshots": 3,
@@ -24,7 +24,7 @@
     "verification": {
       "ci_unreachable": 0,
       "reference_compared": 0,
-      "single_source": 11,
+      "single_source": 12,
       "source_verified": 0
     }
   },
@@ -42,12 +42,12 @@
     {
       "bytes": 6,
       "path": "VERSION",
-      "sha256": "d915cc95d6ca8f47ae297713ed46d4e5c5d99ddd29fc3c61e263bdf305f2b5b0"
+      "sha256": "40b8eb4000a913a7791090535f291d3d369874162a89ef3c9e3d4e887a1b9e79"
     },
     {
-      "bytes": 5371,
+      "bytes": 7415,
       "path": "docs/VERIFICATION_CONTRACT.md",
-      "sha256": "fd0f0a024e2d747f94e3af90c06ba259105d882181a7db0a5b0312a050966e37"
+      "sha256": "88ae1405e0e9c53f67daf2e241c52b2c677f25e387846aff72db7125a0baafe5"
     },
     {
       "bytes": 6719,
@@ -60,9 +60,9 @@
       "sha256": "0a100b8e07a1bcf85de1f5fb0f6bc5bd491b315ee92355e796335d75c9938373"
     },
     {
-      "bytes": 13803,
+      "bytes": 17504,
       "path": "docs/source-notes.md",
-      "sha256": "3bc1205ce68328bcffa9d48181c397846bc967c3e3e01cf6fdd674fac56294b0"
+      "sha256": "c5745e5250e1feb9d09d4d720f0adad025b98e497702b8cf534dd17afba76cbd"
     },
     {
       "bytes": 3220,
@@ -82,10 +82,10 @@
       "sha256": "99ea03828806f5ed5bf934c698fc879d4101b49db1e4cb2307f58ea930222962"
     },
     {
-      "bytes": 2245472,
+      "bytes": 2264164,
       "layer": 1,
       "path": "settlement_calendar.json",
-      "sha256": "e220cb7f0912f4dd51d5054954d3c486eb9eb7f33c4b640a232164c4fabb2cdf"
+      "sha256": "b5fedd41ad09cb87e1a371f6de22f31ff87053b6726b7c3548f919927870d081"
     },
     {
       "bytes": 67489,
@@ -105,7 +105,7 @@
     {
       "bytes": 4077,
       "path": "wrappers/python/README.md",
-      "sha256": "7824cb0b1eebaccd403361f9274295f917df239bbe6ef09076d4a6470135666c"
+      "sha256": "0f3e0d9f161ef8b3d12719351d848e0b3aec32539122a0b1300a2a7ca818f106"
     },
     {
       "bytes": 1125,
@@ -139,9 +139,9 @@
     }
   ],
   "registry": "settlement-calendar",
-  "released": "2026-12-26",
+  "released": "2026-12-27",
   "schema_version": "1.1.0",
-  "tag": "v0.3.0",
+  "tag": "v0.4.0",
   "vendors": [
     {
       "file": "tools/fpml/business_center.json",
@@ -184,5 +184,5 @@
       "vendored_at": "2026-12-23"
     }
   ],
-  "version": "0.3.0"
+  "version": "0.4.0"
 }
