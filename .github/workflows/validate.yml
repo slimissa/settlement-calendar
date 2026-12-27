@@ -37,6 +37,9 @@ jobs:
       - name: Check what the calendars say about their sources
         run: python3 tools/check_verification.py
 
+      - name: Check that the comparison with reference libraries is still true
+        run: python3 tools/check_divergence.py
+
       - name: Check the copies in the wrappers
         run: python3 tools/sync_wrappers.py --check
 
@@ -122,3 +125,6 @@ jobs:
 
       - name: Audit the pinned dependencies
         run: python3 -m pip_audit --strict -r requirements-dev.txt -r constraints.txt
+
+      - name: Audit the pinned reference libraries
+        run: python3 -m pip_audit --strict -r constraints-divergence.txt

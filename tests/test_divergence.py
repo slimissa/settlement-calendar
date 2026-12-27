@@ -15,12 +15,23 @@ from typing import Any
 import divergence
 import pytest
 from built_format import BUILT
-from divergence import PAGE, PINS, REFERENCES, RESULT, TRIAGE, Day, Reference, compare, our_days
+from divergence import (
+    COMPARISONS,
+    PAGE,
+    PINS,
+    REFERENCES,
+    RESULT,
+    TRIAGE,
+    Day,
+    Reference,
+    compare,
+    our_days,
+)
 from reference import Unpublished, built_calendars, member
 from repo_tree import ROOT, read, write
 
 Capture = pytest.CaptureFixture[str]
-PINNED = {"quantlib": "1.44.1", "holidays": "0.111"}
+PINNED = {name: divergence.pins(ROOT)[name] for name in ("quantlib", "holidays")}
 OWN_PYTHON = ROOT / ".venv-divergence/bin/python"
 
 
@@ -132,6 +143,13 @@ def tree(tmp_path: Path) -> Path:
     return root
 
 
+def invent_a_verdict(root: Path) -> None:
+    """On a day that is open in EUTA, so that a library that never closes agrees."""
+    write(root / TRIAGE, {"comment": "Invented.", "verdicts": [{
+        "calendar_id": "EUTA", "libraries": ["holidays"], "dates": ["2027-03-25"],
+        "verdict": "library_error", "reason": "Invented.", "sources": []}]})
+
+
 def versions(names: list[str], **other: str) -> dict[str, str]:
     known = {**{name: line.partition("==")[2]
                 for line in (ROOT / PINS).read_text("utf-8").splitlines()
@@ -153,11 +171,19 @@ def test_the_same_bytes_twice(tree: Path) -> None:
     outputs = []
     for _ in range(2):
         assert run(tree) == 1, "an invented library that never closes"
-        outputs.append([(tree / name).read_bytes() for name in (RESULT, PAGE)])
+        outputs.append([(tree / name).read_bytes() for name in (RESULT, PAGE, COMPARISONS)])
     assert outputs[0] == outputs[1]
     data = read(tree / RESULT)
     assert data["libraries"] == {"QuantLib": PINNED["quantlib"], "holidays": PINNED["holidays"]}
     assert "### Without a verdict" in (tree / PAGE).read_text("utf-8")
+
+
+def test_a_verdict_that_is_no_longer_needed_is_named(tree: Path, capsys: Capture) -> None:
+    invent_a_verdict(tree)
+    assert run(tree) == 1
+    told = capsys.readouterr().err
+    assert ("docs/divergence_triage.json: $.verdicts[0]: covers a day that is no disagreement: holidays "
+            f"{PINNED['holidays']} agrees with the registry on EUTA, 2027-03-25") in told
 
 
 def test_a_disagreement_without_a_verdict_is_named(tree: Path, capsys: Capture) -> None:
@@ -165,7 +191,7 @@ def test_a_disagreement_without_a_verdict_is_named(tree: Path, capsys: Capture) 
     assert run(tree) == 1
     errors = capsys.readouterr().err
     assert ("docs/divergence_triage.json: $.verdicts: has no verdict on EUTA, 2027-03-26: the registry "
-            "says closed (published), and QuantLib 1.44.1 says open") in errors
+            f"says closed (published), and QuantLib {PINNED['quantlib']} says open") in errors
 
 
 @pytest.mark.parametrize("package", ["quantlib", "holidays", "tzdata"])
@@ -177,11 +203,12 @@ def test_another_version_cannot_run(tree: Path, capsys: Capture, package: str) -
 
 
 def test_the_newest_versions_write_nothing(tree: Path, capsys: Capture) -> None:
-    """Every date with a verdict agrees in the invented version, and other days do not."""
+    """The date with a verdict agrees in the invented version, and other days do not."""
+    invent_a_verdict(tree)
     before = {name: (tree / name).read_bytes() for name in (RESULT, PAGE)}
     assert run(tree, "--newest", quantlib="9.9", holidays="9.9") == 1
     told = capsys.readouterr()
-    assert "note: holidays 9.9 now agrees on TN-SGMT, 2026-05-26" in told.out
+    assert "note: holidays 9.9 agrees with the registry on EUTA, 2027-03-25" in told.out
     assert "and QuantLib 9.9 says open" in told.err
     assert {name: (tree / name).read_bytes() for name in before} == before
 
@@ -195,7 +222,7 @@ def test_a_library_that_is_missing_cannot_run() -> None:
 
 UNUSABLE: dict[str, tuple[str, Any]] = {
     "a lock without a version": (PINS, "holidays\n"),
-    "a lock without a library": (PINS, "holidays==0.111\n"),
+    "a lock without a library": (PINS, "holidays==1\n"),
     "a reference of the other library": (REFERENCES, ("QuantLib", {"financial": "XECB"})),
     "a calendar without one of the libraries": (REFERENCES, ("QuantLib", None)),
     "a verdict without a source field": (TRIAGE, {"comment": "x", "verdicts": [{"verdict": "x"}]}),
@@ -234,7 +261,7 @@ def test_the_libraries_stay_in_their_own_environment() -> None:
     for name in ("requirements.txt", "requirements-dev.txt", "constraints.txt"):
         assert not any(package in (ROOT / name).read_text("utf-8").lower() for package in PINNED), name
     pinned = divergence.pins(ROOT)
-    assert {name: pinned[name] for name in PINNED} == PINNED
+    assert pinned.keys() > PINNED.keys(), "and what they bring"
     assert "\n.venv-divergence/\n" in (ROOT / ".gitignore").read_text("utf-8")
 
 
@@ -247,11 +274,11 @@ def test_the_page_starts_with_what_is_not_proved() -> None:
 
 @pytest.mark.skipif(not OWN_PYTHON.is_file(), reason="make divergence has not been run here")
 def test_the_real_comparison_gives_the_committed_result(tree: Path) -> None:
-    for name in (RESULT, PAGE):
-        (tree / name).unlink()
+    for name in (RESULT, PAGE, COMPARISONS):
+        (tree / name).unlink(missing_ok=True)
     done = subprocess.run([OWN_PYTHON, ROOT / "tools/divergence.py", "--root", tree],
                           capture_output=True, text=True, check=False)
     assert done.returncode == 0, done.stderr
-    for name in (RESULT, PAGE):
+    for name in (RESULT, PAGE, COMPARISONS):
         assert (tree / name).read_bytes() == (ROOT / name).read_bytes(), name
     assert read(tree / RESULT)["calendars"].keys() == built_calendars().keys()

@@ -3702,8 +3702,8 @@
       "special_openings": [],
       "timezone": "Europe/Berlin",
       "verification": {
-        "basis": "curated",
-        "class": "single_source",
+        "basis": "divergence_report",
+        "class": "reference_compared",
         "coverage": {
           "from": "2025-01-01",
           "sources": [
@@ -3769,7 +3769,7 @@
         },
         "hours": [],
         "last_checked": "2026-12-27",
-        "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
+        "reference_note": "The dates are compared with QuantLib 1.44.1 and holidays 0.111. That does not say that they agree."
       },
       "weekend": [
         {
@@ -4081,8 +4081,8 @@
       "special_openings": [],
       "timezone": "Europe/London",
       "verification": {
-        "basis": "curated",
-        "class": "single_source",
+        "basis": "divergence_report",
+        "class": "reference_compared",
         "coverage": {
           "from": "2025-01-01",
           "sources": [
@@ -4114,7 +4114,7 @@
         },
         "hours": [],
         "last_checked": "2026-12-27",
-        "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
+        "reference_note": "The dates are compared with QuantLib 1.44.1 and holidays 0.111. That does not say that they agree."
       },
       "weekend": [
         {
@@ -11214,8 +11214,8 @@
       "special_openings": [],
       "timezone": "Europe/London",
       "verification": {
-        "basis": "curated",
-        "class": "single_source",
+        "basis": "divergence_report",
+        "class": "reference_compared",
         "coverage": {
           "from": "2025-01-01",
           "sources": [
@@ -11282,7 +11282,7 @@
         },
         "hours": [],
         "last_checked": "2026-12-27",
-        "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
+        "reference_note": "The dates are compared with QuantLib 1.44.1 and holidays 0.111. That does not say that they agree."
       },
       "weekend": [
         {
@@ -29596,8 +29596,8 @@
       "special_openings": [],
       "timezone": "Asia/Tokyo",
       "verification": {
-        "basis": "curated",
-        "class": "single_source",
+        "basis": "divergence_report",
+        "class": "reference_compared",
         "coverage": {
           "from": "2026-01-01",
           "sources": [
@@ -29664,7 +29664,7 @@
         },
         "hours": [],
         "last_checked": "2026-12-27",
-        "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
+        "reference_note": "The dates are compared with QuantLib 1.44.1 and holidays 0.111. That does not say that they agree."
       },
       "weekend": [
         {
@@ -47988,8 +47988,8 @@
       "special_openings": [],
       "timezone": "Asia/Tokyo",
       "verification": {
-        "basis": "curated",
-        "class": "single_source",
+        "basis": "divergence_report",
+        "class": "reference_compared",
         "coverage": {
           "from": "2026-01-01",
           "sources": [
@@ -48056,7 +48056,7 @@
         },
         "hours": [],
         "last_checked": "2026-12-27",
-        "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
+        "reference_note": "The dates are compared with QuantLib 1.44.1 and holidays 0.111. That does not say that they agree."
       },
       "weekend": [
         {
@@ -54406,8 +54406,8 @@
       "special_openings": [],
       "timezone": "America/New_York",
       "verification": {
-        "basis": "curated",
-        "class": "single_source",
+        "basis": "divergence_report",
+        "class": "reference_compared",
         "coverage": {
           "from": "2025-01-01",
           "sources": [
@@ -54497,7 +54497,7 @@
         },
         "hours": [],
         "last_checked": "2026-12-27",
-        "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
+        "reference_note": "The dates are compared with QuantLib 1.44.1 and holidays 0.111. That does not say that they agree."
       },
       "weekend": [
         {
@@ -54820,8 +54820,8 @@
       "special_openings": [],
       "timezone": "Africa/Tunis",
       "verification": {
-        "basis": "curated",
-        "class": "single_source",
+        "basis": "divergence_report",
+        "class": "reference_compared",
         "coverage": {
           "from": "2026-01-01",
           "sources": [
@@ -55010,7 +55010,7 @@
         },
         "hours": [],
         "last_checked": "2026-12-27",
-        "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
+        "reference_note": "The dates are compared with holidays 0.111. That does not say that they agree."
       },
       "weekend": [
         {
@@ -55432,8 +55432,8 @@
       "special_openings": [],
       "timezone": "America/New_York",
       "verification": {
-        "basis": "curated",
-        "class": "single_source",
+        "basis": "divergence_report",
+        "class": "reference_compared",
         "coverage": {
           "from": "2025-01-01",
           "sources": [
@@ -55494,7 +55494,7 @@
         },
         "hours": [],
         "last_checked": "2026-12-27",
-        "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
+        "reference_note": "The dates are compared with QuantLib 1.44.1 and holidays 0.111. That does not say that they agree."
       },
       "weekend": [
         {
@@ -61844,8 +61844,8 @@
       "special_openings": [],
       "timezone": "America/New_York",
       "verification": {
-        "basis": "curated",
-        "class": "single_source",
+        "basis": "divergence_report",
+        "class": "reference_compared",
         "coverage": {
           "from": "2025-01-01",
           "sources": [
@@ -61935,7 +61935,7 @@
         },
         "hours": [],
         "last_checked": "2026-12-27",
-        "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
+        "reference_note": "The dates are compared with QuantLib 1.44.1 and holidays 0.111. That does not say that they agree."
       },
       "weekend": [
         {
@@ -62385,8 +62385,8 @@
       "special_openings": [],
       "timezone": "America/New_York",
       "verification": {
-        "basis": "curated",
-        "class": "single_source",
+        "basis": "divergence_report",
+        "class": "reference_compared",
         "coverage": {
           "from": "2025-01-01",
           "sources": [
@@ -62461,7 +62461,7 @@
         },
         "hours": [],
         "last_checked": "2026-12-27",
-        "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
+        "reference_note": "The dates are compared with QuantLib 1.44.1 and holidays 0.111. That does not say that they agree."
       },
       "weekend": [
         {
@@ -63133,8 +63133,8 @@
       "special_openings": [],
       "timezone": "America/New_York",
       "verification": {
-        "basis": "curated",
-        "class": "single_source",
+        "basis": "divergence_report",
+        "class": "reference_compared",
         "coverage": {
           "from": "2025-01-01",
           "sources": [
@@ -63195,7 +63195,7 @@
         },
         "hours": [],
         "last_checked": "2026-12-27",
-        "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
+        "reference_note": "The dates are compared with QuantLib 1.44.1 and holidays 0.111. That does not say that they agree."
       },
       "weekend": [
         {
@@ -73037,8 +73037,8 @@
       "special_openings": [],
       "timezone": "America/New_York",
       "verification": {
-        "basis": "curated",
-        "class": "single_source",
+        "basis": "divergence_report",
+        "class": "reference_compared",
         "coverage": {
           "from": "2025-01-01",
           "sources": [
@@ -73117,7 +73117,7 @@
         },
         "hours": [],
         "last_checked": "2026-12-27",
-        "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
+        "reference_note": "The dates are compared with QuantLib 1.44.1 and holidays 0.111. That does not say that they agree."
       },
       "weekend": [
         {

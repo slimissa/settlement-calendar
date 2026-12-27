@@ -126,6 +126,8 @@ Sourcing should be easier than for exchange-calendar: most settlement authoritie
 
 ### Divergence testing
 
+> **Done in S3.** [ADR 0010](decisions/0010-divergence.md) has the decisions, and [DIVERGENCE.md](DIVERGENCE.md) the result. Both libraries cover TARGET.
+
 - **Reference:** QuantLib calendars, pinned (it has TARGET, US government-bond, Federal Reserve, UK settlement and Japan calendars). \[Likely\] Verify the exact class list when pinning.
 - **Second reference:** the `holidays` library's financial calendars, pinned, if they cover TARGET. \[Guess\]
 - **Every disagreement gets a verdict:** `library_error`, `registry_error`, `convention_difference`, `unpublished`, stored in `docs/divergence_triage.json`.

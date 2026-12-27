@@ -93,6 +93,9 @@ jobs:
       - name: Audit the pinned dependencies
         run: python3 -m pip_audit --strict -r requirements-dev.txt -r constraints.txt
 
+      - name: Audit the pinned reference libraries
+        run: python3 -m pip_audit --strict -r constraints-divergence.txt
+
   report:
     needs: [dates, siblings, audit]
     if: ${{ failure() && github.event_name == 'schedule' }}

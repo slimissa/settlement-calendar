@@ -96,15 +96,15 @@ def lists_other(data: Any, number: int) -> None:
 FAULTS: dict[str, tuple[str, Edit, list[str]]] = {
     "K1, class": ("EUTA", lambda c: c["verification"].update({"class": "source_verified"}), [
         "calendars/EUTA.json: $.verification.class: K1: is source_verified, and the table of ADR 0008 "
-        "says single_source"]),
+        "says reference_compared"]),
     "K1, basis": ("EUTA", lambda c: c["verification"].update(basis="ci_network"), [
         "calendars/EUTA.json: $.verification.basis: K1: is ci_network, and the table of ADR 0008 says "
-        "curated"]),
-    "K1, a fetcher that the class ignores": ("EUTA", lambda c: c.update(fetcher_status="implemented"), [
-        "calendars/EUTA.json: $.verification.class: K1: is single_source, and the table of ADR 0008 "
-        "says source_verified",
-        "calendars/EUTA.json: $.verification.basis: K1: is curated, and the table of ADR 0008 says "
-        "fetcher:implemented"]),
+        "divergence_report"]),
+    "K1, a fetcher that the class ignores": ("EUTA", lambda c: c.update(fetcher_status="ci_unreachable"), [
+        "calendars/EUTA.json: $.verification.class: K1: is reference_compared, and the table of ADR "
+        "0008 says ci_unreachable",
+        "calendars/EUTA.json: $.verification.basis: K1: is divergence_report, and the table of ADR 0008 "
+        "says ci_network"]),
     "K2, two days": ("NYFD", lambda c: c["verification"].update(last_checked=DAY_BEFORE), [
         "calendars: $.verification.last_checked: K2: is not one day: "
         f"{DAY_BEFORE} in 1 file(s), such as calendars/NYFD.json; {TODAY} in {COUNT - 1} file(s), such as "
@@ -288,7 +288,7 @@ def test_a_fault_of_a_file_is_not_said_twice(tree: Path, capsys: Capture) -> Non
 def test_a_mistake_in_the_table_that_writes_is_caught(
     tree: Path, capsys: Capture, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setitem(derive_verification.CLASSES, ("none", False),
+    monkeypatch.setitem(derive_verification.CLASSES, ("none", True),
                         ("source_verified", "fetcher:implemented"))
     arguments = ["--root", str(tree)]
     assert derive_verification.main([*arguments, "--date", TODAY]) == 0
@@ -300,8 +300,9 @@ def test_a_mistake_in_the_table_that_writes_is_caught(
 def test_a_mistake_in_the_table_that_checks_is_caught(
     tree: Path, capsys: Capture, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setattr(check_verification, "ROWS", check_verification.ROWS[:3] + [
-        ({"blocked", "none"}, False, "source_verified", "fetcher:implemented")])
+    first, _, *others = check_verification.ROWS
+    monkeypatch.setattr(check_verification, "ROWS", [
+        first, ({"implemented", "blocked", "none"}, True, "single_source", "curated"), *others])
     assert len(problems(tree, capsys)) == 2 * COUNT
 
 
@@ -312,10 +313,16 @@ def test_the_two_tables_say_the_same() -> None:
     assert "import derive_verification" not in text and "from derive_verification" not in text
 
 
-def test_a_comparison_changes_the_class(tree: Path, capsys: Capture) -> None:
-    write(tree / COMPARISONS, {"comment": "None.", "comparisons": [
-        {"calendar_id": "EUTA", "library": "Invented", "library_version": "1"}]})
-    assert [": K1: " in line for line in problems(tree, capsys)] == [True, True]
+def test_a_class_that_claims_a_comparison_nobody_made(tree: Path, capsys: Capture) -> None:
+    """Without the comparison of EUTA, reference_compared is false. The other tool then corrects it."""
+    data = read(tree / COMPARISONS)
+    data["comparisons"] = [c for c in data["comparisons"] if c["calendar_id"] != "EUTA"]
+    write(tree / COMPARISONS, data)
+    assert problems(tree, capsys) == [
+        "calendars/EUTA.json: $.verification.class: K1: is reference_compared, and the table of ADR "
+        "0008 says single_source",
+        "calendars/EUTA.json: $.verification.basis: K1: is divergence_report, and the table of ADR 0008 "
+        "says curated"]
     assert derive_verification.main(["--root", str(tree), "--date", TODAY]) == 0
     assert problems(tree, capsys) == []
 

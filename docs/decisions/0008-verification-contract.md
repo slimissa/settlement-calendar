@@ -49,6 +49,8 @@ decides:
 empty today. The divergence tool of phase S3 will fill it. A missing file is an error, and so is an id that is not a
 calendar.
 
+Since [ADR 0010](0010-divergence.md), `make divergence` writes it, and it has all twelve calendars.
+
 **Why:** "nobody compared this calendar" and "the list was lost" must not look the same.
 
 ### D46: what `check_verification.py` proves

@@ -40,24 +40,38 @@ issue with the exact URL and the day you saved it.
    Where the authority has a standing rule, write it in `rules`: the build then generates the dates of the
    `rule_derived` spans, and checks the lists of the `published` ones. Never type a generated date. See
    [recurrence rules](docs/recurrence_rules.md).
-4. Regenerate, in this order, with the date of today in UTC:
+4. Say in `tools/divergence_references.json` which calendar of each library it is compared with, or why there is none.
+   Choose one that is about the same thing: a calendar of trading days is not one of settlement days.
+5. Regenerate, as below, and run the gate. `update_facts.py` wrote the tables of `README.md`; correct any other
+   number that the gate reports.
 
-   ```
-   python3 tools/derive_verification.py --date YYYY-MM-DD
-   python3 tools/build.py
-   python3 tools/sync_wrappers.py
-   python3 tools/update_facts.py
-   python3 tools/gen_sentinel_sources.py
-   ```
+## Regenerate
 
-   `settlement_calendar.json` is generated, and so is its copy in `wrappers/python/`: never edit them. To read
-   it in a tool or a test, use `tools/built_format.py`, which gives back the full form.
+After any change in `calendars/`, in this order, with the date of today in UTC:
 
-   Leave `registry_release.json` alone. It describes the newest release, and only the release writes it (D22, in
-   [ADR 0004](docs/decisions/0004-shared-structure.md)).
+```
+make divergence
+python3 tools/derive_verification.py --date YYYY-MM-DD
+python3 tools/build.py
+python3 tools/sync_wrappers.py
+python3 tools/update_facts.py
+python3 tools/gen_sentinel_sources.py
+```
 
-5. Run the gate. `update_facts.py` wrote the tables of `README.md`; correct any other number that the gate
-   reports.
+`make divergence` compares the calendars with reference libraries. The first time, it needs the network to install them in
+`.venv-divergence`. It names each disagreement that has no verdict.
+**Read the authority's document before you write one** in `docs/divergence_triage.json`: a library is a lead, and it may be
+right. When it is, correct the date, and write no verdict. The four verdicts are in D57, in
+[ADR 0010](docs/decisions/0010-divergence.md).
+
+`settlement_calendar.json` is generated, and so is its copy in `wrappers/python/`: never edit them. To read
+it in a tool or a test, use `tools/built_format.py`, which gives back the full form.
+
+Leave `registry_release.json` alone. It describes the newest release, and only the release writes it (D22, in
+[ADR 0004](docs/decisions/0004-shared-structure.md)).
+
+A new version of a library changes its line in `constraints-divergence.txt`, and every other line that `pip freeze` in
+`.venv-divergence` then shows. Run the commands above again.
 
 ## The gate
 
@@ -66,8 +80,10 @@ make gate
 ```
 
 It checks the calendars against schema 1.1.0 and rules V1 to V17, the built file against its own schema and its
-copies, then what each calendar says about its sources, the code lists, the dates, the documents and the tests. Run it before every commit. A check exits
-with `0` when it passed, `1` when it found a problem and `2` when it could not run. Never weaken a test to make
+copies, then what each calendar says about its sources, the comparison with reference libraries, the code lists, the
+dates, the documents and the tests. Run it before every commit. A check exits with `0` when it passed, `1` when it
+found a problem and `2` when it could not run.
+Never weaken a test to make
 it pass.
 
 The rules cited in the documents, such as H7 or H10, are listed in [docs/rules.md](docs/rules.md).

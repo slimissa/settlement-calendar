@@ -15,9 +15,16 @@ Every calendar is compared with reference libraries.
 - [`docs/DIVERGENCE.md`](docs/DIVERGENCE.md) shows the result, and first what it cannot prove. The two libraries differ from
   the registry on four dates. Each has a verdict and a source in `docs/divergence_triage.json`, and no released date was
   wrong.
+- `tools/check_divergence.py`, a new gate. It fails when a disagreement has no verdict, and when a date is no longer the one
+  that was compared. It needs neither library.
+- A weekly workflow repeats the comparison, and tries the newest versions of the libraries. It opens an issue and changes
+  nothing.
+- The manifest of a release also lists `docs/DIVERGENCE.md`.
 
 ### Changed
 
+- The class of the twelve calendars is `reference_compared`, and was `single_source`. It says that somebody looked, not that
+  the dates are right. `registry.calendar(id).verification` shows it, with another `basis` and `note`.
 - `TN-SGMT`: 21 and 22 March 2026 are `published`, no longer `unconfirmed`. The exchange's bulletin of 18 March 2026 shows
   that 19 and 23 March were working days, so Eid al-Fitr did not move. Both days stay closed.
 

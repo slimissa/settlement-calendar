@@ -1,4 +1,120 @@
 {
-  "comment": "The calendars that are compared with a reference library, each with the library and its version. The divergence tool of phase S3 fills this list, and it is empty until then (ADR 0008, D45).",
-  "comparisons": []
+  "comment": "Written by `make divergence` (ADR 0010, D58). Do not edit. The calendars that are compared with a reference library, each with the library and its version.",
+  "comparisons": [
+    {
+      "calendar_id": "EUTA",
+      "library": "QuantLib",
+      "library_version": "1.44.1"
+    },
+    {
+      "calendar_id": "EUTA",
+      "library": "holidays",
+      "library_version": "0.111"
+    },
+    {
+      "calendar_id": "GB-CHAPS",
+      "library": "QuantLib",
+      "library_version": "1.44.1"
+    },
+    {
+      "calendar_id": "GB-CHAPS",
+      "library": "holidays",
+      "library_version": "0.111"
+    },
+    {
+      "calendar_id": "GBLO",
+      "library": "QuantLib",
+      "library_version": "1.44.1"
+    },
+    {
+      "calendar_id": "GBLO",
+      "library": "holidays",
+      "library_version": "0.111"
+    },
+    {
+      "calendar_id": "JP-BOJNET",
+      "library": "QuantLib",
+      "library_version": "1.44.1"
+    },
+    {
+      "calendar_id": "JP-BOJNET",
+      "library": "holidays",
+      "library_version": "0.111"
+    },
+    {
+      "calendar_id": "JPTO",
+      "library": "QuantLib",
+      "library_version": "1.44.1"
+    },
+    {
+      "calendar_id": "JPTO",
+      "library": "holidays",
+      "library_version": "0.111"
+    },
+    {
+      "calendar_id": "NYFD",
+      "library": "QuantLib",
+      "library_version": "1.44.1"
+    },
+    {
+      "calendar_id": "NYFD",
+      "library": "holidays",
+      "library_version": "0.111"
+    },
+    {
+      "calendar_id": "TN-SGMT",
+      "library": "holidays",
+      "library_version": "0.111"
+    },
+    {
+      "calendar_id": "US-FEDWIRE-FUNDS",
+      "library": "QuantLib",
+      "library_version": "1.44.1"
+    },
+    {
+      "calendar_id": "US-FEDWIRE-FUNDS",
+      "library": "holidays",
+      "library_version": "0.111"
+    },
+    {
+      "calendar_id": "US-FEDWIRE-SECURITIES",
+      "library": "QuantLib",
+      "library_version": "1.44.1"
+    },
+    {
+      "calendar_id": "US-FEDWIRE-SECURITIES",
+      "library": "holidays",
+      "library_version": "0.111"
+    },
+    {
+      "calendar_id": "US-SIFMA-SETTLEMENT",
+      "library": "QuantLib",
+      "library_version": "1.44.1"
+    },
+    {
+      "calendar_id": "US-SIFMA-SETTLEMENT",
+      "library": "holidays",
+      "library_version": "0.111"
+    },
+    {
+      "calendar_id": "USGS",
+      "library": "QuantLib",
+      "library_version": "1.44.1"
+    },
+    {
+      "calendar_id": "USGS",
+      "library": "holidays",
+      "library_version": "0.111"
+    },
+    {
+      "calendar_id": "USNY",
+      "library": "QuantLib",
+      "library_version": "1.44.1"
+    },
+    {
+      "calendar_id": "USNY",
+      "library": "holidays",
+      "library_version": "0.111"
+    }
+  ]
 }

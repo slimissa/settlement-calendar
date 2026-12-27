@@ -22,6 +22,9 @@ PROOFS: dict[str, tuple[str, str]] = {
     "check_verification": (
         "test_check_verification.py::test_a_fault_for_each_rule",
         "test_check_verification.py::test_an_unusable_input_cannot_run"),
+    "check_divergence": (
+        "test_check_divergence.py::test_a_fault_for_each_line",
+        "test_check_divergence.py::test_an_unusable_input_cannot_run"),
     "build": ("test_build.py::test_build_then_check",
               "test_build.py::test_missing_file_cannot_run"),
     "validate": ("test_validate.py::test_broken_rule",

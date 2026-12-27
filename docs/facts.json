@@ -22,8 +22,8 @@
   "validation_rules": 17,
   "verification": {
     "ci_unreachable": 0,
-    "reference_compared": 0,
-    "single_source": 12,
+    "reference_compared": 12,
+    "single_source": 0,
     "source_verified": 0
   }
 }

@@ -16,12 +16,15 @@ It writes, with no network and no clock:
   docs/divergence.json   for each calendar and library: the days compared and the disagreements,
                          and the SHA-256 of the closed weekdays of the calendar
   docs/DIVERGENCE.md     the same for a person, with the verdicts of docs/divergence_triage.json
+  tools/reference_comparisons.json
+                         the calendars that are compared, for tools/derive_verification.py
 
   (no option)  needs the pinned versions, compares, and writes
   --newest     compares with whatever versions are installed, and writes nothing
 
-Exits 1 when a disagreement has no verdict; the files are written all the same, so that a person
-can read it and write one. Exits 2 when an input is missing or has another shape, when a library is
+Exits 1 when a disagreement has no verdict, and when a verdict covers a day that is no disagreement
+(with --newest, that is only said). The files are written all the same, so that a person can read
+them and correct the verdicts. Exits 2 when an input is missing or has another shape, when a library is
 missing or has not the reference, and when a version is not the pinned one.
 
 Usage:
@@ -55,6 +58,7 @@ REFERENCES = "tools/divergence_references.json"
 RESULT = "docs/divergence.json"
 TRIAGE = "docs/divergence_triage.json"
 PAGE = "docs/DIVERGENCE.md"
+COMPARISONS = "tools/reference_comparisons.json"
 LIBRARIES = ("QuantLib", "holidays")
 # Strongest first (ADR 0007, D38).
 EVIDENCE = ("published", "rule_derived", "tentative", "predicted", "unconfirmed")
@@ -375,9 +379,33 @@ def page(result: Json, references: Json, triage: list[Json]) -> bytes:
     return "".join(parts).encode("utf-8")
 
 
-def outputs(root: Path, result: Json) -> dict[str, bytes]:
+def comparisons(result: Json) -> bytes:
+    """tools/reference_comparisons.json (ADR 0008, D45)."""
+    return generated_json({
+        "comment": "Written by `make divergence` (ADR 0010, D58). Do not edit. The calendars that are "
+                   "compared with a reference library, each with the library and its version.",
+        "comparisons": [
+            {"calendar_id": identity, "library": library,
+             "library_version": result["libraries"][library]}
+            for identity, calendar in sorted(result["calendars"].items())
+            for library in sorted(calendar["references"])
+        ],
+    })
+
+
+def outputs(result: Json, references: Json, triage: list[Json]) -> dict[str, bytes]:
     """The files that follow from the result and from what a person typed."""
-    return {PAGE: page(result, read_references(root), read_triage(root))}
+    return {PAGE: page(result, references, triage), COMPARISONS: comparisons(result)}
+
+
+def without_disagreement(result: Json, triage: list[Json]) -> Iterator[tuple[int, str, str, str]]:
+    """(index of the verdict, calendar, library, day) for each day on which the two agree."""
+    there = {(identity, library, item["date"]) for identity, library, item in disagreements(result)}
+    for index, entry in enumerate(triage):
+        for library in entry["libraries"]:
+            for day in entry["dates"]:
+                if (entry["calendar_id"], library, day) not in there:
+                    yield index, entry["calendar_id"], library, day
 
 
 # --- the command ----------------------------------------------------------------------------
@@ -418,18 +446,16 @@ def main(argv: list[str] | None = None, load: Loader = load_reference,
                 report.problem(TRIAGE, "$.verdicts", f"has no verdict on {identity}, {item['date']}: "
                                f"the registry says {item['registry']} ({item['evidence']}), and "
                                f"{library} {found[library]} says {item['library']}")
-        if args.newest:
-            there = {(identity, library, item["date"]) for identity, library, item in everything}
-            for entry in triage:
-                for library in entry["libraries"]:
-                    for day in entry["dates"]:
-                        if (entry["calendar_id"], library, day) not in there:
-                            print(f"note: {library} {found.get(library)} now agrees on "
-                                  f"{entry['calendar_id']}, {day}; its verdict is no longer needed "
-                                  "when this version is pinned")
-        else:
+        for index, identity, library, day in without_disagreement(result, triage):
+            agrees = f"{library} {found.get(library)} agrees with the registry on {identity}, {day}"
+            if args.newest:
+                print(f"note: {agrees}; its verdict goes when this version is pinned")
+            else:
+                report.problem(TRIAGE, f"$.verdicts[{index}]", "covers a day that is no disagreement: "
+                               f"{agrees}")
+        if not args.newest:
             write_file(root / RESULT, generated_json(result))
-            for name, content in outputs(root, result).items():
+            for name, content in outputs(result, references, triage).items():
                 write_file(root / name, content)
         told = " and ".join(f"{name} {version}" for name, version in found.items())
         done = (f"{len(result['calendars'])} calendars, {told}, {len(everything)} disagreements with a "

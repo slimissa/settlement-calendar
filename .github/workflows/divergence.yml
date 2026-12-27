@@ -1,0 +1,83 @@
+name: divergence
+
+# The gate checks that the committed comparison is still true. This repeats the comparison, and tries
+# the newest versions of the libraries. It writes nothing: a verdict is a person's work (ADR 0010).
+on:
+  schedule:
+    - cron: "29 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pinned:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+
+      - name: Compare with the pinned versions
+        run: make divergence
+
+      - name: Check that no file changed
+        run: git diff --exit-code
+
+  newest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+
+      - name: Install the newest versions of the two libraries
+        run: python3 -m pip install --upgrade QuantLib holidays
+
+      # It also says which verdicts are no longer needed.
+      - name: Compare with the newest versions
+        run: python3 tools/divergence.py --newest
+
+  report:
+    needs: [pinned, newest]
+    if: ${{ failure() && github.event_name == 'schedule' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      issues: write
+    steps:
+      - name: Open an issue, or comment on the open one
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: Divergence checks failing
+          SUBJECT: The weekly comparison with reference libraries
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          # Newest first, one "number<tab>title" per line. Only an equal title counts.
+          gh issue list --state open --limit 1000 --json number,title \
+            --jq '.[] | "\(.number)\t\(.title)"' > "$RUNNER_TEMP/issues"
+          number=""
+          while IFS=$'\t' read -r found title; do
+            if [ "$title" = "$TITLE" ]; then number="$found"; fi
+          done < "$RUNNER_TEMP/issues"
+          if [ -z "$number" ]; then
+            gh issue create --title "$TITLE" --body "$SUBJECT failed: $RUN_URL"
+          else
+            gh issue comment "$number" --body "$SUBJECT failed again: $RUN_URL"
+          fi

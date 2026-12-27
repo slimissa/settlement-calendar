@@ -177,7 +177,8 @@ when something outside this repository can make it fail, such as a sibling's rel
 
 ### H9. Every lockfile is audited on every push
 
-`constraints.txt` is this repository's lock. The `audit` job reads it on every push and every day.
+`constraints.txt` is this repository's lock, and `constraints-divergence.txt` that of the reference libraries. The `audit` job
+reads both on every push and every day.
 
 ### H10. A check that cannot fail is not a check
 

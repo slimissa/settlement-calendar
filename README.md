@@ -23,8 +23,8 @@ document it comes from. The data is plain JSON that a schema describes: a packag
 | Format of the built file | 2.0.0 |
 | Calendars | 12 |
 | Closures | 6670 |
-| [Verification](docs/VERIFICATION_CONTRACT.md) | `reference_compared` 0, `source_verified` 0, `single_source` 12, `ci_unreachable` 0 |
-| Gates | 26 |
+| [Verification](docs/VERIFICATION_CONTRACT.md) | `reference_compared` 12, `source_verified` 0, `single_source` 0, `ci_unreachable` 0 |
+| Gates | 27 |
 | Vendored sources | FpML 9.4.0, iso10383 1.2.0, iso3166 1.15.8, iso4217 1.9.7, qlf-sentinel 0.0.0 |
 
 | Calendar | Name | Authority | First day | Last day | Listed by the authority up to |
@@ -134,6 +134,7 @@ ones. A city and a payment system in that city are different calendars. A releas
 | `scripts/release.sh` | The release |
 | [docs/query_semantics.md](docs/query_semantics.md) | What each question means |
 | [docs/VERIFICATION_CONTRACT.md](docs/VERIFICATION_CONTRACT.md) | How each calendar is verified, and how to read a source again |
+| [docs/DIVERGENCE.md](docs/DIVERGENCE.md) | The comparison with reference libraries, and a verdict on each disagreement |
 | [docs/recurrence_rules.md](docs/recurrence_rules.md) | How a standing rule becomes dates |
 | [docs/source-notes.md](docs/source-notes.md) | Where sources disagree or leave a gap, and what the registry does |
 | [docs/decisions/](docs/decisions/) | The decisions, with their reasons |
@@ -151,6 +152,7 @@ The codes in a calendar are checked against 3 registry snapshots (currencies, co
 | --- | --- |
 | `build.py`, `validate.py` | The built file is what the calendars and their rules give, and nothing is lost in its format. A rule and an authority's list that disagree fail the build |
 | `derive_verification.py`, `check_verification.py` | How a calendar is verified is computed, never typed, and each document it cites is one that its coverage names |
+| `check_divergence.py` | Every disagreement with a reference library has a verdict and a source, and what was compared is still what the registry says |
 | `sync_wrappers.py` | The data in the package for Python is the data of the registry |
 | `vendor_snapshots.py`, `vendor_fpml.py`, `check_snapshot_freshness.py` | The vendored code lists equal their pinned sources, and none is used past its review date |
 | `check_currency_codes.py`, `check_country_codes.py`, `check_mic_codes.py`, `check_business_centers.py` | Every code in a calendar exists |
@@ -163,8 +165,9 @@ The codes in a calendar are checked against 3 registry snapshots (currencies, co
 
 Some things change on days when nobody pushes. Every day, a workflow repeats the checks that depend on the date,
 audits the dependencies, looks for a sibling registry whose newer release has different codes, and compares the
-newest release with its manifest. Every week, another one tries the recurrence rules on many random examples. When a
-scheduled check fails, it opens an issue.
+newest release with its manifest. Every week, another one tries the recurrence rules on many random examples, and a third
+one compares the calendars again with the reference libraries, also with their newest versions. When a scheduled check
+fails, it opens an issue.
 
 To run the gate, with Python 3.12:
 
@@ -182,7 +185,8 @@ One check compares the snapshots with their pinned tags and needs the network. T
 - There is a wrapper for Python only, and no export. It says whether a day is a business day and counts business days;
   it does not move a date to the next one yet.
 - There are no operating hours and no cut-offs, only days.
-- No calendar has been compared with a second source yet, such as another registry of calendars.
+- Every calendar is compared with reference libraries, and that proves little for the years that no authority has
+  published: both sides then apply the same rules. [The comparison](docs/DIVERGENCE.md) says what it can show.
 - The years after an authority's list come from its standing rules. A rule cannot know a holiday created later.
 - The years of a city after its list are predicted, which is weaker still. A proclamation can move a holiday of
   London. For Tokyo, the days of the two equinoxes are announced one year ahead, and a law can move a holiday.

@@ -173,6 +173,7 @@ def test_the_work_of_a_person_keeps_its_bytes(tree: Path) -> None:
         (tree / "calendars" / path.name).write_bytes(path.read_bytes())
     for path in (ROOT / "tests/ground_truth").iterdir():
         (tree / "tests/ground_truth" / path.name).write_bytes(path.read_bytes())
+    compare(tree, *read(ROOT / COMPARISONS)["comparisons"])
     before = {path: path.read_text(encoding="utf-8") for path in (tree / "calendars").iterdir()}
     assert run(tree, "--date", "2050-03-01", "--all") == 0
     for path, old in before.items():
@@ -253,4 +254,6 @@ def test_a_library_that_is_there_twice_exits_1(tree: Path) -> None:
 
 def test_repository_is_derived() -> None:
     assert main(["--check"]) == 0
-    assert "S3" in read(ROOT / COMPARISONS)["comment"]
+    compared = read(ROOT / COMPARISONS)["comparisons"]
+    assert {entry["calendar_id"] for entry in compared} == {
+        path.stem for path in (ROOT / "calendars").glob("*.json")}

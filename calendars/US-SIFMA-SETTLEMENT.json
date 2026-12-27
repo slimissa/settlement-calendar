@@ -505,10 +505,10 @@
   "cutoffs": [],
   "fetcher_status": "none",
   "verification": {
-    "class": "single_source",
-    "basis": "curated",
+    "class": "reference_compared",
+    "basis": "divergence_report",
     "last_checked": "2026-12-27",
-    "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand.",
+    "reference_note": "The dates are compared with QuantLib 1.44.1 and holidays 0.111. That does not say that they agree.",
     "coverage": {
       "from": "2025-01-01",
       "to": "2028-12-31",

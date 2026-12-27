@@ -163,7 +163,7 @@ def test_the_contract_has_every_class_and_every_check() -> None:
     assert sorted(row[0].strip("`") for row in table) == sorted(classes)
     assert "**`last_checked` is not the day a source was read.**" in CONTRACT.split("\n## ")[0]
     named = [row[0].strip("`").split()[0] for row in rows(section(CONTRACT, "## What is checked"))]
-    assert all((ROOT / "tools" / name).is_file() for name in named) and len(named) == 5
+    assert all((ROOT / "tools" / name).is_file() for name in named) and len(named) == 6
     outcomes = rows(section(CONTRACT, "## How to read a source again"))
     assert [row[0] for row in outcomes] == [
         "Nothing changed", "A doubt is settled", "A date moved", "A new year was published"]

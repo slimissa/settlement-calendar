@@ -5,7 +5,13 @@
     {"file": "tools/divergence.py", "contains": "def compare_all"},
     {"file": "constraints-divergence.txt", "contains": "quantlib=="},
     {"file": "docs/DIVERGENCE.md", "absent": "Without a verdict"},
-    {"file": "docs/DIVERGENCE.md", "contains": "**Agreement is not proof.**"}
+    {"file": "docs/DIVERGENCE.md", "contains": "**Agreement is not proof.**"},
+    {"file": "tools/check_divergence.py", "contains": "def broken_condition"},
+    {"file": "tools/sentinel_gates.json", "contains": "\"check_divergence\""},
+    {"file": ".github/workflows/divergence.yml", "contains": "tools/divergence.py --newest"},
+    {"file": "docs/facts.json", "contains": "\"reference_compared\": 12"},
+    {"file": "tools/gen_registry_release.py", "contains": "\"docs/DIVERGENCE.md\": None"},
+    {"file": "docs/VERIFICATION_CONTRACT.md", "contains": "**Run `make divergence`.**"}
   ],
   "0.4.0": [
     {"file": "docs/decisions/0009-tunisia.md", "contains": "### D54"},

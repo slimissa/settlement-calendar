@@ -67,9 +67,9 @@ Ask how a calendar is verified. That is about the calendar, and `evidence` is ab
 ```python
 >>> verification = registry.calendar("EUTA").verification
 >>> verification.verification_class, verification.basis
-('single_source', 'curated')
+('reference_compared', 'divergence_report')
 >>> verification.note
-'No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand.'
+'The dates are compared with QuantLib 1.44.1 and holidays 0.111. That does not say that they agree.'
 
 ```
 

@@ -17,11 +17,13 @@ WORKFLOWS = {path.name: path.read_text(encoding="utf-8") for path in sorted(FOLD
 VALIDATE = WORKFLOWS["validate.yml"]
 SCHEDULED = WORKFLOWS["scheduled-checks.yml"]
 WEEKLY = WORKFLOWS["property-tests.yml"]
+DIVERGENCE = WORKFLOWS["divergence.yml"]
 MAKEFILE = (ROOT / "Makefile").read_text(encoding="utf-8")
 INSTALL = "python3 -m pip install -r requirements-dev.txt -c constraints.txt"
 AUDIT = [
     "python3 -m pip install pip-audit==2.10.1",
     "python3 -m pip_audit --strict -r requirements-dev.txt -r constraints.txt",
+    "python3 -m pip_audit --strict -r constraints-divergence.txt",
 ]
 # Programs in tools/ that are imported and never run.
 LIBRARIES = {"built_format.py", "common.py", "predict.py", "recurrence.py"}
@@ -131,6 +133,17 @@ def test_the_weekly_workflow_runs_the_property_tests() -> None:
     assert '\non:\n  schedule:\n    - cron: "41 4 * * 2"\n  workflow_dispatch:\n\n' in WEEKLY
 
 
+def test_the_weekly_comparison_writes_nothing() -> None:
+    """D59. The first job repeats the committed comparison, and the second tries the newest versions."""
+    assert set(jobs(DIVERGENCE)) == {"pinned", "newest", "report"}
+    assert commands(jobs(DIVERGENCE)["pinned"]) == ["make divergence", "git diff --exit-code"]
+    assert commands(jobs(DIVERGENCE)["newest"]) == [
+        "python3 -m pip install --upgrade QuantLib holidays", "python3 tools/divergence.py --newest"]
+    assert '\non:\n  schedule:\n    - cron: "29 4 * * 1"\n  workflow_dispatch:\n\n' in DIVERGENCE
+    assert "pull" not in DIVERGENCE and "git push" not in DIVERGENCE
+    assert all("tools/divergence.py" not in text for text in (VALIDATE, SCHEDULED, WEEKLY))
+
+
 def test_only_validate_runs_on_a_push() -> None:
     """scripts/release.sh polls validate.yml alone (E6)."""
     on_push = [name for name, text in WORKFLOWS.items()
@@ -186,6 +199,7 @@ def test_nothing_hides_an_exit_code() -> None:
 REPORTS = {
     "scheduled-checks.yml": ("Scheduled checks failing", "The daily checks"),
     "property-tests.yml": ("Property tests failing", "The weekly property tests"),
+    "divergence.yml": ("Divergence checks failing", "The weekly comparison with reference libraries"),
 }
 RUN_URL = "https://example.org/run/1"
 FAKE_GH = """#!/usr/bin/env bash
@@ -221,10 +235,13 @@ def test_report_runs_after_a_scheduled_failure_and_writes_issues_only(name: str)
 
 
 def test_the_report_jobs_differ_only_in_their_words() -> None:
-    first, second = (jobs(WORKFLOWS[name])["report"].split("\n", 1)[1] for name in REPORTS)
-    for old, new in zip(*REPORTS.values(), strict=True):
-        first = first.replace(old, new)
-    assert first == second
+    texts = set()
+    for name, words in REPORTS.items():
+        text = jobs(WORKFLOWS[name])["report"].split("\n", 1)[1]
+        for number, word in enumerate(words):
+            text = text.replace(word, f"<{number}>")
+        texts.add(text)
+    assert len(texts) == 1
 
 
 def run_report(folder: Path, name: str, issues: str, list_exit: int = 0) -> tuple[int, list[str]]:

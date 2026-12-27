@@ -22,12 +22,15 @@ What they do not say:
 
 - They are kinds of evidence, not a ranking.
 - `single_source` does not mean that a calendar has one document. It can cite several, all read by a person.
-- `reference_compared` says that somebody looked, not that the two agree. A library can be wrong too.
+- `reference_compared` says that somebody looked, not that the two agree. A library can be wrong too. When they agree on a
+  year that no authority has published, both apply the same rule, and that proves nothing. [DIVERGENCE.md](DIVERGENCE.md)
+  has every disagreement, and says what the comparison cannot prove.
 - `ci_unreachable` hides a comparison, if there is one.
 - No class says that a date is right. Read the source that the date cites.
 
 `basis` names what the class rests on, and `reference_note` says it in a sentence. For a `single_source` calendar the note
-names the years whose closed weekdays were also typed by hand from the authority's page, apart from the calendar.
+names the years whose closed weekdays were also typed by hand from the authority's page, apart from the calendar. For a
+`reference_compared` calendar it names the libraries.
 
 ## Class and evidence
 
@@ -47,6 +50,7 @@ A calendar of any class can hold published dates and predicted ones. To decide w
 | --- | --- |
 | `derive_verification.py --check` | a class, a basis or a note is not what it computes |
 | `check_verification.py` | a calendar says something of its sources that its dates contradict: the eight rules K1 to K8 of ADR 0008, with K4 and K8 as [ADR 0009](decisions/0009-tunisia.md) widens them |
+| `check_divergence.py` | a disagreement with a library has no verdict, or the dates are no longer those that were compared (D58, in [ADR 0010](decisions/0010-divergence.md)) |
 | `check_stale_verifications.py` | a document that still speaks for the future was last read more than 549 days ago |
 | `check_recheck_dates.py` | the day by which a doubt must be looked at again has passed |
 | `check_expiring_sources.py` | no document of a calendar speaks for today |
@@ -75,8 +79,9 @@ The last three also run every day, and open an issue when they fail. Each prints
 3. **Change the fields** of the outcome below. In every outcome, `checked_on` becomes the day you read the document,
    **everywhere its URL stands**: in the dates, the rules, the weekend and the coverage of every calendar that cites it.
    `check_verification.py` names a place that you missed.
-4. **Regenerate and run the gate,** as [CONTRIBUTING.md](../CONTRIBUTING.md) says. A ground truth is never corrected from a
-   calendar: read the page.
+4. **Regenerate and run the gate,** as [CONTRIBUTING.md](../CONTRIBUTING.md#regenerate) says. It starts with
+   `make divergence`, because a date that changed is not the one that was compared. A ground truth is never corrected from
+   a calendar: read the page.
 
 | Outcome | What else changes |
 | --- | --- |
@@ -103,13 +108,22 @@ each feast says when.
 | Mawlid | 12 August | none: 14 August is a Saturday, and 13 August is closed in any case |
 
 1. **By that day, read both lists again,** the exchange's and the depository's: an authority may have corrected its dates.
-   Change `checked_on` everywhere.
+   Change `checked_on` everywhere, also in `docs/divergence_triage.json`.
 2. **After the feast, take two bulletins of the exchange,** the last one before it and the first one after it. The difference
    of their numbers is the number of sessions. Weekdays without a session were closed.
 3. **Settle each day.** A day that was closed becomes `published` and loses its `recheck_date`. Its bulletins become documents
    of the span. A day that turned out to be open loses its entry. Take the settled days out of `unconfirmed`, and leave a
-   disagreement between the lists in `contradicted_by`.
+   disagreement between the lists in `contradicted_by`. The `recheck_date` of the span moves to that of the next feast in it.
 4. **For the Islamic New Year,** 6 and 7 June are a span of their own. Once 7 June is known, that span becomes `published`. If
    7 June was closed, type it as a closure.
 5. If the proof is not there yet on the `recheck_date`, move the date to the first working day after the feast.
-6. Correct the ground truth from the pages, never from the calendar. Then regenerate and run the gate, as above.
+6. **Correct the ground truth** in `tests/ground_truth/` from the pages, never from the calendar: the closed weekdays, and the
+   evidence of each.
+7. **Correct what repeats the days in words:** the `note` of the calendar, [source notes](source-notes.md), the limitations in
+   [README.md](../README.md), and `tests/test_tn_sgmt_closures.py`, which has the answer of each disputed day.
+8. **Run `make divergence`.** The library may now disagree on another day, or agree where it did not. It names each verdict
+   that is missing, and each one in `docs/divergence_triage.json` that is no longer needed. Write or remove them, and run it
+   again until it passes. A day that is settled can no longer be `unpublished`: `python3 tools/check_divergence.py` says
+   which verdict must change, most often to `library_error`, with the bulletins as its sources.
+9. **Regenerate and run the gate,** [as CONTRIBUTING.md says](../CONTRIBUTING.md#regenerate). Say in `CHANGELOG.md` which
+   answer changed.
