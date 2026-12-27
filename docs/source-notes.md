@@ -180,6 +180,55 @@ New Year's Day would stay closed. Both pages were read on 2026-12-24.
 **`GB-CHAPS` ends on 2028-12-31**, and a question about a later day raises an error (D4, D28). The paper is a proposal,
 so no later day is recorded, open or closed.
 
+## Tunisia: two lists for 2027, and the numbers of the bulletins
+
+The Central Bank's [page on payment systems](https://www.bct.gov.tn/bct/siteprod/page.jsp?id=96), section 7, says that the
+normal hours of SGMT are its own working hours, Monday to Friday. No list of its holidays was found. An
+[order of 12 January 2016](https://www.cmf.tn/sites/default/files/pdfs/reglementation/textes-reference/reglement%20_TC_fr.pdf),
+article 37, says that the business days of the central securities depository coincide with those of the exchange and of the
+Central Bank, and that the depository publishes the holidays of the next year on its site. All the pages of this section were
+read on 2026-12-27.
+
+**For 2027 the two lists disagree on both Eids:**
+
+| Holiday | [Tunis Stock Exchange](https://tunis-stockexchange.com/en/jours-feries) | [Tunisie Clearing](https://www.tunisieclearing.com/tc/fr/jours-feries), the depository | `TN-SGMT` |
+| --- | --- | --- | --- |
+| Eid al-Fitr, marked | 9, 10 and 11 March | 10, 11 and 12 March | 10 and 11 `tentative`, 9 and 12 `unconfirmed` |
+| Eid al-Adha, marked | 16 and 17 May | 17 and 18 May | 17 `tentative`, 16 and 18 `unconfirmed` |
+| Islamic New Year, marked | 6 June | 6 June | `tentative` |
+| Mawlid, marked | 14 August | 14 August | `tentative` |
+| 1 January, 20 March, 9 April, 1 May, 25 July, 13 August, 15 October, 17 December | The same | The same | `published` |
+
+- **The mark differs.** The exchange writes that these days depend on the lunar calendar. The depository writes that they
+  await confirmation by the authorities.
+- **Two labels look like leftovers of 2026.** The exchange calls 20 March 2027 "Independence Day, Eid al-Fitr", as it did in
+  2026, when both fell on that day. The depository calls 6 June 2027 the New Year of 1448, the year that began in June 2026.
+- **7 June 2027 is a Monday.** If the Islamic New Year moves by one day, it closes. It is open, with the evidence
+  `predicted`.
+
+**For 2026 the exchange's list was read
+[as captured on 14 May 2026](https://web.archive.org/web/20260514231213/https://tunis-stockexchange.com/en/jours-feries).** It
+marks the feasts too. The exchange numbers its daily bulletins by session, so the numbers count the days on which it
+worked:
+
+| Bulletin | Number | Sessions since the one before | Weekdays | Closed |
+| --- | --- | --- | --- | --- |
+| [22 May 2026](https://tunis-stockexchange.com/sites/default/files/2026-05/Bull20260522.pdf) | 8845 | | | |
+| [29 May 2026](https://tunis-stockexchange.com/sites/default/files/2026-05/Bull20260529.pdf) | 8848 | 3 | 5 | 27 and 28 May |
+| [17 June 2026](https://tunis-stockexchange.com/sites/default/files/2026-06/Bull20260617.pdf) | 8860 | 12 | 13 | 16 June |
+| [30 July 2026](https://tunis-stockexchange.com/sites/default/files/2026-07/Bull20260730.pdf) | 8891 | 31 | 31 | none |
+| [26 August 2026](https://tunis-stockexchange.com/sites/default/files/2026-08/Bull20260826-1.pdf) | 8908 | 17 | 19 | 13 and 25 August |
+
+The numbers say how many weekdays had no session. The list says which. The bulletin of 17 June also repeats a notice: in
+the week of 15 to 19 June, only the day of the New Year, announced by the Mufti, is not a working day.
+
+**What would settle each doubt:**
+
+| Doubt | What settles it |
+| --- | --- |
+| The feasts of 2027 | The announcement of the feast, then the numbers of the bulletins after it. [The verification contract](VERIFICATION_CONTRACT.md#how-to-confirm-a-feast) says how |
+| 21 and 22 March 2026 | A bulletin from before 20 March 2026. With it, the numbers would show that Thursday 19 and Monday 23 March were working days, so that the feast did not move. No answer depends on it, because both days are a weekend |
+
 ## New York: banks may close, and none has to
 
 The Department of Financial Services lists the days on which banks may be closed, one page a year. The pages for

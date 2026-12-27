@@ -1,0 +1,28 @@
+{
+  "source": [
+    {"document": "Q25", "file": "q25.pdf", "url": "https://web.archive.org/web/20260514231213/https://tunis-stockexchange.com/en/jours-feries"},
+    {"document": "Q27", "file": "q27.pdf", "url": "https://tunis-stockexchange.com/sites/default/files/2026-05/Bull20260522.pdf"},
+    {"document": "Q30", "file": "q30.pdf", "url": "https://tunis-stockexchange.com/sites/default/files/2026-05/Bull20260529.pdf"},
+    {"document": "Q31", "file": "q31.pdf", "url": "https://tunis-stockexchange.com/sites/default/files/2026-06/Bull20260617.pdf"},
+    {"document": "Q28", "file": "q28.pdf", "url": "https://tunis-stockexchange.com/sites/default/files/2026-07/Bull20260730.pdf"},
+    {"document": "Q32", "file": "q32.pdf", "url": "https://tunis-stockexchange.com/sites/default/files/2026-08/Bull20260826-1.pdf"}
+  ],
+  "closed_weekdays": [
+    "2026-01-01", "2026-03-20", "2026-04-09", "2026-05-01", "2026-05-27", "2026-05-28", "2026-06-16",
+    "2026-08-13", "2026-08-25", "2026-10-15", "2026-12-17"
+  ],
+  "evidence": {
+    "2026-01-01": "published",
+    "2026-03-20": "published",
+    "2026-04-09": "published",
+    "2026-05-01": "published",
+    "2026-05-27": "published",
+    "2026-05-28": "published",
+    "2026-06-16": "published",
+    "2026-08-13": "published",
+    "2026-08-25": "published",
+    "2026-10-15": "published",
+    "2026-12-17": "published"
+  },
+  "early_closes": []
+}

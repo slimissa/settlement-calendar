@@ -1,0 +1,24 @@
+{
+  "source": [
+    {"document": "Q24", "file": "q24.pdf", "url": "https://tunis-stockexchange.com/en/jours-feries"},
+    {"document": "Q29", "file": "q29.pdf", "url": "https://www.tunisieclearing.com/tc/fr/jours-feries"}
+  ],
+  "closed_weekdays": [
+    "2027-01-01", "2027-03-09", "2027-03-10", "2027-03-11", "2027-03-12", "2027-04-09", "2027-05-17",
+    "2027-05-18", "2027-08-13", "2027-10-15", "2027-12-17"
+  ],
+  "evidence": {
+    "2027-01-01": "published",
+    "2027-03-09": "unconfirmed",
+    "2027-03-10": "tentative",
+    "2027-03-11": "tentative",
+    "2027-03-12": "unconfirmed",
+    "2027-04-09": "published",
+    "2027-05-17": "tentative",
+    "2027-05-18": "unconfirmed",
+    "2027-08-13": "published",
+    "2027-10-15": "published",
+    "2027-12-17": "published"
+  },
+  "early_closes": []
+}

@@ -3768,7 +3768,7 @@
           "to": "2099-12-31"
         },
         "hours": [],
-        "last_checked": "2026-12-26",
+        "last_checked": "2026-12-27",
         "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
       },
       "weekend": [
@@ -4113,7 +4113,7 @@
           "to": "2028-12-31"
         },
         "hours": [],
-        "last_checked": "2026-12-26",
+        "last_checked": "2026-12-27",
         "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
       },
       "weekend": [
@@ -11281,7 +11281,7 @@
           "to": "2099-12-31"
         },
         "hours": [],
-        "last_checked": "2026-12-26",
+        "last_checked": "2026-12-27",
         "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
       },
       "weekend": [
@@ -29663,7 +29663,7 @@
           "to": "2099-12-31"
         },
         "hours": [],
-        "last_checked": "2026-12-26",
+        "last_checked": "2026-12-27",
         "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
       },
       "weekend": [
@@ -48055,7 +48055,7 @@
           "to": "2099-12-31"
         },
         "hours": [],
-        "last_checked": "2026-12-26",
+        "last_checked": "2026-12-27",
         "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
       },
       "weekend": [
@@ -54496,13 +54496,525 @@
           "to": "2099-12-31"
         },
         "hours": [],
-        "last_checked": "2026-12-26",
+        "last_checked": "2026-12-27",
         "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
       },
       "weekend": [
         {
           "effective_from": "2025-01-01",
           "source": "sa9b45c4d",
+          "weekend_days": [
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "ad_hoc_closures": [],
+      "authority": {
+        "lei": null,
+        "mic": null,
+        "name": "Banque Centrale de Tunisie"
+      },
+      "calendar_id": "TN-SGMT",
+      "closures": [
+        {
+          "date": "2026-01-01",
+          "evidence": "published",
+          "name": "New Year's Day",
+          "predicted": false,
+          "source": "s41ebc1d3",
+          "status": "closed"
+        },
+        {
+          "date": "2026-03-20",
+          "evidence": "published",
+          "name": "Independence Day, Eid al-Fitr",
+          "predicted": false,
+          "source": "s41ebc1d3",
+          "status": "closed"
+        },
+        {
+          "date": "2026-03-21",
+          "evidence": "unconfirmed",
+          "name": "Eid al-Fitr",
+          "predicted": false,
+          "recheck_date": "2027-03-09",
+          "source": "s41ebc1d3",
+          "status": "closed"
+        },
+        {
+          "date": "2026-03-22",
+          "evidence": "unconfirmed",
+          "name": "Eid al-Fitr",
+          "predicted": false,
+          "recheck_date": "2027-03-09",
+          "source": "s41ebc1d3",
+          "status": "closed"
+        },
+        {
+          "date": "2026-04-09",
+          "evidence": "published",
+          "name": "Martyrs' Day",
+          "predicted": false,
+          "source": "s41ebc1d3",
+          "status": "closed"
+        },
+        {
+          "date": "2026-05-01",
+          "evidence": "published",
+          "name": "Labour Day",
+          "predicted": false,
+          "source": "s41ebc1d3",
+          "status": "closed"
+        },
+        {
+          "date": "2026-05-27",
+          "evidence": "published",
+          "name": "Eid al-Adha",
+          "predicted": false,
+          "source": "s41ebc1d3",
+          "status": "closed"
+        },
+        {
+          "date": "2026-05-28",
+          "evidence": "published",
+          "name": "Eid al-Adha",
+          "predicted": false,
+          "source": "s41ebc1d3",
+          "status": "closed"
+        },
+        {
+          "date": "2026-06-16",
+          "evidence": "published",
+          "name": "Islamic New Year",
+          "predicted": false,
+          "source": "s41ebc1d3",
+          "status": "closed"
+        },
+        {
+          "date": "2026-07-25",
+          "evidence": "published",
+          "name": "Republic Day",
+          "predicted": false,
+          "source": "s41ebc1d3",
+          "status": "closed"
+        },
+        {
+          "date": "2026-08-13",
+          "evidence": "published",
+          "name": "Women's Day",
+          "predicted": false,
+          "source": "s41ebc1d3",
+          "status": "closed"
+        },
+        {
+          "date": "2026-08-25",
+          "evidence": "published",
+          "name": "Mawlid al-Nabawi (Prophet's Birthday)",
+          "predicted": false,
+          "source": "s41ebc1d3",
+          "status": "closed"
+        },
+        {
+          "date": "2026-10-15",
+          "evidence": "published",
+          "name": "Evacuation Day",
+          "predicted": false,
+          "source": "s41ebc1d3",
+          "status": "closed"
+        },
+        {
+          "date": "2026-12-17",
+          "evidence": "published",
+          "name": "Revolution and Youth Day",
+          "predicted": false,
+          "source": "s41ebc1d3",
+          "status": "closed"
+        },
+        {
+          "date": "2027-01-01",
+          "evidence": "published",
+          "name": "New Year's Day",
+          "predicted": false,
+          "source": "s1cdcf06a",
+          "status": "closed"
+        },
+        {
+          "date": "2027-03-09",
+          "evidence": "unconfirmed",
+          "name": "Eid al-Fitr",
+          "predicted": false,
+          "recheck_date": "2027-03-09",
+          "source": "s15f36d55",
+          "status": "closed"
+        },
+        {
+          "date": "2027-03-10",
+          "evidence": "tentative",
+          "name": "Eid al-Fitr",
+          "predicted": false,
+          "recheck_date": "2027-03-09",
+          "source": "s1cdcf06a",
+          "status": "closed"
+        },
+        {
+          "date": "2027-03-11",
+          "evidence": "tentative",
+          "name": "Eid al-Fitr",
+          "predicted": false,
+          "recheck_date": "2027-03-09",
+          "source": "s1cdcf06a",
+          "status": "closed"
+        },
+        {
+          "date": "2027-03-12",
+          "evidence": "unconfirmed",
+          "name": "Eid al-Fitr",
+          "predicted": false,
+          "recheck_date": "2027-03-09",
+          "source": "s1cdcf06a",
+          "status": "closed"
+        },
+        {
+          "date": "2027-03-20",
+          "evidence": "published",
+          "name": "Independence Day",
+          "predicted": false,
+          "source": "s1cdcf06a",
+          "status": "closed"
+        },
+        {
+          "date": "2027-04-09",
+          "evidence": "published",
+          "name": "Martyrs' Day",
+          "predicted": false,
+          "source": "s1cdcf06a",
+          "status": "closed"
+        },
+        {
+          "date": "2027-05-01",
+          "evidence": "published",
+          "name": "Labour Day",
+          "predicted": false,
+          "source": "s1cdcf06a",
+          "status": "closed"
+        },
+        {
+          "date": "2027-05-16",
+          "evidence": "unconfirmed",
+          "name": "Eid al-Adha",
+          "predicted": false,
+          "recheck_date": "2027-05-13",
+          "source": "s15f36d55",
+          "status": "closed"
+        },
+        {
+          "date": "2027-05-17",
+          "evidence": "tentative",
+          "name": "Eid al-Adha",
+          "predicted": false,
+          "recheck_date": "2027-05-13",
+          "source": "s1cdcf06a",
+          "status": "closed"
+        },
+        {
+          "date": "2027-05-18",
+          "evidence": "unconfirmed",
+          "name": "Eid al-Adha",
+          "predicted": false,
+          "recheck_date": "2027-05-13",
+          "source": "s1cdcf06a",
+          "status": "closed"
+        },
+        {
+          "date": "2027-06-06",
+          "evidence": "tentative",
+          "name": "Islamic New Year",
+          "predicted": false,
+          "recheck_date": "2027-06-07",
+          "source": "s1cdcf06a",
+          "status": "closed"
+        },
+        {
+          "date": "2027-07-25",
+          "evidence": "published",
+          "name": "Republic Day",
+          "predicted": false,
+          "source": "s1cdcf06a",
+          "status": "closed"
+        },
+        {
+          "date": "2027-08-13",
+          "evidence": "published",
+          "name": "Women's Day",
+          "predicted": false,
+          "source": "s1cdcf06a",
+          "status": "closed"
+        },
+        {
+          "date": "2027-08-14",
+          "evidence": "tentative",
+          "name": "Mawlid al-Nabawi (Prophet's Birthday)",
+          "predicted": false,
+          "recheck_date": "2027-08-12",
+          "source": "s1cdcf06a",
+          "status": "closed"
+        },
+        {
+          "date": "2027-10-15",
+          "evidence": "published",
+          "name": "Evacuation Day",
+          "predicted": false,
+          "source": "s1cdcf06a",
+          "status": "closed"
+        },
+        {
+          "date": "2027-12-17",
+          "evidence": "published",
+          "name": "Revolution and Youth Day",
+          "predicted": false,
+          "source": "s1cdcf06a",
+          "status": "closed"
+        }
+      ],
+      "country_code": "TN",
+      "currencies": [
+        "TND"
+      ],
+      "cutoffs": [],
+      "early_closes": [],
+      "fetcher_status": "none",
+      "fpml_business_center": null,
+      "generation_range": [
+        "2026-01-01",
+        "2027-12-31"
+      ],
+      "kind": "payment_system",
+      "name": "SGMT operating days",
+      "note": "Days on which SGMT, the large-value payment system of the Central Bank of Tunisia, does not run (ADR 0009). No list published by the Central Bank was found. Its page says that the normal hours of SGMT are its own working hours, Monday to Friday. An order of 12 January 2016, article 37, says that the business days of the central securities depository coincide with those of the Tunis Stock Exchange and of the Central Bank. So the dates come from the lists of these two. For 2027 the lists disagree on both Eids. The exchange has 9, 10 and 11 March, and 16 and 17 May. The depository has 10, 11 and 12 March, and 17 and 18 May. A day that both name is tentative, and a day that only one names is unconfirmed. All of them count as closed until the feasts are confirmed. 7 June 2027 is open, and doubtful: if the Islamic New Year moves by one day, it closes. For 2026, the numbers of the exchange's daily bulletins prove the closures of 27 and 28 May, 16 June and 25 August. 21 and 22 March 2026 are a weekend, so no bulletin can prove them. A holiday on a weekend has no substitute day, because no list gives one.",
+      "operating_hours": [],
+      "reasons": {},
+      "rules": [],
+      "sources": {
+        "s15f36d55": {
+          "checked_on": "2026-12-27",
+          "source_title": "Holidays (2027)",
+          "source_url": "https://tunis-stockexchange.com/en/jours-feries"
+        },
+        "s1cdcf06a": {
+          "checked_on": "2026-12-27",
+          "source_title": "Jours fériés (Holidays 2027)",
+          "source_url": "https://www.tunisieclearing.com/tc/fr/jours-feries"
+        },
+        "s41ebc1d3": {
+          "checked_on": "2026-12-27",
+          "source_title": "Holidays (2026), as captured on 2026-05-14",
+          "source_url": "https://web.archive.org/web/20260514231213/https://tunis-stockexchange.com/en/jours-feries"
+        },
+        "s8120f743": {
+          "checked_on": "2026-12-27",
+          "source_title": "Systèmes de paiement (Payment systems)",
+          "source_url": "https://www.bct.gov.tn/bct/siteprod/page.jsp?id=96"
+        }
+      },
+      "special_openings": [],
+      "timezone": "Africa/Tunis",
+      "verification": {
+        "basis": "curated",
+        "class": "single_source",
+        "coverage": {
+          "from": "2026-01-01",
+          "sources": [
+            {
+              "contradicted_by": [],
+              "documents": [
+                {
+                  "checked_on": "2026-12-27",
+                  "covers_to": "2027-12-31",
+                  "source_title": "Systèmes de paiement (Payment systems)",
+                  "source_url": "https://www.bct.gov.tn/bct/siteprod/page.jsp?id=96"
+                },
+                {
+                  "checked_on": "2026-12-27",
+                  "covers_to": "2027-12-31",
+                  "source_title": "Arrêté du ministre des finances du 12 janvier 2016 (Order on the rules of the central securities depository)",
+                  "source_url": "https://www.cmf.tn/sites/default/files/pdfs/reglementation/textes-reference/reglement%20_TC_fr.pdf"
+                },
+                {
+                  "checked_on": "2026-12-27",
+                  "covers_to": "2026-12-31",
+                  "source_title": "Holidays (2026), as captured on 2026-05-14",
+                  "source_url": "https://web.archive.org/web/20260514231213/https://tunis-stockexchange.com/en/jours-feries"
+                },
+                {
+                  "checked_on": "2026-12-27",
+                  "covers_to": "2026-05-22",
+                  "source_title": "Bulletin Officiel no. 8845",
+                  "source_url": "https://tunis-stockexchange.com/sites/default/files/2026-05/Bull20260522.pdf"
+                },
+                {
+                  "checked_on": "2026-12-27",
+                  "covers_to": "2026-05-29",
+                  "source_title": "Bulletin Officiel no. 8848",
+                  "source_url": "https://tunis-stockexchange.com/sites/default/files/2026-05/Bull20260529.pdf"
+                },
+                {
+                  "checked_on": "2026-12-27",
+                  "covers_to": "2026-06-17",
+                  "source_title": "Bulletin Officiel no. 8860",
+                  "source_url": "https://tunis-stockexchange.com/sites/default/files/2026-06/Bull20260617.pdf"
+                },
+                {
+                  "checked_on": "2026-12-27",
+                  "covers_to": "2026-07-30",
+                  "source_title": "Bulletin Officiel no. 8891",
+                  "source_url": "https://tunis-stockexchange.com/sites/default/files/2026-07/Bull20260730.pdf"
+                },
+                {
+                  "checked_on": "2026-12-27",
+                  "covers_to": "2026-08-26",
+                  "source_title": "Bulletin Officiel no. 8908",
+                  "source_url": "https://tunis-stockexchange.com/sites/default/files/2026-08/Bull20260826-1.pdf"
+                }
+              ],
+              "evidence": "published",
+              "from": "2026-01-01",
+              "recheck_date": "2027-03-09",
+              "source": "The exchange's list for 2026, and its bulletins",
+              "to": "2026-12-31",
+              "unconfirmed": [
+                "2026-03-21",
+                "2026-03-22"
+              ]
+            },
+            {
+              "contradicted_by": [
+                "2027-03-09",
+                "2027-03-12",
+                "2027-05-16",
+                "2027-05-18"
+              ],
+              "documents": [
+                {
+                  "checked_on": "2026-12-27",
+                  "covers_to": "2027-12-31",
+                  "source_title": "Systèmes de paiement (Payment systems)",
+                  "source_url": "https://www.bct.gov.tn/bct/siteprod/page.jsp?id=96"
+                },
+                {
+                  "checked_on": "2026-12-27",
+                  "covers_to": "2027-12-31",
+                  "source_title": "Arrêté du ministre des finances du 12 janvier 2016 (Order on the rules of the central securities depository)",
+                  "source_url": "https://www.cmf.tn/sites/default/files/pdfs/reglementation/textes-reference/reglement%20_TC_fr.pdf"
+                },
+                {
+                  "checked_on": "2026-12-27",
+                  "covers_to": "2027-12-31",
+                  "source_title": "Jours fériés (Holidays 2027)",
+                  "source_url": "https://www.tunisieclearing.com/tc/fr/jours-feries"
+                },
+                {
+                  "checked_on": "2026-12-27",
+                  "covers_to": "2027-12-31",
+                  "source_title": "Holidays (2027)",
+                  "source_url": "https://tunis-stockexchange.com/en/jours-feries"
+                }
+              ],
+              "evidence": "published",
+              "from": "2027-01-01",
+              "recheck_date": "2027-03-09",
+              "source": "The lists of the depository and of the exchange for 2027",
+              "to": "2027-06-05",
+              "unconfirmed": [
+                "2027-03-09",
+                "2027-03-12",
+                "2027-05-16",
+                "2027-05-18"
+              ]
+            },
+            {
+              "contradicted_by": [],
+              "documents": [
+                {
+                  "checked_on": "2026-12-27",
+                  "covers_to": "2027-12-31",
+                  "source_title": "Systèmes de paiement (Payment systems)",
+                  "source_url": "https://www.bct.gov.tn/bct/siteprod/page.jsp?id=96"
+                },
+                {
+                  "checked_on": "2026-12-27",
+                  "covers_to": "2027-12-31",
+                  "source_title": "Arrêté du ministre des finances du 12 janvier 2016 (Order on the rules of the central securities depository)",
+                  "source_url": "https://www.cmf.tn/sites/default/files/pdfs/reglementation/textes-reference/reglement%20_TC_fr.pdf"
+                },
+                {
+                  "checked_on": "2026-12-27",
+                  "covers_to": "2027-12-31",
+                  "source_title": "Jours fériés (Holidays 2027)",
+                  "source_url": "https://www.tunisieclearing.com/tc/fr/jours-feries"
+                },
+                {
+                  "checked_on": "2026-12-27",
+                  "covers_to": "2027-12-31",
+                  "source_title": "Holidays (2027)",
+                  "source_url": "https://tunis-stockexchange.com/en/jours-feries"
+                }
+              ],
+              "evidence": "predicted",
+              "from": "2027-06-06",
+              "recheck_date": "2027-06-07",
+              "source": "The lists of the depository and of the exchange for 2027, for a day that awaits the moon",
+              "to": "2027-06-07",
+              "unconfirmed": []
+            },
+            {
+              "contradicted_by": [],
+              "documents": [
+                {
+                  "checked_on": "2026-12-27",
+                  "covers_to": "2027-12-31",
+                  "source_title": "Systèmes de paiement (Payment systems)",
+                  "source_url": "https://www.bct.gov.tn/bct/siteprod/page.jsp?id=96"
+                },
+                {
+                  "checked_on": "2026-12-27",
+                  "covers_to": "2027-12-31",
+                  "source_title": "Arrêté du ministre des finances du 12 janvier 2016 (Order on the rules of the central securities depository)",
+                  "source_url": "https://www.cmf.tn/sites/default/files/pdfs/reglementation/textes-reference/reglement%20_TC_fr.pdf"
+                },
+                {
+                  "checked_on": "2026-12-27",
+                  "covers_to": "2027-12-31",
+                  "source_title": "Jours fériés (Holidays 2027)",
+                  "source_url": "https://www.tunisieclearing.com/tc/fr/jours-feries"
+                },
+                {
+                  "checked_on": "2026-12-27",
+                  "covers_to": "2027-12-31",
+                  "source_title": "Holidays (2027)",
+                  "source_url": "https://tunis-stockexchange.com/en/jours-feries"
+                }
+              ],
+              "evidence": "published",
+              "from": "2027-06-08",
+              "recheck_date": "2027-12-15",
+              "source": "The lists of the depository and of the exchange for 2027",
+              "to": "2027-12-31",
+              "unconfirmed": []
+            }
+          ],
+          "to": "2027-12-31"
+        },
+        "hours": [],
+        "last_checked": "2026-12-27",
+        "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
+      },
+      "weekend": [
+        {
+          "effective_from": "2026-01-01",
+          "source": "s8120f743",
           "weekend_days": [
             5,
             6
@@ -54980,7 +55492,7 @@
           "to": "2027-12-31"
         },
         "hours": [],
-        "last_checked": "2026-12-26",
+        "last_checked": "2026-12-27",
         "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
       },
       "weekend": [
@@ -61421,7 +61933,7 @@
           "to": "2099-12-31"
         },
         "hours": [],
-        "last_checked": "2026-12-26",
+        "last_checked": "2026-12-27",
         "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
       },
       "weekend": [
@@ -61947,7 +62459,7 @@
           "to": "2028-12-31"
         },
         "hours": [],
-        "last_checked": "2026-12-26",
+        "last_checked": "2026-12-27",
         "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
       },
       "weekend": [
@@ -62681,7 +63193,7 @@
           "to": "2028-12-31"
         },
         "hours": [],
-        "last_checked": "2026-12-26",
+        "last_checked": "2026-12-27",
         "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
       },
       "weekend": [
@@ -72603,7 +73115,7 @@
           "to": "2099-12-31"
         },
         "hours": [],
-        "last_checked": "2026-12-26",
+        "last_checked": "2026-12-27",
         "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand."
       },
       "weekend": [

@@ -190,6 +190,8 @@ About 20 calendars in three tiers, ordered by how many conventions in fin-conven
 
 Generation range: 2010 onward for tier 1, to match exchange-calendar's backfill depth; 2025 onward for tiers 2 and 3 until backfilled. \[Guess: confirm per source, since archives may not reach 2010\]
 
+> **Tunisia is no longer deferred.** A consumer needs it, so `TN-SGMT` came with release 0.4.0 ([ADR 0009](decisions/0009-tunisia.md)).
+
 Tunisia (BCT) and other MENA centres are deferred until a consumer needs them. Their FpML codes and published calendars still have to be checked.
 
 ## Phases

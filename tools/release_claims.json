@@ -1,7 +1,12 @@
 {
   "0.4.0": [
     {"file": "docs/decisions/0009-tunisia.md", "contains": "### D54"},
-    {"file": "tools/check_verification.py", "contains": "def k4_entries_cite_their_own_span"}
+    {"file": "tools/check_verification.py", "contains": "def k4_entries_cite_their_own_span"},
+    {"file": "calendars/TN-SGMT.json", "contains": "\"calendar_id\": \"TN-SGMT\""},
+    {"file": "docs/VERIFICATION_CONTRACT.md", "contains": "## How to confirm a feast"},
+    {"file": "docs/source-notes.md", "contains": "## Tunisia: two lists for 2027"},
+    {"file": "docs/facts.json", "contains": "\"single_source\": 12"},
+    {"file": "docs/DESIGN.md", "contains": "Tunisia is no longer deferred"}
   ],
   "0.3.0": [
     {"file": "tools/derive_verification.py", "contains": "def derive"},

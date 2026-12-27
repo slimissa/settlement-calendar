@@ -7,8 +7,8 @@
 A registry of the days on which money and securities can move: the dated operating calendars of payment
 systems, securities settlement systems and market associations, and the bank holidays of a city.
 
-It covers the euro area, Japan, the United Kingdom and the United States, and every date names the document it
-comes from. The data is plain JSON that a schema describes: a package for Python answers questions from it.
+It covers the euro area, Japan, Tunisia, the United Kingdom and the United States, and every date names the
+document it comes from. The data is plain JSON that a schema describes: a package for Python answers questions from it.
 
 ## At a glance
 
@@ -21,9 +21,9 @@ comes from. The data is plain JSON that a schema describes: a package for Python
 | Newest release | 0.3.0 |
 | Schema version | 1.1.0 |
 | Format of the built file | 2.0.0 |
-| Calendars | 11 |
-| Closures | 6639 |
-| [Verification](docs/VERIFICATION_CONTRACT.md) | `reference_compared` 0, `source_verified` 0, `single_source` 11, `ci_unreachable` 0 |
+| Calendars | 12 |
+| Closures | 6670 |
+| [Verification](docs/VERIFICATION_CONTRACT.md) | `reference_compared` 0, `source_verified` 0, `single_source` 12, `ci_unreachable` 0 |
 | Gates | 26 |
 | Vendored sources | FpML 9.4.0, iso10383 1.2.0, iso3166 1.15.8, iso4217 1.9.7, qlf-sentinel 0.0.0 |
 
@@ -35,6 +35,7 @@ comes from. The data is plain JSON that a schema describes: a package for Python
 | [`JP-BOJNET`](calendars/JP-BOJNET.json) | BOJ-NET operating days | Bank of Japan | 2026-01-01 | 2099-12-31 | 2027-12-31 |
 | [`JPTO`](calendars/JPTO.json) | Tokyo bank holidays | Government of Japan | 2026-01-01 | 2099-12-31 | 2027-12-31 |
 | [`NYFD`](calendars/NYFD.json) | Federal Reserve Banks holiday schedule | Federal Reserve Bank of New York | 2025-01-01 | 2099-12-31 | 2030-12-31 |
+| [`TN-SGMT`](calendars/TN-SGMT.json) | SGMT operating days | Banque Centrale de Tunisie | 2026-01-01 | 2027-12-31 | 2027-12-31 |
 | [`US-FEDWIRE-FUNDS`](calendars/US-FEDWIRE-FUNDS.json) | Fedwire Funds Service operating days | Federal Reserve Banks | 2025-01-01 | 2027-12-31 | 2027-12-31 |
 | [`US-FEDWIRE-SECURITIES`](calendars/US-FEDWIRE-SECURITIES.json) | Fedwire Securities Service operating days | Federal Reserve Banks | 2025-01-01 | 2099-12-31 | 2030-12-31 |
 | [`US-SIFMA-SETTLEMENT`](calendars/US-SIFMA-SETTLEMENT.json) | SIFMA U.S. settlement days | Securities Industry and Financial Markets Association | 2025-01-01 | 2028-12-31 | 2028-12-31 |
@@ -177,7 +178,7 @@ One check compares the snapshots with their pinned tags and needs the network. T
 
 ## Known limitations
 
-- Only the euro area, Japan, the United Kingdom and the United States are covered.
+- Only the euro area, Japan, Tunisia, the United Kingdom and the United States are covered.
 - There is a wrapper for Python only, and no export. It says whether a day is a business day and counts business days;
   it does not move a date to the next one yet.
 - There are no operating hours and no cut-offs, only days.
@@ -187,6 +188,9 @@ One check compares the snapshots with their pinned tags and needs the network. T
   London. For Tokyo, the days of the two equinoxes are announced one year ahead, and a law can move a holiday.
 - New York law lets banks close, and never makes them. `USNY` says when they may close and the Reserve Bank does, not
   what one bank decides.
+- For Tunisia there are the days of the payment system SGMT, and no `TNTU`, the bank holidays of Tunis: no text read
+  says on which days the banks close. Two official lists disagree on both Eids of the last year covered. The four disputed
+  days count as closed, and are `unconfirmed`.
 - Some dates are doubtful, because an authority calls them provisional or its documents do not settle the point.
   They are in the data, and flagged. [Source notes](docs/source-notes.md) says which, and why.
 - Fedwire Funds and CHAPS stop early on purpose: their operating days are due to change, or may change, on a date

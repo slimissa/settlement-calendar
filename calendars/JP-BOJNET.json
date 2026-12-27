@@ -451,7 +451,7 @@
   "verification": {
     "class": "single_source",
     "basis": "curated",
-    "last_checked": "2026-12-26",
+    "last_checked": "2026-12-27",
     "reference_note": "No reference library is compared. The closed weekdays of 2026 and 2027 are checked against a ground truth typed by hand.",
     "coverage": {
       "from": "2026-01-01",

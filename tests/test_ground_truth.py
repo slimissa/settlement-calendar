@@ -55,11 +55,12 @@ def differences(calendar: dict[str, Any], year: str, expected: dict[str, Any]) -
 def test_ground_truth_is_well_formed(name: str) -> None:
     data = truth(name)
     year = name.rpartition("_")[2]
-    assert set(data) == {"source", "closed_weekdays", "early_closes"}
+    assert set(data) - {"evidence"} == {"source", "closed_weekdays", "early_closes"}
+    assert list(data.get("evidence", data["closed_weekdays"])) == data["closed_weekdays"]
     assert data["source"]
     for source in data["source"]:
         assert re.fullmatch(r"[PQ]\d+", source["document"]) and source["url"].startswith("https://")
-        assert re.fullmatch(r"e\d+\.pdf", source["file"])
+        assert re.fullmatch(r"[eq]\d+\.pdf", source["file"])
     early = [e["date"] for e in data["early_closes"]]
     for listed in (data["closed_weekdays"], early):
         assert listed == sorted(set(listed))
@@ -72,6 +73,18 @@ def test_built_calendar_matches_the_ground_truth(name: str) -> None:
     identity, _, year = name.rpartition("_")
     if identity in built_calendars():
         assert differences(built_calendars()[identity], year, truth(name)) == []
+
+
+def test_the_evidence_of_each_closed_day_matches_the_ground_truth() -> None:
+    """A file may also say how each day is known, typed by hand from the same pages."""
+    checked = 0
+    for name in NAMES:
+        calendar = built_calendars()[name.rpartition("_")[0]]
+        found = {closure["date"]: closure["evidence"] for closure in calendar["closures"]}
+        for day, evidence in truth(name).get("evidence", {}).items():
+            assert found[day] == evidence, day
+            checked += 1
+    assert checked >= 22
 
 
 def test_every_calendar_has_a_ground_truth() -> None:

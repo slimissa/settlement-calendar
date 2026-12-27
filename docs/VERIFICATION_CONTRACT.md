@@ -89,3 +89,27 @@ When a released answer changes, `CHANGELOG.md` says which day, from what to what
 
 When a reading has something to report beyond these fields, such as two documents that disagree or a page that is gone,
 write it in `docs/verifications/<date>.md`, in a folder that the first such report creates.
+
+## How to confirm a feast
+
+A lunar feast is confirmed a day or two before it, so `TN-SGMT` is read again four times in 2027. The `recheck_date` of
+each feast says when.
+
+| Feast of 2027 | Read again by | Weekdays in doubt |
+| --- | --- | --- |
+| Eid al-Fitr | 9 March | 9 to 12 March |
+| Eid al-Adha | 13 May | 17 and 18 May |
+| Islamic New Year | 7 June | 7 June |
+| Mawlid | 12 August | none: 14 August is a Saturday, and 13 August is closed in any case |
+
+1. **By that day, read both lists again,** the exchange's and the depository's: an authority may have corrected its dates.
+   Change `checked_on` everywhere.
+2. **After the feast, take two bulletins of the exchange,** the last one before it and the first one after it. The difference
+   of their numbers is the number of sessions. Weekdays without a session were closed.
+3. **Settle each day.** A day that was closed becomes `published` and loses its `recheck_date`. Its bulletins become documents
+   of the span. A day that turned out to be open loses its entry. Take the settled days out of `unconfirmed`, and leave a
+   disagreement between the lists in `contradicted_by`.
+4. **For the Islamic New Year,** 6 and 7 June are a span of their own. Once 7 June is known, that span becomes `published`. If
+   7 June was closed, type it as a closure.
+5. If the proof is not there yet on the `recheck_date`, move the date to the first working day after the feast.
+6. Correct the ground truth from the pages, never from the calendar. Then regenerate and run the gate, as above.

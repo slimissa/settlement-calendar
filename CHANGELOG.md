@@ -6,6 +6,15 @@ All notable changes to this registry are listed here. The format follows
 
 ## [Unreleased]
 
+The first calendar for the Tunisian dinar.
+
+### Added
+
+- `TN-SGMT`: the days of SGMT, the large-value payment system of the Central Bank of Tunisia, for 2026 and 2027. Two official
+  lists for 2027 disagree on both Eids. Until the feasts are confirmed, the days that both name are `tentative`, and the
+  four that only one names are `unconfirmed`. All of them count as closed (ADR 0009).
+- `docs/VERIFICATION_CONTRACT.md` says how to confirm a lunar feast.
+
 ### Changed
 
 - `tools/check_verification.py` asks that every date cites a document of its own period. It asked this of published dates

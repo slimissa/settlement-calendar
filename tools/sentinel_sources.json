@@ -1,6 +1,30 @@
 {
   "sources": [
     {
+      "id": "authority-0fc95adc9e9c",
+      "kind": "authority",
+      "url": "https://tunis-stockexchange.com/sites/default/files/2026-05/Bull20260522.pdf",
+      "used_by": [
+        "calendars/TN-SGMT.json"
+      ]
+    },
+    {
+      "id": "authority-178a9d474bc7",
+      "kind": "authority",
+      "url": "https://tunis-stockexchange.com/sites/default/files/2026-07/Bull20260730.pdf",
+      "used_by": [
+        "calendars/TN-SGMT.json"
+      ]
+    },
+    {
+      "id": "authority-1cfe927435d6",
+      "kind": "authority",
+      "url": "https://tunis-stockexchange.com/sites/default/files/2026-05/Bull20260529.pdf",
+      "used_by": [
+        "calendars/TN-SGMT.json"
+      ]
+    },
+    {
       "id": "authority-1e76cf67481e",
       "kind": "authority",
       "url": "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
@@ -70,6 +94,14 @@
       ]
     },
     {
+      "id": "authority-4696afda4d4a",
+      "kind": "authority",
+      "url": "https://www.tunisieclearing.com/tc/fr/jours-feries",
+      "used_by": [
+        "calendars/TN-SGMT.json"
+      ]
+    },
+    {
       "id": "authority-52805c3bc0e0",
       "kind": "authority",
       "url": "https://www.frbservices.org/about/holiday-schedules/",
@@ -78,6 +110,14 @@
         "calendars/US-FEDWIRE-FUNDS.json",
         "calendars/US-FEDWIRE-SECURITIES.json",
         "calendars/US-SIFMA-SETTLEMENT.json"
+      ]
+    },
+    {
+      "id": "authority-57935608b490",
+      "kind": "authority",
+      "url": "https://tunis-stockexchange.com/sites/default/files/2026-08/Bull20260826-1.pdf",
+      "used_by": [
+        "calendars/TN-SGMT.json"
       ]
     },
     {
@@ -107,6 +147,14 @@
       ]
     },
     {
+      "id": "authority-98cf97a1e727",
+      "kind": "authority",
+      "url": "https://web.archive.org/web/20260514231213/https://tunis-stockexchange.com/en/jours-feries",
+      "used_by": [
+        "calendars/TN-SGMT.json"
+      ]
+    },
+    {
       "id": "authority-a74ddfca0c1f",
       "kind": "authority",
       "url": "https://www.frbservices.org/resources/financial-services/fedwire-securities-resources/fedwire-securities-service-schedule-fedpayments-manager-securities-hours-availability/",
@@ -116,6 +164,14 @@
         "calendars/US-SIFMA-SETTLEMENT.json",
         "calendars/USGS.json",
         "calendars/USNY.json"
+      ]
+    },
+    {
+      "id": "authority-a9fc4d8cfc3b",
+      "kind": "authority",
+      "url": "https://www.bct.gov.tn/bct/siteprod/page.jsp?id=96",
+      "used_by": [
+        "calendars/TN-SGMT.json"
       ]
     },
     {
@@ -143,12 +199,28 @@
       ]
     },
     {
+      "id": "authority-d4fe911d0394",
+      "kind": "authority",
+      "url": "https://tunis-stockexchange.com/en/jours-feries",
+      "used_by": [
+        "calendars/TN-SGMT.json"
+      ]
+    },
+    {
       "id": "authority-d7119fd749a7",
       "kind": "authority",
       "url": "https://www.sifma.org/resources/guides-playbooks/us-holiday-archive",
       "used_by": [
         "calendars/US-SIFMA-SETTLEMENT.json",
         "calendars/USGS.json"
+      ]
+    },
+    {
+      "id": "authority-e20f2b01f87a",
+      "kind": "authority",
+      "url": "https://www.cmf.tn/sites/default/files/pdfs/reglementation/textes-reference/reglement%20_TC_fr.pdf",
+      "used_by": [
+        "calendars/TN-SGMT.json"
       ]
     },
     {
@@ -185,6 +257,14 @@
         "calendars/US-FEDWIRE-FUNDS.json",
         "calendars/US-FEDWIRE-SECURITIES.json",
         "calendars/US-SIFMA-SETTLEMENT.json"
+      ]
+    },
+    {
+      "id": "authority-f4679e48e9e7",
+      "kind": "authority",
+      "url": "https://tunis-stockexchange.com/sites/default/files/2026-06/Bull20260617.pdf",
+      "used_by": [
+        "calendars/TN-SGMT.json"
       ]
     },
     {
