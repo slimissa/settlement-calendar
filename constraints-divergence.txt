@@ -1,0 +1,6 @@
+# The environment of tools/divergence.py, every package of it (ADR 0010, D55). `make divergence` installs it in
+# .venv-divergence. Nothing here belongs in requirements-dev.txt, in constraints.txt or in the gate.
+holidays==0.111
+python-dateutil==4.0.0
+quantlib==1.44.1
+tzdata==2026.6

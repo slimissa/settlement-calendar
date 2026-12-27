@@ -1,6 +1,7 @@
 PYTHON ?= python3
+DIVERGENCE = .venv-divergence
 
-.PHONY: build validate test gate
+.PHONY: build validate test gate divergence
 
 build:
 	$(PYTHON) tools/build.py
@@ -39,3 +40,14 @@ gate:
 	$(PYTHON) tools/gen_sentinel_sources.py --check
 	$(PYTHON) tools/check_version_consistency.py
 	$(PYTHON) -m pytest -q
+
+# The comparison with reference libraries (ADR 0010). It has an environment of its own, which is made
+# again when its lock changes. The build comes first, so that what is compared is what calendars/ says.
+divergence: $(DIVERGENCE)/installed
+	$(PYTHON) tools/build.py
+	$(DIVERGENCE)/bin/python tools/divergence.py
+
+$(DIVERGENCE)/installed: constraints-divergence.txt
+	$(PYTHON) -m venv --clear $(DIVERGENCE)
+	$(DIVERGENCE)/bin/python -m pip install --quiet -r constraints-divergence.txt
+	touch $@

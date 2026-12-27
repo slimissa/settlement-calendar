@@ -1,6 +1,11 @@
 {
   "0.5.0": [
-    {"file": "calendars/TN-SGMT.json", "contains": "Bulletin Officiel no. 8801"}
+    {"file": "calendars/TN-SGMT.json", "contains": "Bulletin Officiel no. 8801"},
+    {"file": "docs/decisions/0010-divergence.md", "contains": "### D61"},
+    {"file": "tools/divergence.py", "contains": "def compare_all"},
+    {"file": "constraints-divergence.txt", "contains": "quantlib=="},
+    {"file": "docs/DIVERGENCE.md", "absent": "Without a verdict"},
+    {"file": "docs/DIVERGENCE.md", "contains": "**Agreement is not proof.**"}
   ],
   "0.4.0": [
     {"file": "docs/decisions/0009-tunisia.md", "contains": "### D54"},

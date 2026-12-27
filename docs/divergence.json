@@ -1,0 +1,317 @@
+{
+  "calendars": {
+    "EUTA": {
+      "closed_weekdays": 365,
+      "closed_weekdays_sha256": "ee62bb071eb917997b4ff706593bfa012bbca5795802f0452ea80a8b8989081c",
+      "range": [
+        "2025-01-01",
+        "2099-12-31"
+      ],
+      "references": {
+        "QuantLib": {
+          "days_compared": 19567,
+          "days_not_known": 0,
+          "disagreements": [],
+          "reference": "TARGET()"
+        },
+        "holidays": {
+          "days_compared": 19567,
+          "days_not_known": 0,
+          "disagreements": [],
+          "reference": "financial XECB"
+        }
+      },
+      "weekdays": 19567
+    },
+    "GB-CHAPS": {
+      "closed_weekdays": 32,
+      "closed_weekdays_sha256": "df36afc6a5d90820be6ea43cd409259583eb5dd17f1321bdc1af97e33edec8dc",
+      "range": [
+        "2025-01-01",
+        "2028-12-31"
+      ],
+      "references": {
+        "QuantLib": {
+          "days_compared": 1043,
+          "days_not_known": 0,
+          "disagreements": [],
+          "reference": "UnitedKingdom(Settlement)"
+        },
+        "holidays": {
+          "days_compared": 1043,
+          "days_not_known": 0,
+          "disagreements": [],
+          "reference": "country GB, ENG"
+        }
+      },
+      "weekdays": 1043
+    },
+    "GBLO": {
+      "closed_weekdays": 600,
+      "closed_weekdays_sha256": "e33b0ca419fa904faa72596f3b63a2919de648582047fc9e1b17ac7650ddb985",
+      "range": [
+        "2025-01-01",
+        "2099-12-31"
+      ],
+      "references": {
+        "QuantLib": {
+          "days_compared": 19567,
+          "days_not_known": 0,
+          "disagreements": [],
+          "reference": "UnitedKingdom(Settlement)"
+        },
+        "holidays": {
+          "days_compared": 19567,
+          "days_not_known": 0,
+          "disagreements": [],
+          "reference": "country GB, ENG"
+        }
+      },
+      "weekdays": 19567
+    },
+    "JP-BOJNET": {
+      "closed_weekdays": 1220,
+      "closed_weekdays_sha256": "41c82a8807a2c37cebd6d1db6c159c1c2270ffb2ae9c54437efc55fbd90990b3",
+      "range": [
+        "2026-01-01",
+        "2099-12-31"
+      ],
+      "references": {
+        "QuantLib": {
+          "days_compared": 19306,
+          "days_not_known": 0,
+          "disagreements": [],
+          "reference": "Japan()"
+        },
+        "holidays": {
+          "days_compared": 19306,
+          "days_not_known": 0,
+          "disagreements": [],
+          "reference": "country JP, bank and public"
+        }
+      },
+      "weekdays": 19306
+    },
+    "JPTO": {
+      "closed_weekdays": 1220,
+      "closed_weekdays_sha256": "41c82a8807a2c37cebd6d1db6c159c1c2270ffb2ae9c54437efc55fbd90990b3",
+      "range": [
+        "2026-01-01",
+        "2099-12-31"
+      ],
+      "references": {
+        "QuantLib": {
+          "days_compared": 19306,
+          "days_not_known": 0,
+          "disagreements": [],
+          "reference": "Japan()"
+        },
+        "holidays": {
+          "days_compared": 19306,
+          "days_not_known": 0,
+          "disagreements": [],
+          "reference": "country JP, bank and public"
+        }
+      },
+      "weekdays": 19306
+    },
+    "NYFD": {
+      "closed_weekdays": 771,
+      "closed_weekdays_sha256": "009b1d9268ac2aa20bb8132a949906fc03a835d5aef2654b26d6444f46010d8a",
+      "range": [
+        "2025-01-01",
+        "2099-12-31"
+      ],
+      "references": {
+        "QuantLib": {
+          "days_compared": 19567,
+          "days_not_known": 0,
+          "disagreements": [],
+          "reference": "UnitedStates(FederalReserve)"
+        },
+        "holidays": {
+          "days_compared": 19567,
+          "days_not_known": 0,
+          "disagreements": [],
+          "reference": "financial XFED"
+        }
+      },
+      "weekdays": 19567
+    },
+    "TN-SGMT": {
+      "closed_weekdays": 22,
+      "closed_weekdays_sha256": "3bcdc4986464045d09bf5579e5c10d1f67c453e0617335ccb2b6b328dd297026",
+      "range": [
+        "2026-01-01",
+        "2027-12-31"
+      ],
+      "references": {
+        "holidays": {
+          "days_compared": 522,
+          "days_not_known": 0,
+          "disagreements": [
+            {
+              "date": "2026-05-26",
+              "evidence": "published",
+              "library": "closed",
+              "library_name": "Day of Arafah (estimated)",
+              "registry": "open"
+            },
+            {
+              "date": "2026-05-29",
+              "evidence": "published",
+              "library": "closed",
+              "library_name": "Eid al-Adha Holiday (estimated)",
+              "registry": "open"
+            },
+            {
+              "date": "2027-03-12",
+              "evidence": "unconfirmed",
+              "library": "open",
+              "library_name": null,
+              "registry": "closed"
+            }
+          ],
+          "reference": "country TN"
+        }
+      },
+      "weekdays": 522
+    },
+    "US-FEDWIRE-FUNDS": {
+      "closed_weekdays": 30,
+      "closed_weekdays_sha256": "20667231f7fa689520361702eb110b432d811fe7a3f3377d2b0e9ce487392828",
+      "range": [
+        "2025-01-01",
+        "2027-12-31"
+      ],
+      "references": {
+        "QuantLib": {
+          "days_compared": 783,
+          "days_not_known": 0,
+          "disagreements": [],
+          "reference": "UnitedStates(FederalReserve)"
+        },
+        "holidays": {
+          "days_compared": 783,
+          "days_not_known": 0,
+          "disagreements": [],
+          "reference": "financial XFED"
+        }
+      },
+      "weekdays": 783
+    },
+    "US-FEDWIRE-SECURITIES": {
+      "closed_weekdays": 771,
+      "closed_weekdays_sha256": "009b1d9268ac2aa20bb8132a949906fc03a835d5aef2654b26d6444f46010d8a",
+      "range": [
+        "2025-01-01",
+        "2099-12-31"
+      ],
+      "references": {
+        "QuantLib": {
+          "days_compared": 19567,
+          "days_not_known": 0,
+          "disagreements": [],
+          "reference": "UnitedStates(FederalReserve)"
+        },
+        "holidays": {
+          "days_compared": 19567,
+          "days_not_known": 0,
+          "disagreements": [],
+          "reference": "financial XFED"
+        }
+      },
+      "weekdays": 19567
+    },
+    "US-SIFMA-SETTLEMENT": {
+      "closed_weekdays": 46,
+      "closed_weekdays_sha256": "60e19f8bfe9537ae91db50932179ec31016f177d48bb4bc4f90f7ea2cc9ace1f",
+      "range": [
+        "2025-01-01",
+        "2028-12-31"
+      ],
+      "references": {
+        "QuantLib": {
+          "days_compared": 1043,
+          "days_not_known": 0,
+          "disagreements": [
+            {
+              "date": "2026-04-03",
+              "evidence": "published",
+              "library": "open",
+              "library_name": null,
+              "registry": "closed"
+            }
+          ],
+          "reference": "UnitedStates(GovernmentBond)"
+        },
+        "holidays": {
+          "days_compared": 1043,
+          "days_not_known": 0,
+          "disagreements": [
+            {
+              "date": "2026-04-03",
+              "evidence": "published",
+              "library": "open",
+              "library_name": null,
+              "registry": "closed"
+            }
+          ],
+          "reference": "financial XSIF"
+        }
+      },
+      "weekdays": 1043
+    },
+    "USGS": {
+      "closed_weekdays": 45,
+      "closed_weekdays_sha256": "b517b7c507e99b4f7ec7efdc68bc43e7b4f0b0acd0d8b37b6f80a4cc49dc7b26",
+      "range": [
+        "2025-01-01",
+        "2028-12-31"
+      ],
+      "references": {
+        "QuantLib": {
+          "days_compared": 1043,
+          "days_not_known": 0,
+          "disagreements": [],
+          "reference": "UnitedStates(GovernmentBond)"
+        },
+        "holidays": {
+          "days_compared": 1043,
+          "days_not_known": 0,
+          "disagreements": [],
+          "reference": "financial XSIF"
+        }
+      },
+      "weekdays": 1043
+    },
+    "USNY": {
+      "closed_weekdays": 771,
+      "closed_weekdays_sha256": "009b1d9268ac2aa20bb8132a949906fc03a835d5aef2654b26d6444f46010d8a",
+      "range": [
+        "2025-01-01",
+        "2099-12-31"
+      ],
+      "references": {
+        "QuantLib": {
+          "days_compared": 19567,
+          "days_not_known": 0,
+          "disagreements": [],
+          "reference": "UnitedStates(FederalReserve)"
+        },
+        "holidays": {
+          "days_compared": 19567,
+          "days_not_known": 0,
+          "disagreements": [],
+          "reference": "financial XFED"
+        }
+      },
+      "weekdays": 19567
+    }
+  },
+  "comment": "Written by `make divergence` (ADR 0010, D56). Do not edit.",
+  "libraries": {
+    "QuantLib": "1.44.1",
+    "holidays": "0.111"
+  }
+}

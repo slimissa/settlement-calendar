@@ -1,0 +1,61 @@
+{
+  "comment": "Which reference each calendar is compared with, in each library (ADR 0010, D55). Where a library has no reference for a calendar, \"none\" gives the reason. \"addresses\" are the pages of a library: they cannot support a verdict against that library.",
+  "libraries": {
+    "QuantLib": {
+      "addresses": ["quantlib.org", "github.com/lballabio/quantlib", "pypi.org/project/quantlib"]
+    },
+    "holidays": {
+      "addresses": ["holidays.readthedocs.io", "github.com/vacanza/holidays", "github.com/vacanza/python-holidays", "pypi.org/project/holidays"]
+    }
+  },
+  "calendars": {
+    "EUTA": {
+      "QuantLib": {"calendar": "TARGET"},
+      "holidays": {"financial": "XECB"}
+    },
+    "GB-CHAPS": {
+      "QuantLib": {"calendar": "UnitedKingdom", "market": "Settlement"},
+      "holidays": {"country": "GB", "subdivision": "ENG"}
+    },
+    "GBLO": {
+      "QuantLib": {"calendar": "UnitedKingdom", "market": "Settlement"},
+      "holidays": {"country": "GB", "subdivision": "ENG"}
+    },
+    "JP-BOJNET": {
+      "QuantLib": {"calendar": "Japan"},
+      "holidays": {"country": "JP", "categories": ["bank", "public"]}
+    },
+    "JPTO": {
+      "QuantLib": {"calendar": "Japan"},
+      "holidays": {"country": "JP", "categories": ["bank", "public"]}
+    },
+    "NYFD": {
+      "QuantLib": {"calendar": "UnitedStates", "market": "FederalReserve"},
+      "holidays": {"financial": "XFED"}
+    },
+    "TN-SGMT": {
+      "QuantLib": {"none": "QuantLib has no calendar for Tunisia."},
+      "holidays": {"country": "TN"}
+    },
+    "US-FEDWIRE-FUNDS": {
+      "QuantLib": {"calendar": "UnitedStates", "market": "FederalReserve"},
+      "holidays": {"financial": "XFED"}
+    },
+    "US-FEDWIRE-SECURITIES": {
+      "QuantLib": {"calendar": "UnitedStates", "market": "FederalReserve"},
+      "holidays": {"financial": "XFED"}
+    },
+    "US-SIFMA-SETTLEMENT": {
+      "QuantLib": {"calendar": "UnitedStates", "market": "GovernmentBond"},
+      "holidays": {"financial": "XSIF"}
+    },
+    "USGS": {
+      "QuantLib": {"calendar": "UnitedStates", "market": "GovernmentBond"},
+      "holidays": {"financial": "XSIF"}
+    },
+    "USNY": {
+      "QuantLib": {"calendar": "UnitedStates", "market": "FederalReserve"},
+      "holidays": {"financial": "XFED"}
+    }
+  }
+}

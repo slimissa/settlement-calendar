@@ -25,6 +25,8 @@ AUDIT = [
 ]
 # Programs in tools/ that are imported and never run.
 LIBRARIES = {"built_format.py", "common.py", "predict.py", "recurrence.py"}
+# It needs the libraries that `make divergence` installs apart (ADR 0010, D55).
+OWN_ENVIRONMENT = {"divergence.py"}
 # Programs that must not turn a push red.
 SCHEDULE_ONLY = {"check_siblings_current.py", "gen_registry_release.py"}
 
@@ -63,7 +65,7 @@ def test_every_tool_is_a_gate_a_scheduled_step_or_a_library() -> None:
     """H8. A tool outside the gate is listed here, and a scheduled workflow must run it."""
     tools = {path.name for path in (ROOT / "tools").glob("*.py")}
     called = re.findall(r"tools/(\w+\.py)", " ".join(gate_list()))
-    assert sorted(called) == sorted(tools - LIBRARIES - SCHEDULE_ONLY)
+    assert sorted(called) == sorted(tools - LIBRARIES - SCHEDULE_ONLY - OWN_ENVIRONMENT)
     scheduled = {
         tool
         for text in WORKFLOWS.values() if "\n  schedule:\n" in text
@@ -71,6 +73,15 @@ def test_every_tool_is_a_gate_a_scheduled_step_or_a_library() -> None:
     }
     assert scheduled >= SCHEDULE_ONLY
     assert gate_list()[-1] == "python3 -m pytest -q"
+
+
+def test_make_divergence_builds_first_and_has_its_own_environment() -> None:
+    """What is compared is the built file, so it must be the one of calendars/."""
+    assert make_recipe("divergence") == [
+        "python3 tools/build.py", "$(DIVERGENCE)/bin/python tools/divergence.py"]
+    assert "\nDIVERGENCE = .venv-divergence\n" in MAKEFILE
+    assert "\ndivergence: $(DIVERGENCE)/installed\n" in MAKEFILE
+    assert "\n$(DIVERGENCE)/installed: constraints-divergence.txt\n" in MAKEFILE
 
 
 def test_the_daily_job_on_sibling_registries() -> None:

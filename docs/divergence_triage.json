@@ -1,0 +1,63 @@
+{
+  "comment": "One verdict for each disagreement of docs/divergence.json, written by a person (ADR 0010, D57). Read the source before writing one. A registry_error is never on file: correct the date.",
+  "verdicts": [
+    {
+      "calendar_id": "TN-SGMT",
+      "libraries": ["holidays"],
+      "dates": ["2026-05-26", "2026-05-29"],
+      "verdict": "library_error",
+      "reason": "The library estimates a day of Arafah and a third day of Eid al-Adha. The exchange's list has the feast on 27 and 28 May only, and its bulletins no. 8845 of 22 May and no. 8848 of 29 May leave room for two closures in that week. The second one is itself the bulletin of 29 May.",
+      "sources": [
+        {
+          "source_title": "Holidays (2026), as captured on 2026-05-14",
+          "source_url": "https://web.archive.org/web/20260514231213/https://tunis-stockexchange.com/en/jours-feries",
+          "checked_on": "2026-12-27"
+        },
+        {
+          "source_title": "Bulletin Officiel no. 8845",
+          "source_url": "https://tunis-stockexchange.com/sites/default/files/2026-05/Bull20260522.pdf",
+          "checked_on": "2026-12-27"
+        },
+        {
+          "source_title": "Bulletin Officiel no. 8848",
+          "source_url": "https://tunis-stockexchange.com/sites/default/files/2026-05/Bull20260529.pdf",
+          "checked_on": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "calendar_id": "TN-SGMT",
+      "libraries": ["holidays"],
+      "dates": ["2027-03-12"],
+      "verdict": "unpublished",
+      "reason": "The depository has Eid al-Fitr on 10, 11 and 12 March, and the exchange on 9, 10 and 11 March. The library estimates the same days as the exchange. Nothing settles the day before the feast is announced, so it counts as closed and is unconfirmed.",
+      "sources": [
+        {
+          "source_title": "Jours fériés (Holidays 2027)",
+          "source_url": "https://www.tunisieclearing.com/tc/fr/jours-feries",
+          "checked_on": "2026-12-27"
+        },
+        {
+          "source_title": "Holidays (2027)",
+          "source_url": "https://tunis-stockexchange.com/en/jours-feries",
+          "checked_on": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "calendar_id": "US-SIFMA-SETTLEMENT",
+      "libraries": ["QuantLib", "holidays"],
+      "dates": ["2026-04-03"],
+      "verdict": "convention_difference",
+      "two_things": ["trading", "settlement"],
+      "reason": "On Good Friday 2026 SIFMA recommended an early close at 12:00 for trading, and that the day should not be a good one for settlement. The two libraries give the days of trading, as USGS does, and this calendar gives those of settlement.",
+      "sources": [
+        {
+          "source_title": "SIFMA Fixed Income Market Close Recommendations in the U.S., the U.K., and Japan for Good Friday & Easter Monday Holidays",
+          "source_url": "https://www.sifma.org/news/press-releases/sifma-fixed-income-market-close-recommendations-in-the-u-s-the-u-k-and-japan-for-good-friday-easter-monday-holidays-2026",
+          "checked_on": "2026-12-23"
+        }
+      ]
+    }
+  ]
+}

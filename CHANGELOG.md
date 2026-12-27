@@ -6,6 +6,16 @@ All notable changes to this registry are listed here. The format follows
 
 ## [Unreleased]
 
+Every calendar is compared with reference libraries.
+
+### Added
+
+- `make divergence` compares every day of every calendar, weekends apart, with QuantLib and with `holidays`, in an environment
+  of its own (ADR 0010).
+- [`docs/DIVERGENCE.md`](docs/DIVERGENCE.md) shows the result, and first what it cannot prove. The two libraries differ from
+  the registry on four dates. Each has a verdict and a source in `docs/divergence_triage.json`, and no released date was
+  wrong.
+
 ### Changed
 
 - `TN-SGMT`: 21 and 22 March 2026 are `published`, no longer `unconfirmed`. The exchange's bulletin of 18 March 2026 shows

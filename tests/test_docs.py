@@ -22,6 +22,7 @@ ADR6 = (ROOT / "docs/decisions/0006-built-format.md").read_text("utf-8")
 ADR7 = (ROOT / "docs/decisions/0007-answers-and-python-wrapper.md").read_text("utf-8")
 ADR8 = (ROOT / "docs/decisions/0008-verification-contract.md").read_text("utf-8")
 ADR9 = (ROOT / "docs/decisions/0009-tunisia.md").read_text("utf-8")
+ADR10 = (ROOT / "docs/decisions/0010-divergence.md").read_text("utf-8")
 CONTRACT = (ROOT / "docs/VERIFICATION_CONTRACT.md").read_text(encoding="utf-8")
 NOTES = (ROOT / "docs/source-notes.md").read_text(encoding="utf-8")
 README = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -145,6 +146,15 @@ def test_adr_0009_records_its_decisions() -> None:
     assert found == [f"D{n}" for n in range(50, 55)]
     parts = re.split(r"^### D\d+:", section(ADR9, "## Decisions"), flags=re.MULTILINE)[1:]
     assert all("**Why:**" in part for part in parts)
+
+
+def test_adr_0010_records_its_decisions_and_the_verdicts() -> None:
+    found = re.findall(r"^### (D\d+):", ADR10, flags=re.MULTILINE)
+    assert found == [f"D{n}" for n in range(55, 62)]
+    parts = re.split(r"^### D\d+:", section(ADR10, "## Decisions"), flags=re.MULTILINE)[1:]
+    assert all("**Why:**" in part for part in parts)
+    assert [row[0].strip("`") for row in rows(parts[2])] == [
+        "library_error", "convention_difference", "unpublished", "registry_error"]
 
 
 def test_the_contract_has_every_class_and_every_check() -> None:

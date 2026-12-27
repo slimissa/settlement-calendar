@@ -68,7 +68,7 @@ For 2027:
   their own, with the evidence `predicted`: 7 June is open, and doubtful.
 - 2026 is past. A lunar day whose closure is proved by the numbers of the exchange's daily bulletins is `published`, and
   the bulletins are documents of its span. One that they do not prove is `unconfirmed`. That is the case of 21 and 22 March
-  2026, a weekend, on which there is no bulletin in any case.
+  2026, a weekend, on which there is no bulletin in any case. D61, in [ADR 0010](0010-divergence.md), settles these two.
 
 Each doubt has a day on which it is looked at again:
 
