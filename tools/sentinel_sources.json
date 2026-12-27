@@ -131,6 +131,14 @@
       ]
     },
     {
+      "id": "authority-6df8956c22ac",
+      "kind": "authority",
+      "url": "https://tunis-stockexchange.com/sites/default/files/bulletin/pdf/bull20260318.pdf",
+      "used_by": [
+        "calendars/TN-SGMT.json"
+      ]
+    },
+    {
       "id": "authority-783b51dff498",
       "kind": "authority",
       "url": "https://www.boj.or.jp/en/paym/jgb_bes/data/fyoryo01.pdf",

@@ -12,10 +12,10 @@
   },
   "evidence": {
     "predicted": 4338,
-    "published": 485,
+    "published": 487,
     "rule_derived": 1852,
     "tentative": 6,
-    "unconfirmed": 12
+    "unconfirmed": 10
   },
   "fpml_codes": 212,
   "registry_snapshots": 3,

@@ -6,6 +6,11 @@ All notable changes to this registry are listed here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- `TN-SGMT`: 21 and 22 March 2026 are `published`, no longer `unconfirmed`. The exchange's bulletin of 18 March 2026 shows
+  that 19 and 23 March were working days, so Eid al-Fitr did not move. Both days stay closed.
+
 ## [0.4.0] - 2026-12-27
 
 The first calendar for the Tunisian dinar.

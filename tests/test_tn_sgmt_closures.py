@@ -19,8 +19,8 @@ EXCHANGE = "https://tunis-stockexchange.com/en/jours-feries"
 DEPOSITORY = "https://www.tunisieclearing.com/tc/fr/jours-feries"
 
 # Typed from the first page of each bulletin. There is one bulletin for each session.
-BULLETINS = {"2026-05-22": 8845, "2026-05-29": 8848, "2026-06-17": 8860, "2026-07-30": 8891,
-             "2026-08-26": 8908}
+BULLETINS = {"2026-03-18": 8801, "2026-05-22": 8845, "2026-05-29": 8848, "2026-06-17": 8860,
+             "2026-07-30": 8891, "2026-08-26": 8908}
 # Typed from the two lists of 2027: the feasts that carry a mark.
 MARKED = {
     EXCHANGE: {"2027-03-09", "2027-03-10", "2027-03-11", "2027-05-16", "2027-05-17", "2027-06-06",
@@ -38,9 +38,31 @@ def test_the_sessions_between_two_bulletins(first: str, last: str) -> None:
     assert count.evidence == "published"
 
 
+def weekdays(first: str, last: str) -> list[str]:
+    """The weekdays after the first day, up to the last one."""
+    day, end = date.fromisoformat(first), date.fromisoformat(last)
+    days = [day + timedelta(days=n) for n in range(1, (end - day).days + 1)]
+    return [str(day) for day in days if day.weekday() < 5]
+
+
+def test_eid_al_fitr_of_2026_did_not_move() -> None:
+    """A day earlier it closes 19 March, a day later 23 March. The numbers leave room for neither."""
+    closed = {c["date"] for c in CALENDAR["closures"]}
+    between = weekdays("2026-03-18", "2026-05-22")
+    sessions = BULLETINS["2026-05-22"] - BULLETINS["2026-03-18"]
+    assert len([day for day in between if day not in closed]) == sessions == 44
+    for moved in ("2026-03-19", "2026-03-23"):
+        assert moved in between and moved not in closed
+        assert len([day for day in between if day not in closed | {moved}]) == 43
+    for day in ("2026-03-21", "2026-03-22"):
+        found = entry(CALENDAR, "closures", day)
+        assert found["evidence"] == "published" and "recheck_date" not in found
+
+
 @pytest.mark.parametrize(
     ("day", "is_open", "evidence"),
     [
+        ("2026-03-21", False, "published"),
         ("2026-06-16", False, "published"),
         ("2027-03-08", True, "published"),
         ("2027-03-09", False, "unconfirmed"),
@@ -83,10 +105,10 @@ def test_the_disagreement_is_recorded() -> None:
     spans = {span["from"]: span for span in CALENDAR["verification"]["coverage"]["sources"]}
     assert list(spans) == ["2026-01-01", "2027-01-01", "2027-06-06", "2027-06-08"]
     assert spans["2027-01-01"]["unconfirmed"] == spans["2027-01-01"]["contradicted_by"] == DISPUTED
-    assert spans["2026-01-01"]["unconfirmed"] == ["2026-03-21", "2026-03-22"]
+    assert spans["2026-01-01"]["unconfirmed"] == []
     assert (spans["2027-06-06"]["to"], spans["2027-06-06"]["evidence"]) == ("2027-06-07", "predicted")
     assert {start: span["recheck_date"] for start, span in spans.items()} == {
-        "2026-01-01": "2027-03-09", "2027-01-01": "2027-03-09", "2027-06-06": "2027-06-07",
+        "2026-01-01": None, "2027-01-01": "2027-03-09", "2027-06-06": "2027-06-07",
         "2027-06-08": "2027-12-15"}
 
 

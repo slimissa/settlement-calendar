@@ -213,7 +213,8 @@ worked:
 
 | Bulletin | Number | Sessions since the one before | Weekdays | Closed |
 | --- | --- | --- | --- | --- |
-| [22 May 2026](https://tunis-stockexchange.com/sites/default/files/2026-05/Bull20260522.pdf) | 8845 | | | |
+| [18 March 2026](https://tunis-stockexchange.com/sites/default/files/bulletin/pdf/bull20260318.pdf) | 8801 | | | |
+| [22 May 2026](https://tunis-stockexchange.com/sites/default/files/2026-05/Bull20260522.pdf) | 8845 | 44 | 47 | 20 March, 9 April and 1 May |
 | [29 May 2026](https://tunis-stockexchange.com/sites/default/files/2026-05/Bull20260529.pdf) | 8848 | 3 | 5 | 27 and 28 May |
 | [17 June 2026](https://tunis-stockexchange.com/sites/default/files/2026-06/Bull20260617.pdf) | 8860 | 12 | 13 | 16 June |
 | [30 July 2026](https://tunis-stockexchange.com/sites/default/files/2026-07/Bull20260730.pdf) | 8891 | 31 | 31 | none |
@@ -222,12 +223,16 @@ worked:
 The numbers say how many weekdays had no session. The list says which. The bulletin of 17 June also repeats a notice: in
 the week of 15 to 19 June, only the day of the New Year, announced by the Mufti, is not a working day.
 
+**Eid al-Fitr of 2026 did not move.** The list has it on 20, 21 and 22 March, a Friday and a weekend. A day earlier it would
+have closed Thursday 19 March, and a day later Monday 23 March. The numbers leave room for three closed weekdays between
+18 March and 22 May, and 20 March, 9 April and 1 May are three. The bulletin of 18 March also announces the winter trading
+hours from 23 March. So 21 and 22 March are `published`.
+
 **What would settle each doubt:**
 
 | Doubt | What settles it |
 | --- | --- |
 | The feasts of 2027 | The announcement of the feast, then the numbers of the bulletins after it. [The verification contract](VERIFICATION_CONTRACT.md#how-to-confirm-a-feast) says how |
-| 21 and 22 March 2026 | A bulletin from before 20 March 2026. With it, the numbers would show that Thursday 19 and Monday 23 March were working days, so that the feast did not move. No answer depends on it, because both days are a weekend |
 
 ## New York: banks may close, and none has to
 
