@@ -5,13 +5,14 @@
       tools/derive_verification.py, so one mistake cannot write a class and then approve it
   K2  last_checked is one day for all files, and is not after today
   K3  a document that a dated entry, a rule or the weekend cites is among the documents of the coverage
-  K4  a published entry cites a document of its own span, whose covers_to is not before the entry
+  K4  a dated entry cites a document of its own span, whatever its evidence (ADR 0009, D54). For a
+      published entry, the covers_to of that document is not before the entry
   K5  a published span does not end after the latest covers_to of its documents
   K6  the dates in a span's unconfirmed are exactly those of its unconfirmed entries
   K7  one URL has one title and one checked_on in the whole registry
   K8  a recheck_date is at most 549 days after the checked_on of the newest document behind it:
-      those of its span, and the one that the entry cites. An unpublished span has no document, so
-      this rule says nothing about it
+      those of its span, and the one that the entry cites. For an unpublished span it is at most
+      549 days after last_checked, because such a span has no document (ADR 0009, D54)
 
 The rules run on the files of calendars/. K3 to K8 run again on the full form of the built file,
 because the build adds dates, and what they find there is reported when it is new. A document is
@@ -104,17 +105,15 @@ def k3_every_citation_is_covered(calendar: Json) -> Iterator[Broken]:
         yield Broken("K3", url, places[0], f"{cites} {url}, which no span of the coverage lists")
 
 
-def k4_published_entries_are_in_their_span(calendar: Json) -> Iterator[Broken]:
+def k4_entries_cite_their_own_span(calendar: Json) -> Iterator[Broken]:
     for number, span in enumerate(spans_of(calendar)):
         last = {document["source_url"]: document["covers_to"] for document in span["documents"]}
         for where, entry in dated_entries(calendar, span):
             url, day = entry["source_url"], entry["date"]
-            if entry["evidence"] != "published":
-                continue
             if url not in last:
-                yield Broken("K4", f"{day} {url}", where, f"{day} is published and cites {url}, which "
-                             f"its span, sources[{number}], does not list")
-            elif last[url] < day:
+                yield Broken("K4", f"{day} {url}", where, f"{day} is {entry['evidence']} and cites "
+                             f"{url}, which its span, sources[{number}], does not list")
+            elif entry["evidence"] == "published" and last[url] < day:
                 yield Broken("K4", f"{day} {url}", where, f"{day} is published and cites {url}, which "
                              f"speaks only up to {last[url]}")
 
@@ -153,6 +152,13 @@ def k8_no_doubt_is_parked(calendar: Json) -> Iterator[Broken]:
         read_on = [document["checked_on"] for document in span["documents"]]
         where = f"$.verification.coverage.sources[{number}].recheck_date"
         yield from late(where, span["recheck_date"], read_on)
+        if span["evidence"] == "unpublished" and span["recheck_date"] is not None:
+            derived = calendar["verification"]["last_checked"]
+            after = days_until(span["recheck_date"], derived)
+            if after > MAX_SOURCE_AGE_DAYS:
+                yield Broken("K8", where + span["recheck_date"], where,
+                             f"is {span['recheck_date']}, {after} days after last_checked, {derived}, "
+                             f"and nothing is published; at most {MAX_SOURCE_AGE_DAYS} are allowed")
         for place, entry in dated_entries(calendar, span):
             if entry.get("recheck_date") != span["recheck_date"]:
                 yield from late(f"{place}.recheck_date", entry.get("recheck_date"),
@@ -164,7 +170,7 @@ def k8_no_doubt_is_parked(calendar: Json) -> Iterator[Broken]:
 
 CALENDAR_RULES = (
     k3_every_citation_is_covered,
-    k4_published_entries_are_in_their_span,
+    k4_entries_cite_their_own_span,
     k5_published_spans_end_with_their_documents,
     k6_unconfirmed_is_exact,
     k8_no_doubt_is_parked,

@@ -46,10 +46,17 @@ A calendar of any class can hold published dates and predicted ones. To decide w
 | Program | It fails when |
 | --- | --- |
 | `derive_verification.py --check` | a class, a basis or a note is not what it computes |
-| `check_verification.py` | a calendar says something of its sources that its dates contradict: the eight rules K1 to K8 of ADR 0008 |
+| `check_verification.py` | a calendar says something of its sources that its dates contradict: the eight rules K1 to K8 of ADR 0008, with K4 and K8 as [ADR 0009](decisions/0009-tunisia.md) widens them |
 | `check_stale_verifications.py` | a document that still speaks for the future was last read more than 549 days ago |
 | `check_recheck_dates.py` | the day by which a doubt must be looked at again has passed |
 | `check_expiring_sources.py` | no document of a calendar speaks for today |
+
+Two of the rules decide where a date may cite its source, and how long a doubt may wait:
+
+- **K4:** every date cites a document that its own period lists, whatever its evidence. A `published` date also needs one
+  that still speaks on that day.
+- **K8:** a `recheck_date` is at most 549 days after the newest document behind it was read. A period for which nothing is
+  published has no document, so there the days count from `last_checked`.
 
 The last three also run every day, and open an issue when they fail. Each prints a warning before its day.
 

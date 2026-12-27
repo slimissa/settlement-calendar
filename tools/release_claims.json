@@ -1,4 +1,8 @@
 {
+  "0.4.0": [
+    {"file": "docs/decisions/0009-tunisia.md", "contains": "### D54"},
+    {"file": "tools/check_verification.py", "contains": "def k4_entries_cite_their_own_span"}
+  ],
   "0.3.0": [
     {"file": "tools/derive_verification.py", "contains": "def derive"},
     {"file": "tools/reference_comparisons.json", "contains": "\"comparisons\": []"},

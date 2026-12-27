@@ -6,6 +6,12 @@ All notable changes to this registry are listed here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- `tools/check_verification.py` asks that every date cites a document of its own period. It asked this of published dates
+  only. A period for which nothing is published must be looked at again within 549 days too. No calendar broke either rule
+  (ADR 0009, D54).
+
 ## [0.3.0] - 2026-12-26
 
 What a calendar says about its own verification is computed and checked.

@@ -70,6 +70,8 @@ calendar, in `calendars/` and in the full form of the built file:
 **Why:** with one table, one mistake would write a wrong class and then approve it. K3 to K7 compare what a person wrote
 in `coverage` with the dates themselves. K8 stops a doubt from being parked far away.
 
+D54, in [ADR 0009](0009-tunisia.md), widens K4 to every dated entry, and K8 to spans for which nothing is published.
+
 ### D47: a source is read again within 18 months
 
 `tools/check_stale_verifications.py` fails when a document that still speaks for the future was last read more than 549
