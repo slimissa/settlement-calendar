@@ -18,7 +18,7 @@ document it comes from. The data is plain JSON that a schema describes: a packag
 
 | Fact | Value |
 | --- | --- |
-| Newest release | 0.4.0 |
+| Newest release | 0.5.0 |
 | Schema version | 1.1.0 |
 | Format of the built file | 2.0.0 |
 | Calendars | 12 |
@@ -51,7 +51,7 @@ never answer "open" or "closed".
 ## Ask it from Python
 
 ```
-pip install "git+https://github.com/slimissa/settlement-calendar@v0.4.0#subdirectory=wrappers/python"
+pip install "git+https://github.com/slimissa/settlement-calendar@v0.5.0#subdirectory=wrappers/python"
 ```
 
 ```python
