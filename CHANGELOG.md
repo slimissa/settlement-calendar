@@ -18,8 +18,8 @@ All notable changes to this registry are listed here. The format follows
   stops no release (ADR 0011).
 - "Known limitations" in `README.md` is shorter, and says what is true today. `docs/ROADMAP.md` has the sessions of phase S4.
 - The currencies are checked against iso4217 2.0.3, and the countries against iso3166 1.15.12. No calendar changes.
-- `tools/check_currency_codes.py` refuses a code that is active and does not circulate, such as `XXX`, `XTS`, gold or a fund.
-  Since iso4217 2.0 these codes are active, and the check would have accepted them (ADR 0011).
+- `tools/check_currency_codes.py` refuses a code that is active and does not circulate, such as gold, a fund, the code for
+  tests or the one for no currency. Since iso4217 2.0 these codes are active, and the check would have accepted them (ADR 0011).
 
 ## [0.5.0] - 2026-12-28
 

@@ -269,6 +269,16 @@ def test_refuses_on_a_precondition(
     assert list(clone.temporary.iterdir()) == []
 
 
+def test_the_unreleased_text_of_this_repository_can_be_released() -> None:
+    """E2 refuses a placeholder on the day of the release. This refuses it on the day it is written."""
+    steps = (ROOT / "scripts/release_steps.py").read_text(encoding="utf-8")
+    pattern = re.search(r'^PLACEHOLDER = re\.compile\(r"(.+)"\)$', steps, flags=re.MULTILINE)
+    assert pattern is not None and re.search(pattern[1], "a TODO")
+    text = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+    unreleased = text.split("\n## [Unreleased]\n")[1].split("\n## [")[0]
+    assert re.findall(pattern[1], unreleased) == []
+
+
 @pytest.mark.parametrize("version", ["1.2", "v1.2.3", "1.2.3-rc1", ""])
 def test_refuses_a_version_of_another_shape(clone: Clone, version: str) -> None:
     done = clone.release(version)
