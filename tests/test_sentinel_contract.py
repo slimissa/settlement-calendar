@@ -117,5 +117,32 @@ def test_consumers_have_the_shape_of_the_contract() -> None:
     assert len(consumer_problems({"consumers": [{**good, "repo": None}, {"name": "A"}]})) == 3
 
 
+def resolves(path: str) -> bool:
+    """Whether a path such as calendars[].closures[].date is in the schema of the built file."""
+    schema = read(ROOT / "schema/built.schema.json")
+    node = schema
+    for part in path.split("."):
+        node = node.get("properties", {}).get(part.removesuffix("[]"))
+        if node is None:
+            return False
+        if part.endswith("[]"):
+            node = node.get("items", {})
+        if "$ref" in node:
+            node = schema["definitions"][node["$ref"].rpartition("/")[2]]
+    return True
+
+
+def test_what_the_consumers_read_and_copy_exists_here() -> None:
+    consumers = read(ROOT / "tools/consumers.json")["consumers"]
+    assert [entry["repo"] for entry in consumers] == ["slimissa/fin-conventions"]
+    for entry in consumers:
+        assert re.fullmatch(r"[\w.-]+/[\w.-]+", entry["repo"])
+        assert re.fullmatch(r"(?:[\w-]+/)*[\w-]+\.json", entry["snapshot_path"])
+        assert [path for path in entry["fields_read"] if not resolves(path)] == []
+        assert len(set(entry["fields_read"])) == len(entry["fields_read"]) > 0
+        assert all((ROOT / path).is_file() for path in entry["also_copies"])
+    assert not resolves("calendars[].closed") and not resolves("calendars.closures[].date")
+
+
 def test_repository_files_are_current() -> None:
     assert gen_sentinel_sources.main(["--check"]) == 0

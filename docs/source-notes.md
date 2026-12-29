@@ -165,7 +165,7 @@ of a day on which nobody has to pay, and a proclamation can add a day or replace
 a non-business day for bills of exchange only. If CHAPS opens on a weekend day one day, `GBLO` does not follow by
 itself (D26).
 
-**From 2030 the dates are predicted.** The pattern gives every date listed from 2021 to 2029 but four, and one date
+**From 2030 the dates are predicted,** because a proclamation can move a holiday. The pattern gives every date listed from 2021 to 2029 but four, and one date
 that is not listed. All five come from events: in 2022 the Spring bank holiday moved to 2 June, two days were added
 that year, and one was added in 2023.
 
@@ -203,6 +203,8 @@ read on 2026-12-27.
   await confirmation by the authorities.
 - **Two labels look like leftovers of 2026.** The exchange calls 20 March 2027 "Independence Day, Eid al-Fitr", as it did in
   2026, when both fell on that day. The depository calls 6 June 2027 the New Year of 1448, the year that began in June 2026.
+- **There is no `TNTU`.** FpML has this code for the bank holidays of Tunis, and no text read says on which days the banks
+  close. `TN-SGMT` has the days of the payment system.
 - **7 June 2027 is a Monday.** If the Islamic New Year moves by one day, it closes. It is open, with the evidence
   `predicted`.
 

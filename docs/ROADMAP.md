@@ -124,7 +124,7 @@ Phase names follow exchange-calendar's history, so lessons map one to one.
 | **S2 Verification contract** | Phase 4d | Derived classes; `check_verification.py` in CI | `derive_verification.py --check` green | 0.3.0 |
 | **S2b Tunisia** | — | `TN-SGMT` for 2026 and 2027, with the doubts of its lunar feasts; K4 and K8 widened ([ADR 0009](decisions/0009-tunisia.md)) | The numbers of the exchange's bulletins equal the counted days | 0.4.0 |
 | **S3 Divergence** | Phase 2 | Every calendar compared with QuantLib and `holidays`; triage; a gate that needs no library; weekly divergence workflow ([ADR 0010](decisions/0010-divergence.md)). The Rust verify workflow moved to S4 | Zero untriaged disagreements | 0.5.0 |
-| **S4 Tier 2 + distribution** | — | City calendars first, then their payment systems (for example `CATO` / `CA-LYNX`, `CHZU` / `CH-SIC`): `CHZU`, `CATO`, `AUSY`, NZD, SEK, NOK, `DKCO`, `HKHK`, `SGSI`, `BRSP`/`BRBD` (for BUS/252); exports ×9; JS, Go, Rust, with the Rust verify workflow, `rust-verify.yml`, moved here from S3 (D60); `next_business_day`, `previous_business_day` and `add_business_days` in the four wrappers (ADR 0007, D43); fixture with joint calendars; `setcal` CLI; confidence export; schema audit | Four runners agree byte for byte, `--strict` | **1.0.0** |
+| **S4 Tier 2 + distribution** | — | City calendars first, then their payment systems (for example `CATO` / `CA-LYNX`, `CHZU` / `CH-SIC`): `CHZU`, `CATO`, `AUSY`, NZD, SEK, NOK, `DKCO`, `HKHK`, `SGSI`, `BRSP`/`BRBD` (for BUS/252); exports ×9; JS, Go, Rust, with the Rust verify workflow, `rust-verify.yml`, moved here from S3 (D60); `next_business_day`, `previous_business_day` and `add_business_days` in the four wrappers (ADR 0007, D43); fixture with joint calendars; `setcal` CLI; confidence export; schema audit | Four runners agree byte for byte, `--strict` | 0.6.0, then **1.0.0**, by session as below |
 | **S5 Fetchers** | Phase 3 | `update_from_authority.py`, render mode, manifest, BLOCKED.md, live check, removal guard | Every calendar has a `fetcher_status`; freshness green | 1.1.0 |
 | **S6 Hours and cut-offs** | Phase 4b | Dated operating hours and cut-offs, verified per ADR; Fedwire's funds-transfer day (9:00 pm ET previous day to 7:00 pm ET) as the first record [Confirmed: frbservices.org] | `verification.hours` on every tier 1–2 calendar | 1.2.0 |
 | **S7 Predictions** | Phase 4e | Lunar-calendar payment systems; reconciliation tool and pending list | No predicted date older than its recheck date | 1.3.0 |
@@ -133,9 +133,24 @@ Phase names follow exchange-calendar's history, so lessons map one to one.
 | **S10 Sentinel** | Phase 5 | The client contract complete at every tag; the verification contract enforced continuously | Sentinel reads the repo green | 1.6.0 |
 | **S11 Publication** | Phase 6 | PyPI, npm, crates.io; QLF manifest at the tag, if a written spec exists; `registries.lock` | Published packages pass the fixture | 1.7.0 |
 
+**Phase S4 is several sessions** (D65, in [ADR 0011](decisions/0011-currencies-audit-and-announcements.md)). Its exit gate is the
+one above.
+
+| Session | Delivers | Release |
+| --- | --- | --- |
+| X-sc | True statements, current pins, the audit of the reference libraries | none |
+| S4a | A yes or no and the steps in Python; the JavaScript wrapper | none |
+| S4b | The Go and Rust wrappers, `rust-verify.yml`, the strict comparison of the four | 0.6.0 |
+| S4c | Exports, `setcal`, the confidence export, the schema audit | none |
+| S4d and after | The calendars of Tier 2, a few currencies in each session | **1.0.0** after the last one |
+
+The items that qlf-sentinel adds to its client contract are declared during S4, once it has their wording.
+
 ---
 
 ## 4. Calendar-driven work
+
+A session here that changes a date announces it before the release (D64).
 
 | When | Session | Why |
 | --- | --- | --- |

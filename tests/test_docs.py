@@ -10,7 +10,7 @@ from typing import Any
 from built_format import read_full
 from common import MAX_SOURCE_AGE_DAYS, walk
 from derive_verification import CLASSES
-from reference import ORDER
+from reference import ORDER, member
 
 ROOT = Path(__file__).resolve().parent.parent
 ADR = (ROOT / "docs/decisions/0001-registry-charter.md").read_text(encoding="utf-8")
@@ -176,6 +176,26 @@ def test_the_contract_has_every_class_and_every_check() -> None:
     assert [row[0] for row in outcomes] == [
         "Nothing changed", "A doubt is settled", "A date moved", "A new year was published"]
     assert f"{MAX_SOURCE_AGE_DAYS} days ago" in CONTRACT and f"than {MAX_SOURCE_AGE_DAYS} days" in ADR8
+
+
+def test_the_example_of_the_contract_is_true_of_the_real_calendar() -> None:
+    of_class, of_evidence = (row[-1] for row in rows(section(CONTRACT, "## Class and evidence")))
+    name, said = re.fullmatch(r"`([A-Z-]+)` is `(\w+)`", of_class).groups()
+    assert built()[name]["verification"]["class"] == said
+    day, name, said = re.fullmatch(r"([\d-]+) in `([A-Z-]+)` is `(\w+)`", of_evidence).groups()
+    assert member(built()[name], day)["evidence"] == said
+
+
+def test_a_change_is_announced_and_nothing_pretends_to_check_it() -> None:
+    """D64. The step is in the contract, and the release and the feast point to it."""
+    link = "#announce-a-change-before-its-release"
+    text = section(CONTRACT, "## Announce a change before its release")
+    assert "tools/consumers.json" in text and "**No tool checks this.**" in text
+    assert "SIFMA" in text and "Japan" in text and "feast" in text
+    assert link in section(CONTRACT, "## How to confirm a feast")
+    assert link in section(CONTRACT, "## How to read a source again")
+    pattern = (ROOT / "docs/RELEASE_PATTERN.md").read_text("utf-8")
+    assert f"VERIFICATION_CONTRACT.md{link}" in pattern.split("\n## The essential eight\n")[0]
 
 
 def built() -> dict[str, dict[str, Any]]:

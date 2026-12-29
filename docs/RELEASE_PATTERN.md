@@ -14,6 +14,12 @@ version, regenerates every file and runs the whole gate on the result, the manif
 it would commit, the tag message, and what it would push. The clone has no `origin`, and it is deleted at the end, also
 after a failure. Run it before every release: it finds what only the files of the next version would break.
 
+**One precondition that only a person can check** (D64, in
+[ADR 0011](decisions/0011-currencies-audit-and-announcements.md)): when the release changes a date or an evidence in any
+calendar, the registries of `tools/consumers.json` were told which calendars, which dates and which day.
+[The verification contract](VERIFICATION_CONTRACT.md#announce-a-change-before-its-release) says how. The script does not ask, and
+no tool checks it.
+
 ## The essential eight
 
 ### E1. Refuse to start on an unclean state

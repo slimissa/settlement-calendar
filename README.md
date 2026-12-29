@@ -181,26 +181,21 @@ One check compares the snapshots with their pinned tags and needs the network. T
 
 ## Known limitations
 
-- Only the euro area, Japan, Tunisia, the United Kingdom and the United States are covered.
-- There is a wrapper for Python only, and no export. It says whether a day is a business day and counts business days;
-  it does not move a date to the next one yet.
-- There are no operating hours and no cut-offs, only days.
-- Every calendar is compared with reference libraries, and that proves little for the years that no authority has
-  published: both sides then apply the same rules. [The comparison](docs/DIVERGENCE.md) says what it can show.
-- The years after an authority's list come from its standing rules. A rule cannot know a holiday created later.
-- The years of a city after its list are predicted, which is weaker still. A proclamation can move a holiday of
-  London. For Tokyo, the days of the two equinoxes are announced one year ahead, and a law can move a holiday.
-- New York law lets banks close, and never makes them. `USNY` says when they may close and the Reserve Bank does, not
-  what one bank decides.
-- For Tunisia there are the days of the payment system SGMT, and no `TNTU`, the bank holidays of Tunis: no text read
-  says on which days the banks close. Two official lists disagree on both Eids of the last year covered. The four disputed
-  days count as closed, and are `unconfirmed`.
-- Some dates are doubtful, because an authority calls them provisional or its documents do not settle the point.
-  They are in the data, and flagged. [Source notes](docs/source-notes.md) says which, and why.
-- Fedwire Funds and CHAPS stop early on purpose: their operating days are due to change, or may change, on a date
-  that is not published yet.
-- SIFMA has two calendars, because its advice for trading and for settlement can differ on one day: on Good Friday
-  2026-04-03 it advised an early close for trading, and no settlement.
+- **Few places.** Only the euro area, Japan, Tunisia, the United Kingdom and the United States are covered. More currencies
+  come in phase S4 of [the roadmap](docs/ROADMAP.md).
+- **Only days.** There are no operating hours and no cut-offs.
+- **One language.** The only package is for Python, and there is no export. It does not move a date to the next business
+  day yet.
+- **Some calendars end early.** The table above has the last day of each. A later day raises an error.
+- **After an authority's list, a date is weaker.** It follows a standing rule, which cannot know a holiday created later. In
+  London, New York and Japan it is only predicted, which is weaker still. The table above says where each list ends.
+- **Agreement with a library proves little.** Every calendar is `reference_compared`, so somebody looked. For the years that
+  nobody has published, both sides apply the same rules. [The comparison](docs/DIVERGENCE.md) says what it can show.
+- **Tunisia has doubts, and no bank holidays.** Two official lists disagree on both Eids of the last year covered. The four
+  disputed days count as closed, and are `unconfirmed`. There is no `TNTU`, the bank holidays of Tunis.
+- **A few other dates are doubtful.** They are flagged, and [source notes](docs/source-notes.md) says which, and why.
+- **`USNY` says when banks may close.** It does not say what one bank decides.
+- **A person reads the sources.** No program watches the authorities' pages yet, so a change can be noticed late.
 
 ## Releases and roadmap
 
@@ -220,7 +215,7 @@ One check compares the snapshots with their pinned tags and needs the network. T
 | [iso3166](https://github.com/slimissa/iso3166) | Countries |
 | [iso10383](https://github.com/slimissa/iso10383) | Markets (MIC) |
 | [exchange-calendar](https://github.com/slimissa/exchange-calendar) | Trading days and sessions |
-| [fin-conventions](https://github.com/slimissa/fin-conventions) | Day counts, date rolling and settlement cycles |
+| [fin-conventions](https://github.com/slimissa/fin-conventions) | Day counts, date rolling and settlement cycles. Its business days come from here |
 
 ## Licence and notices
 

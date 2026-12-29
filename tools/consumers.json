@@ -1,4 +1,35 @@
 {
-  "_comment": "The registries that vendor settlement-calendar. There is none yet. fin-conventions is planned from its phase F3, and is added when its snapshot exists. Each entry has name, repo, snapshot_path and fields_read (qlf-sentinel's client contract, CC-5).",
-  "consumers": []
+  "_comment": "The registries that vendor settlement-calendar, as read from their code: fin-conventions at its tag v0.4.0 (commit b489d81), on 2026-12-29. Each entry has name, repo, snapshot_path and fields_read (qlf-sentinel's client contract, CC-5). snapshot_path is where the consumer keeps its copy of settlement_calendar.json, whole. fields_read are paths in that file, with [] for the items of an array. also_copies names our other files that it copies, by their path here. Tell these registries before a release that changes a date (ADR 0011, D64).",
+  "consumers": [
+    {
+      "name": "Financial Conventions",
+      "repo": "slimissa/fin-conventions",
+      "snapshot_path": "tools/settlement_calendar_snapshot.json",
+      "fields_read": [
+        "meta.version",
+        "meta.format_version",
+        "calendars[].calendar_id",
+        "calendars[].generation_range",
+        "calendars[].weekend[].effective_from",
+        "calendars[].weekend[].weekend_days",
+        "calendars[].closures[].date",
+        "calendars[].closures[].status",
+        "calendars[].closures[].evidence",
+        "calendars[].ad_hoc_closures[].date",
+        "calendars[].ad_hoc_closures[].status",
+        "calendars[].ad_hoc_closures[].evidence",
+        "calendars[].special_openings[].date",
+        "calendars[].special_openings[].status",
+        "calendars[].special_openings[].evidence",
+        "calendars[].verification.coverage.sources[].from",
+        "calendars[].verification.coverage.sources[].to",
+        "calendars[].verification.coverage.sources[].evidence"
+      ],
+      "also_copies": [
+        "tests/fixtures/queries/cases.json",
+        "tests/fixtures/queries/registry.json",
+        "tests/fixtures/queries/steps.json"
+      ]
+    }
+  ]
 }

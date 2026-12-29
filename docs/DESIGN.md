@@ -151,6 +151,8 @@ trading days\
 business days (F2)\
 pinned via registries.lock
 
+> **Since its v0.4.0, fin-conventions vendors settlement-calendar.** `tools/consumers.json` says what it reads.
+
 Arrows point from a dependency to its user. The dashed line is optional: fin-conventions needs trading days only for exchange-specific conventions. \[Guess\] Each dependency is a vendored snapshot with a `review_by` date and a freshness check, as exchange-calendar does today.
 
 ## API and wrappers

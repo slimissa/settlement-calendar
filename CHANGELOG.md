@@ -6,8 +6,15 @@ All notable changes to this registry are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `tools/consumers.json` names the registry that copies this one, fin-conventions, and the fields that it reads.
+- `docs/VERIFICATION_CONTRACT.md` has one more step: a change of a date or of an evidence is announced to those registries
+  before it is released (ADR 0011).
+
 ### Changed
 
+- "Known limitations" in `README.md` is shorter, and says what is true today. `docs/ROADMAP.md` has the sessions of phase S4.
 - The currencies are checked against iso4217 2.0.3, and the countries against iso3166 1.15.12. No calendar changes.
 - `tools/check_currency_codes.py` refuses a code that is active and does not circulate, such as `XXX`, `XTS`, gold or a fund.
   Since iso4217 2.0 these codes are active, and the check would have accepted them (ADR 0011).

@@ -36,7 +36,7 @@ names the years whose closed weekdays were also typed by hand from the authority
 
 | | About | Where | Example |
 | --- | --- | --- | --- |
-| `class` | a calendar | `verification.class` | `GBLO` is `single_source` |
+| `class` | a calendar | `verification.class` | `GBLO` is `reference_compared` |
 | `evidence` | a date | each entry, each span and every answer | 2050-06-01 in `GBLO` is `predicted` |
 
 In Python, `registry.calendar(id).verification` gives the first, and `evidence` in an answer the second.
@@ -90,10 +90,27 @@ The last three also run every day, and open an issue when they fail. Each prints
 | A date moved | Correct the entry and its citation. If it is a predicted date, the old one goes into `tools/prediction_exceptions.json` and the new one is typed (D32, in [ADR 0005](decisions/0005-city-calendars-and-predictions.md)). A rule that no longer holds gets an `effective_to`, and a new rule starts after it |
 | A new year was published | Type its dates with their citation, move the end of the `published` span and the start of the next one, and set the document's new `covers_to` in every span of the calendar. Remove the exceptions of that year from `tools/prediction_exceptions.json`. Type its ground truth in `tests/ground_truth/` from the page, before the calendar if you can |
 
-When a released answer changes, `CHANGELOG.md` says which day, from what to what, and why.
+When a released answer changes, `CHANGELOG.md` says which day, from what to what, and why, and
+[the registries that copy this one are told first](#announce-a-change-before-its-release).
 
 When a reading has something to report beyond these fields, such as two documents that disagree or a page that is gone,
 write it in `docs/verifications/<date>.md`, in a folder that the first such report creates.
+
+## Announce a change before its release
+
+Other registries copy this data, and their gates depend on it. A date that changes without a word turns them red on a day
+that nobody chose. So before a release that changes a date or an evidence in any calendar, tell them (D64, in
+[ADR 0011](decisions/0011-currencies-audit-and-announcements.md)). It is the same step for a feast that is confirmed, for a new
+list of SIFMA, and for a holiday that Japan moves.
+
+1. **List what changes:** each calendar, each date, and what it was and becomes. It is what `CHANGELOG.md` has under
+   `## [Unreleased]`.
+2. **Choose the day of the release.** No delay is fixed. A feast leaves a day or two.
+3. **Open an issue** in the repository of each registry in [`tools/consumers.json`](../tools/consumers.json), with the list and
+   the day.
+4. **Release on that day,** and not before.
+
+**No tool checks this.** The person who releases must remember it.
 
 ## How to confirm a feast
 
@@ -127,3 +144,4 @@ each feast says when.
    which verdict must change, most often to `library_error`, with the bulletins as its sources.
 9. **Regenerate and run the gate,** [as CONTRIBUTING.md says](../CONTRIBUTING.md#regenerate). Say in `CHANGELOG.md` which
    answer changed.
+10. **[Announce the change](#announce-a-change-before-its-release),** then release.

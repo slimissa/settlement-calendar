@@ -35,8 +35,8 @@ issue with the exact URL and the day you saved it.
 2. Write `calendars/<calendar_id>.json`. [schema.json](schema.json) describes every field, and
    [query semantics](docs/query_semantics.md) says what the values mean to a reader.
 3. Cover the whole `generation_range` in `verification.coverage`, with no gap. Where the authority has published
-   nothing, say `unpublished`. Leave out `class`, `basis`, `last_checked` and `reference_note`: the first command below
-   writes them.
+   nothing, say `unpublished`. Leave out `class`, `basis`, `last_checked` and `reference_note`:
+   `derive_verification.py` writes them, in the commands below.
    Where the authority has a standing rule, write it in `rules`: the build then generates the dates of the
    `rule_derived` spans, and checks the lists of the `published` ones. Never type a generated date. See
    [recurrence rules](docs/recurrence_rules.md).
@@ -57,6 +57,9 @@ python3 tools/sync_wrappers.py
 python3 tools/update_facts.py
 python3 tools/gen_sentinel_sources.py
 ```
+
+When a date or an evidence changed, [tell the registries that copy this one](docs/VERIFICATION_CONTRACT.md#announce-a-change-before-its-release)
+before the release.
 
 `make divergence` compares the calendars with reference libraries. The first time, it needs the network to install them in
 `.venv-divergence`. It names each disagreement that has no verdict.
