@@ -34,8 +34,9 @@ def built_calendar(root: Path, identity: str) -> Any:
     return found
 
 
-def snapshot(root: Path, name: str, key: str, statuses: dict[str, str]) -> None:
-    codes = [{key: code, "status": status} for code, status in statuses.items()]
+def snapshot(root: Path, name: str, key: str, statuses: dict[str, str], **more: Any) -> None:
+    """One entry per code. more holds fields that every entry has."""
+    codes = [{key: code, "status": status, **more} for code, status in statuses.items()]
     write(root / f"tools/{name}_snapshot.json", {"codes": codes})
 
 
@@ -53,7 +54,8 @@ def build(root: Path) -> Path:
     shutil.copy(FIXTURES / "complete.json", root / COMPLETE)
     shutil.copy(FIXTURES / "minimal.json", root / MINIMAL)
     write(root / BUILT, compact(read(FIXTURES / "registry.json")))
-    snapshot(root, "iso4217", "code", {"QAA": "active", "QBB": "active", "QCC": "withdrawn"})
+    snapshot(root, "iso4217", "code", {"QAA": "active", "QBB": "active", "QCC": "withdrawn"},
+             classification="circulating")
     countries = {"EU": "exceptionally-reserved", "ZW": "withdrawn", "ZZ": "officially-assigned"}
     snapshot(root, "iso3166", "alpha_2", countries)
     mics = {"QQAA": "ACTIVE", "QQBB": "UPDATED", "QQCC": "EXPIRED"}

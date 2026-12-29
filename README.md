@@ -25,7 +25,7 @@ document it comes from. The data is plain JSON that a schema describes: a packag
 | Closures | 6670 |
 | [Verification](docs/VERIFICATION_CONTRACT.md) | `reference_compared` 12, `source_verified` 0, `single_source` 0, `ci_unreachable` 0 |
 | Gates | 27 |
-| Vendored sources | FpML 9.4.0, iso10383 1.2.0, iso3166 1.15.8, iso4217 1.9.7, qlf-sentinel 0.0.0 |
+| Vendored sources | FpML 9.4.0, iso10383 1.2.0, iso3166 1.15.12, iso4217 2.0.3, qlf-sentinel 0.0.0 |
 
 | Calendar | Name | Authority | First day | Last day | Listed by the authority up to |
 | --- | --- | --- | --- | --- | --- |
@@ -155,7 +155,7 @@ The codes in a calendar are checked against 3 registry snapshots (currencies, co
 | `check_divergence.py` | Every disagreement with a reference library has a verdict and a source, and what was compared is still what the registry says |
 | `sync_wrappers.py` | The data in the package for Python is the data of the registry |
 | `vendor_snapshots.py`, `vendor_fpml.py`, `check_snapshot_freshness.py` | The vendored code lists equal their pinned sources, and none is used past its review date |
-| `check_currency_codes.py`, `check_country_codes.py`, `check_mic_codes.py`, `check_business_centers.py` | Every code in a calendar exists |
+| `check_currency_codes.py`, `check_country_codes.py`, `check_mic_codes.py`, `check_business_centers.py` | Every code in a calendar exists, and every currency is money that circulates |
 | `check_recheck_dates.py`, `check_expiring_sources.py`, `check_stale_verifications.py` | A date held on doubt is looked at again when that was promised, no calendar outlives its sources, and each source is read again in time |
 | `update_facts.py`, `check_doc_facts.py` | The numbers on this page are counted, not typed |
 | `check_mojibake.py`, `check_author_name.py`, `check_doc_links.py`, `check_rules_refs.py` | The documents are readable, and what they point to exists |

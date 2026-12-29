@@ -1,4 +1,9 @@
 {
+  "0.6.0": [
+    {"file": "tools/iso4217_snapshot.meta.json", "absent": "\"source_version\": \"1."},
+    {"file": "tools/check_currency_codes.py", "contains": "not circulating"},
+    {"file": "docs/decisions/0011-currencies-audit-and-announcements.md", "contains": "### D65"}
+  ],
   "0.5.0": [
     {"file": "calendars/TN-SGMT.json", "contains": "Bulletin Officiel no. 8801"},
     {"file": "docs/decisions/0010-divergence.md", "contains": "### D61"},

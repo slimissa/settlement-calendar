@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import shutil
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
@@ -95,6 +96,49 @@ def test_bad_code_exits_1(
     write(tree / COMPLETE, calendar)
     assert run(check, tree) == 1
     assert capsys.readouterr().err == f"{COMPLETE}: {check.where}: {message}\n"
+
+
+@pytest.mark.parametrize(
+    ("code", "why"),
+    [
+        ("XXX", "is active with the classification no_currency, not circulating"),
+        ("XTS", "is active with the classification testing, not circulating"),
+        ("XAU", "is active with the classification precious_metal, not circulating"),
+        ("CHE", "is active with the classification fund, not circulating"),
+        ("DEM", "is withdrawn, not active"),
+    ],
+)
+def test_a_code_of_the_real_snapshot_that_no_system_settles(
+    tree: Path, capsys: pytest.CaptureFixture[str], code: str, why: str
+) -> None:
+    """D62. The snapshot is the real one, so each new pin of iso4217 tries these codes again."""
+    shutil.copy(repo_tree.ROOT / check_currency_codes.SNAPSHOT, tree / check_currency_codes.SNAPSHOT)
+    for name, currency in ((COMPLETE, code), (MINIMAL, "TND")):
+        write(tree / name, {**read(tree / name), "currencies": [currency]})
+    assert check_currency_codes.main(["--root", str(tree)]) == 1
+    assert capsys.readouterr().err == f"{COMPLETE}: $.currencies[0]: {code} {why}\n"
+
+
+def test_every_currency_of_the_calendars_circulates() -> None:
+    entries = read(repo_tree.ROOT / check_currency_codes.SNAPSHOT)["codes"]
+    kinds = {entry["code"]: (entry["status"], entry["classification"]) for entry in entries}
+    files = (repo_tree.ROOT / "calendars").glob("*.json")
+    settled = {code for file in files for code in read(file)["currencies"]}
+    assert settled >= {"EUR", "GBP", "JPY", "TND", "USD"}
+    assert {kinds[code] for code in settled} == {("active", "circulating")}
+
+
+def test_one_active_entry_that_circulates_is_enough(tree: Path) -> None:
+    snapshot = tree / check_currency_codes.SNAPSHOT
+    data = read(snapshot)
+    data["codes"].append({"code": "QAA", "status": "withdrawn", "classification": None})
+    write(snapshot, data)
+    assert check_currency_codes.main(["--root", str(tree)]) == 0
+
+
+def test_a_currency_snapshot_without_classifications_exits_2(tree: Path) -> None:
+    write(tree / check_currency_codes.SNAPSHOT, {"codes": [{"code": "QAA", "status": "active"}]})
+    assert check_currency_codes.main(["--root", str(tree)]) == 2
 
 
 @pytest.mark.parametrize(("name", "code"), [("currency", None), ("country", None), ("mic", None),
