@@ -21,4 +21,4 @@ A fix goes to `main` and into the next release. A released tag is never moved.
   ordinary issue with the authority's document, as [CONTRIBUTING.md](CONTRIBUTING.md#sources) describes.
 - **The websites of the authorities** and of FpML, ISO or GitHub.
 - **A vulnerability in a dependency:** report it to that project. The dependencies are audited on every push and
-  every day.
+  every day, and the reference libraries of `make divergence` every day.

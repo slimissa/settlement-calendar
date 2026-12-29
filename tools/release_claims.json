@@ -6,7 +6,9 @@
     {"file": "tools/consumers.json", "contains": "slimissa/fin-conventions"},
     {"file": "docs/VERIFICATION_CONTRACT.md", "contains": "## Announce a change before its release"},
     {"file": "docs/VERIFICATION_CONTRACT.md", "absent": "`GBLO` is `single_source`"},
-    {"file": "docs/ROADMAP.md", "contains": "**Phase S4 is several sessions**"}
+    {"file": "docs/ROADMAP.md", "contains": "**Phase S4 is several sessions**"},
+    {"file": ".github/workflows/validate.yml", "absent": "constraints-divergence.txt"},
+    {"file": ".github/workflows/scheduled-checks.yml", "contains": "-r constraints-divergence.txt"}
   ],
   "0.5.0": [
     {"file": "calendars/TN-SGMT.json", "contains": "Bulletin Officiel no. 8801"},

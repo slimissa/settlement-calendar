@@ -93,7 +93,9 @@ jobs:
       - name: Audit the pinned dependencies
         run: python3 -m pip_audit --strict -r requirements-dev.txt -r constraints.txt
 
+      # Only here: no user installs them and the gate does not run them (ADR 0011, D63).
       - name: Audit the pinned reference libraries
+        if: ${{ !cancelled() }}
         run: python3 -m pip_audit --strict -r constraints-divergence.txt
 
   report:

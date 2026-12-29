@@ -14,6 +14,8 @@ All notable changes to this registry are listed here. The format follows
 
 ### Changed
 
+- The reference libraries are audited every day and no longer on a push: a vulnerability in one of them opens an issue and
+  stops no release (ADR 0011).
 - "Known limitations" in `README.md` is shorter, and says what is true today. `docs/ROADMAP.md` has the sessions of phase S4.
 - The currencies are checked against iso4217 2.0.3, and the countries against iso3166 1.15.12. No calendar changes.
 - `tools/check_currency_codes.py` refuses a code that is active and does not circulate, such as `XXX`, `XTS`, gold or a fund.

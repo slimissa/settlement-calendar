@@ -23,8 +23,8 @@ INSTALL = "python3 -m pip install -r requirements-dev.txt -c constraints.txt"
 AUDIT = [
     "python3 -m pip install pip-audit==2.10.1",
     "python3 -m pip_audit --strict -r requirements-dev.txt -r constraints.txt",
-    "python3 -m pip_audit --strict -r constraints-divergence.txt",
 ]
+AUDIT_OF_THE_LIBRARIES = "python3 -m pip_audit --strict -r constraints-divergence.txt"
 # Programs in tools/ that are imported and never run.
 LIBRARIES = {"built_format.py", "common.py", "predict.py", "recurrence.py"}
 # It needs the libraries that `make divergence` installs apart (ADR 0010, D55).
@@ -97,15 +97,31 @@ def test_the_daily_job_on_sibling_registries() -> None:
     assert "          fetch-depth: 0\n" in jobs(SCHEDULED)["siblings"]
 
 
-@pytest.mark.parametrize(("job", "count"), [("dates", 3), ("siblings", 3)])
+@pytest.mark.parametrize(("job", "count"), [("dates", 3), ("siblings", 3), ("audit", 1)])
 def test_later_checks_run_after_a_failure(job: str, count: int) -> None:
     assert jobs(SCHEDULED)[job].count("        if: ${{ !cancelled() }}\n") == count
 
 
-def test_the_audit_is_the_same_on_push_and_every_day() -> None:
+def test_the_audit_on_a_push_and_every_day() -> None:
+    """H9. Every day it also reads the lock of the reference libraries (ADR 0011, D63)."""
     assert set(jobs(VALIDATE)) == {"validate", "audit"}
     assert set(jobs(SCHEDULED)) == {"dates", "siblings", "audit", "report"}
-    assert commands(jobs(VALIDATE)["audit"]) == commands(jobs(SCHEDULED)["audit"]) == AUDIT
+    assert commands(jobs(VALIDATE)["audit"]) == AUDIT
+    assert commands(jobs(SCHEDULED)["audit"]) == [*AUDIT, AUDIT_OF_THE_LIBRARIES]
+
+
+def test_no_push_depends_on_the_reference_libraries() -> None:
+    """Not by the workflow, and not by the gate that the release and the maintainer run."""
+    pushed = {name for name, text in WORKFLOWS.items()
+              if re.search(r"^  (push|pull_request):", text, flags=re.MULTILINE)}
+    scheduled = {name for name, text in WORKFLOWS.items() if "\n  schedule:\n" in text}
+    reads = {lock: {name for name, text in WORKFLOWS.items() if f"-r {lock}" in text}
+             for lock in ("constraints.txt", "constraints-divergence.txt")}
+    assert pushed == {"validate.yml"}
+    assert all("constraints-divergence.txt" not in WORKFLOWS[name] for name in pushed)
+    assert reads["constraints-divergence.txt"] == {"scheduled-checks.yml"} <= scheduled
+    assert reads["constraints.txt"] == {"validate.yml", "scheduled-checks.yml"}
+    assert not any("make divergence" in command for command in commands(VALIDATE))
 
 
 def test_the_schedule_runs_every_date_driven_check() -> None:

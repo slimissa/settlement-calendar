@@ -183,8 +183,12 @@ when something outside this repository can make it fail, such as a sibling's rel
 
 ### H9. Every lockfile is audited on every push
 
-`constraints.txt` is this repository's lock, and `constraints-divergence.txt` that of the reference libraries. The `audit` job
-reads both on every push and every day.
+`constraints.txt` is this repository's lock. The `audit` job reads it on every push and every day, and a vulnerability
+blocks a push and a release.
+
+**One exception (D63, in [ADR 0011](decisions/0011-currencies-audit-and-announcements.md)):** `constraints-divergence.txt`, the
+lock of the reference libraries, is audited every day and not on a push. No user installs these libraries and the gate
+does not run them, so a vulnerability opens an issue and blocks nothing.
 
 ### H10. A check that cannot fail is not a check
 
